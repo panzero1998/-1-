@@ -15,6 +15,14 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(fc.litres('500 мл'), set())
         self.assertEqual(fc.thickness('Плёнка 150 мкм'), {150.0})
         self.assertEqual(fc.canon('http://www.example.com/p/?utm_source=x&a=1#x'), 'https://example.com/p?a=1')
+        self.assertEqual(fc.canon('https://palitra-vl.ru/?mark=00-00118388-old-slug'),
+                         fc.canon('https://www.palitra-vl.ru/?mark=00-00118388-new-slug'))
+        self.assertNotEqual(fc.canon('https://palitra-vl.ru/?mark=00-00118388-old-slug'),
+                            fc.canon('https://palitra-vl.ru/?mark=00-00118389-old-slug'))
+        self.assertEqual(fc.canon('https://dns-shop.ru/product/34bd8d0e4f553330/old-slug/'),
+                         fc.canon('https://www.dns-shop.ru/product/characteristics/34bd8d0e4f553330/new-slug/'))
+        self.assertNotEqual(fc.canon('https://dns-shop.ru/product/34bd8d0e4f553330/old-slug/'),
+                            fc.canon('https://dns-shop.ru/product/34bd8d0f4f553330/old-slug/'))
     def test_history_name_recovery_is_conservative(self):
         queue=[{'SKU':'1','Магазин':'DNS','Товар Лемана':'','Ссылка Лемана':''},
                {'SKU':'2','Магазин':'DNS','Товар Лемана':'','Ссылка Лемана':''},
@@ -85,7 +93,8 @@ class CandidateTests(unittest.TestCase):
         self.assertTrue(all(r['вердикт']=='Отклонить' and 'звеньев' in r['конкретная причина'] for r in chains))
         film=[r for r in rows if r['SKU']=='89471803']
         self.assertTrue(any(r['вердикт']=='Отклонить' for r in film))
-        self.assertTrue(any(r['вердикт']=='Проверить в браузере' for r in film))
+        # Other same-size archive URLs are already in history under older slugs;
+        # they must not be reintroduced just to force a review example.
 
     def test_packaging_and_decision_rules(self):
         import find_packaging_discrepancies as pack

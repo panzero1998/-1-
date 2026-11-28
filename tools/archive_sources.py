@@ -1,7 +1,9 @@
 """Read supplied source queue, historical URLs, and named competitor snapshot cards."""
 import collections, csv, json, re, zipfile
+from functools import lru_cache
 import find_candidates as fc
 
+@lru_cache(maxsize=1)
 def source_data():
  with zipfile.ZipFile(fc.HANDOFF) as z:
   ns=z.namelist(); queue=list(fc.readzip(z,next(n for n in ns if n.startswith('01_')))); history=list(fc.readzip(z,next(n for n in ns if n.startswith('02_'))))+list(fc.readzip(z,next(n for n in ns if n.startswith('03_'))))
@@ -24,7 +26,9 @@ def existing(files):
    keys.update((r['SKU'],r['магазин'],fc.canon(r['прямая карточка'])) for r in csv.DictReader(f))
  return keys
 
+@lru_cache(maxsize=1)
 def cards():
+ # Read-only shared snapshot within one rebuild process; never infer live availability.
  data=collections.defaultdict(list)
  with zipfile.ZipFile(fc.MAPS) as z:
   ns=z.namelist();p=next(n for n in ns if n.endswith('palitra_products_full_union.csv'))

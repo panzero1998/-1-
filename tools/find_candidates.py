@@ -51,7 +51,17 @@ def primary_type(s):
  return min(hits)[1] if hits else ''
 def canon(u):
  try:
-  p=urlsplit((u or '').strip()); host=p.netloc.lower().removeprefix('www.'); path=p.path.rstrip('/'); q=urlencode(sorted((k,v) for k,v in parse_qsl(p.query,keep_blank_values=True) if k.lower() not in {'utm_source','utm_medium','utm_campaign','utm_term','utm_content','yclid','gclid','fbclid'})); return urlunsplit(('https',host,path,q,'')) if host else ''
+  p=urlsplit((u or '').strip()); host=p.netloc.lower().removeprefix('www.'); path=p.path.rstrip('/'); pairs=parse_qsl(p.query,keep_blank_values=True)
+  # Both shops can change the descriptive slug while retaining a product ID.
+  # Only collapse explicitly recognized product paths/IDs, never unrelated pages.
+  if host=='dns-shop.ru':
+   m=re.fullmatch(r'/product/(?:characteristics/|opinion/|communicator/)?([0-9a-f]{16})(?:/[^/]*)?(?:/(?:characteristics|opinion|communicator))?',path,re.I)
+   if m:return 'https://dns-shop.ru/product/'+m.group(1).lower()
+  if host=='palitra-vl.ru':
+   mark=next((v for k,v in pairs if k.lower()=='mark'),'')
+   m=re.match(r'^((?:00-)?\d{8}|f\d{7})(?:-|$)',mark,re.I)
+   if m:return 'https://palitra-vl.ru?mark='+m.group(1).lower()
+  q=urlencode(sorted((k,v) for k,v in pairs if k.lower() not in {'utm_source','utm_medium','utm_campaign','utm_term','utm_content','yclid','gclid','fbclid'})); return urlunsplit(('https',host,path,q,'')) if host else ''
  except ValueError:return ''
 def readzip(z,n):return csv.DictReader(io.TextIOWrapper(z.open(n),encoding='utf-8-sig',newline=''))
 def strv(x):return '' if x is None else str(x)
