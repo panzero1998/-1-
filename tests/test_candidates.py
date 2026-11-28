@@ -10,6 +10,12 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import find_candidates as fc
 
 class CandidateTests(unittest.TestCase):
+    def test_parallel_discovery_quantity(self):
+        import parallel_discovery as pd
+        self.assertNotIn(('vol_ml', 7000.0), pd.quantity('Снегоуборщик 7 л.с.'))
+        self.assertIn(('vol_ml', 1000.0), pd.quantity('Масло 1 л, двигатель 7 л.с.'))
+        self.assertIn(('mass_g', 2000.0), pd.quantity('Удобрение 2 кг'))
+
     def test_units_and_url(self):
         self.assertEqual(fc.litres('Лейка 0,5 л'), {0.5})
         self.assertEqual(fc.litres('500 мл'), set())
