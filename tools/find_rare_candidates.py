@@ -97,7 +97,7 @@ def main():
    seen.add(key)
    reason='Предварительный поиск по редкому слову и совпадающей указанной размерности фасовки: '+', '.join(sorted(common))+'. Это не подтверждение: сверить тип, модель, назначение, состав, комплектность, все параметры и актуальное наличие.'
    if not r['Товар Лемана']:
-    reason+=(' Название восстановлено из истории по точному SKU (однозначное значение); карточка Лемана не открывалась.' if f.get('_provenance')=='history_exact_sku' else ' Название и URL дополнены по точной паре SKU×магазин из свежей таблицы; исходная карточка не открывалась.')
+    reason+=' '+fc.name_provenance(f)+' Исходная карточка не открывалась.'
    rows.append([r['SKU'],shop,name,url,p['name'],u,'',p['status'],p['article'],p['brand'],p['params'],p['stock'],p['price'],p['category'],'Проверить в браузере',reason,p['evidence'],p['source']])
  with OUT.open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f);w.writerow(fc.FIELDS);w.writerows(rows)

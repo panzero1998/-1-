@@ -24,7 +24,7 @@ def main():
    elif counts[k]:status='Найдены предварительные кандидаты; охват неполный, актуальность и совпадение требуют проверки.'
    elif not typ:status='Тип не распознан ограниченным автоматическим фильтром; отсутствие кандидатов не означает отсутствия совпадений.'
    else:status='Ограниченный поиск не дал кандидатов; это не означает отсутствия совпадений.'
-   origin='очередь' if r['Товар Лемана'] else ('история по SKU' if x.get('_provenance') else ('свежая таблица по паре' if name else 'нет'))
+   origin='очередь' if r['Товар Лемана'] else ('индекс: '+x.get('_source_url','') if x.get('_provenance')=='search_index' else ('история по SKU' if x.get('_provenance')=='history_exact_sku' else ('свежая таблица по паре' if name else 'нет')))
    w.writerow([*k,name,url,r['Попыток'],typ,origin,counts[k],verdicts[k]['Подтвердить'],verdicts[k]['Отклонить'],verdicts[k]['Проверить в браузере'],status])
  print('Строк очереди:',len(queue),'пары с кандидатами:',len(counts),'остальные:',len(queue)-len(counts))
 if __name__=='__main__':main()

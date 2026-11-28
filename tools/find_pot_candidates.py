@@ -51,7 +51,7 @@ def main():
    seen.add(key)
    reason='Общее слово модели: '+', '.join(sorted(shared))+'; в названиях есть одинаковый объём. Это предварительный отбор: уточнить точную модель и производителя, оттенок, размер, комплектацию, доступность и живую карточку.'
    if not r['Товар Лемана']:
-    reason+=(' Название восстановлено из истории по точному SKU (однозначное значение); исходная карточка не открывалась.' if f.get('_provenance')=='history_exact_sku' else ' Исходное название дополнено из свежей таблицы по SKU×магазин; исходная карточка не открывалась.')
+    reason+=' '+fc.name_provenance(f)+' Исходная карточка не открывалась.'
    rows.append([r['SKU'],shop,name,src,p['name'],url,'','снимок каталога; HTTP неизвестен',p['article'],p['brand'],p['params'],p['stock'],p['price'],p['category'],'Проверить в браузере',reason,p['evidence'],p['source']])
  with OUT.open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f);w.writerow(fc.FIELDS);w.writerows(rows)

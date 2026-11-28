@@ -68,7 +68,23 @@ def recover_history_names(queue, fresh, history):
   result=dict(current);result['Название товара Лемана']=next(iter(by_name[row['SKU']]))
   if not result.get('Ссылка Лемана') and len(by_url[row['SKU']])==1:result['Ссылка Лемана']=next(iter(by_url[row['SKU']]))
   result['_provenance']='history_exact_sku';fresh[key]=result
+ # Search snippets are explicitly lower priority than supplied queue/fresh/history.
+ index_path=ROOT/'results/indexed_source_names.json'
+ if index_path.exists():
+  indexed=json.loads(index_path.read_text(encoding='utf-8'))
+  for row in queue:
+   key=(row['SKU'],row['Магазин']); current=fresh.get(key,{})
+   x=indexed.get(row['SKU'])
+   if row['Товар Лемана'] or current.get('Название товара Лемана') or not x:continue
+   result=dict(current);result['Название товара Лемана']=x['name']
+   result['_provenance']='search_index';result['_source_url']=x['source'];fresh[key]=result
  return fresh
+
+def name_provenance(f):
+ if f.get('_provenance')=='history_exact_sku':return 'Название восстановлено из истории по точному SKU (однозначное значение).'
+ if f.get('_provenance')=='search_index':return 'Название восстановлено по точному SKU из поискового индекса: '+f['_source_url']+'.'
+ return 'Название дополнено из свежей таблицы по точной паре SKU×магазин.'
+
 def main():
  with zipfile.ZipFile(HANDOFF) as h:
   names=h.namelist(); queue=list(readzip(h,next(n for n in names if n.startswith('01_')))); hist=list(readzip(h,next(n for n in names if n.startswith('02_')))); old=list(readzip(h,next(n for n in names if n.startswith('03_'))))
@@ -144,7 +160,7 @@ def main():
    seen.add(key)
    reason='Предварительный поиск по типу и общим словам; совпадение не доказано. Сверить назначение, бренд/модель, размеры, комплектность и другие ключевые параметры, затем открыть карточку и проверить актуальное наличие.'
    if not r['Товар Лемана']:
-    reason+=(' Исходное название восстановлено из истории по точному SKU (однозначное значение), без проверки карточки.' if f.get('_provenance')=='history_exact_sku' else ' Исходное название и ссылка дополнены из свежей таблицы по точной паре SKU×магазин; исходная карточка не проверена.')
+    reason+=' '+name_provenance(f)+' Исходная карточка не проверена.'
    verdict='Проверить в браузере'
    if primary_type(name)=='лейка' and len(litres(name))==len(litres(p['name']))==1 and litres(name)!=litres(p['name']):
     verdict='Отклонить'; reason='В названиях снимка указан разный объём лейки: '+str(next(iter(litres(name))))+' л и '+str(next(iter(litres(p['name']))))+' л. Карточка и актуальность не проверялись.'

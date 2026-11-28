@@ -34,6 +34,8 @@ def main():
   for t in sorted(ids):
    for p,pq in index[shop][t]:
     if t in GENERIC and (not AGRI.search(name) or not AGRI.search(p['name'])):continue
+    # A common producer and package size do not turn drainage or soil additives into fertilizer.
+    if t in GENERIC and re.search(r'удобр',fc.clean(name)) and not re.search(r'удобр',fc.clean(p['name'])):continue
     if not q&pq:continue
     # Protect against mixing different declared package weights or volumes.
     if any({v for d,v in q if d==dim} and {v for d,v in pq if d==dim} and not ({v for d,v in q if d==dim}&{v for d,v in pq if d==dim}) for dim in ('mass_g','vol_ml')):continue

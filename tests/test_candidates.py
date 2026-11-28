@@ -30,6 +30,21 @@ class CandidateTests(unittest.TestCase):
         self.assertNotIn(('2','DNS'),fresh)
         self.assertEqual(fresh[('3','DNS')]['Название товара Лемана'],'Свежий источник')
 
+    def test_index_name_recovery_keeps_provenance_and_priority(self):
+        sku='89355974'
+        queue=[{'SKU':sku,'Магазин':'DNS','Товар Лемана':'','Ссылка Лемана':''},
+               {'SKU':sku,'Магазин':'Палитра','Товар Лемана':'','Ссылка Лемана':''}]
+        fresh={(sku,'Палитра'):{'Название товара Лемана':'Свежий источник'}}
+        fc.recover_history_names(queue,fresh,[])
+        self.assertIn('Латина',fresh[(sku,'DNS')]['Название товара Лемана'])
+        self.assertEqual(fresh[(sku,'DNS')]['_provenance'],'search_index')
+        self.assertIn('lemanapro.ru',fc.name_provenance(fresh[(sku,'DNS')]))
+        self.assertEqual(fresh[(sku,'Палитра')]['Название товара Лемана'],'Свежий источник')
+        restored={}
+        fc.recover_history_names(queue,restored,[{'SKU':sku,'Товар Лемана':'История','Ссылка Лемана':''}])
+        self.assertEqual(restored[(sku,'DNS')]['_provenance'],'history_exact_sku')
+        self.assertEqual(restored[(sku,'DNS')]['Название товара Лемана'],'История')
+
     def test_pot_models_and_volume(self):
         import find_pot_candidates as pots
         self.assertEqual(pots.volume('Кашпо Laurel 2,3 л'),{2300})

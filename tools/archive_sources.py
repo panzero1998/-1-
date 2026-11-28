@@ -45,5 +45,5 @@ def cards():
 def row(r,f,p,reason,verdict='Проверить в браузере'):
  name=r['Товар Лемана'] or f.get('Название товара Лемана','');url=r['Ссылка Лемана'] or f.get('Ссылка Лемана','')
  if not r['Товар Лемана']:
-  reason+=(' Название восстановлено из истории по точному SKU (однозначное значение).' if f.get('_provenance')=='history_exact_sku' else ' Название дополнено из свежей таблицы по точной паре SKU×магазин.')+' Исходная карточка не открывалась.'
+  reason+=' '+fc.name_provenance(f)+' Исходная карточка не открывалась.'
  return [r['SKU'],r['Магазин'],name,url,p['name'],p['url'],'',p['status'],p['article'],p['brand'],p['params'],p['stock'],p['price'],p['category'],verdict,reason,p['evidence'],p['source']]
