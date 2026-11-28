@@ -72,6 +72,23 @@ class CandidateTests(unittest.TestCase):
         self.assertTrue(any(r['вердикт']=='Отклонить' for r in film))
         self.assertTrue(any(r['вердикт']=='Проверить в браузере' for r in film))
 
+    def test_packaging_and_decision_rules(self):
+        import find_packaging_discrepancies as pack
+        import audit_decisions as audit
+        self.assertEqual(pack.mismatch('Фитолавин 20 мл', 'Фитолавин 10 мл'), ('vol_ml',20,10))
+        self.assertIsNone(pack.mismatch('5 мл', '5 г'))
+        self.assertIsNone(pack.mismatch('5 мл 20 г', '10 мл'))
+        self.assertIsNone(pack.mismatch('5 л', '5000 мл'))
+        row={'SKU':'10733806','исходное название':'МУФТА НР/НР 1/2',
+             'название кандидата':'Муфта 1/2 х 3/4 в/в', 'вердикт':'Проверить в браузере',
+             'конкретная причина':''}
+        audit.apply(row)
+        self.assertEqual(row['вердикт'],'Отклонить')
+        self.assertIn('резьба',row['конкретная причина'])
+        row['вердикт']='Отклонить';row['конкретная причина']='Ручной отказ'
+        audit.apply(row)
+        self.assertEqual(row['конкретная причина'],'Ручной отказ')
+
     def test_combined_coverage(self):
         import collections
         with zipfile.ZipFile(fc.HANDOFF) as z:

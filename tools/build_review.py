@@ -3,8 +3,9 @@
 import csv, json, zipfile
 from pathlib import Path
 import find_candidates as fc
+import audit_decisions
 ROOT=fc.ROOT
-FILES=[ROOT/'results/new_candidates_browser_review.csv',ROOT/'results/rare_model_candidates.csv',ROOT/'results/pot_model_candidates.csv',ROOT/'results/garden_product_candidates.csv',ROOT/'results/dimensioned_garden_candidates.csv',ROOT/'results/model_code_candidates.csv',ROOT/'results/live_search_candidates.csv']
+FILES=[ROOT/'results/new_candidates_browser_review.csv',ROOT/'results/rare_model_candidates.csv',ROOT/'results/pot_model_candidates.csv',ROOT/'results/garden_product_candidates.csv',ROOT/'results/dimensioned_garden_candidates.csv',ROOT/'results/model_code_candidates.csv',ROOT/'results/live_search_candidates.csv',ROOT/'results/packaging_discrepancies.csv']
 OBS=ROOT/'results/manual_observations.json'
 OUT=ROOT/'results/combined_results.csv'
 
@@ -21,6 +22,7 @@ def main():
      for field,value in o['fields'].items():
       if field not in fc.FIELDS:raise ValueError('unknown field '+field)
       r[field]=value
+    audit_decisions.apply(r)
     rows.append(r)
  missing=set(table)-found
  if missing:raise ValueError('manual observations not found in candidate lists: '+str(missing))
