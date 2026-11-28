@@ -5,7 +5,7 @@ The 14,010 jobs are independent pair × three archive shards; they are not
 14,010 OS threads or network requests. Output is a ranked review queue, never
 an assertion of equivalence, current stock, or even an active page.
 """
-import concurrent.futures as futures
+import asyncio, concurrent.futures as futures
 import collections, csv, math, re, time
 import find_candidates as fc
 import archive_sources as ar
@@ -53,9 +53,22 @@ def main():
    score=rarity+3*bool(sharedq)+3*bool(a and a==b)
    found.append((score,r,f,p,common,sharedq))
   return sorted(found,key=lambda x:-x[0])[:8]
- jobs=((r,s) for r in q for s in range(SHARDS)); results=[]; submitted=len(q)*SHARDS
- with futures.ThreadPoolExecutor(max_workers=THREADS,thread_name_prefix='archive') as ex:
-  for matches in ex.map(job,jobs):results.extend(matches)
+ jobs=[(r,s) for r in q for s in range(SHARDS)]; results=[]; submitted=len(jobs)
+ async def dispatch():
+  # One coroutine per pair/shard, with actual CPU work bounded by a thread pool.
+  # Coroutines can wait simultaneously; they are not OS threads or network workers.
+  active=0; peak=0
+  loop=asyncio.get_running_loop()
+  with futures.ThreadPoolExecutor(max_workers=THREADS,thread_name_prefix='archive') as ex:
+   async def worker(item):
+    nonlocal active,peak
+    active+=1; peak=max(peak,active)
+    try:return await loop.run_in_executor(ex,job,item)
+    finally:active-=1
+   matches=await asyncio.gather(*(worker(item) for item in jobs))
+  return matches,peak
+ batches,peak=asyncio.run(dispatch())
+ for matches in batches:results.extend(matches)
  results.sort(key=lambda x:(int(x[1]['Попыток'] or 0)>0,-x[0],x[1]['SKU'],x[3]['url']))
  dedup=set();rows=[]
  for score,r,f,p,common,sharedq in results:
@@ -66,5 +79,5 @@ def main():
   rows.append([round(score,2)]+ar.row(r,f,p,reason))
  with OUT.open('w',encoding='utf-8-sig',newline='') as out:
   writer=csv.writer(out);writer.writerow(['рейтинг подсказки']+fc.FIELDS);writer.writerows(rows)
- print(f'Независимых заданий: {submitted}; максимум рабочих потоков: {THREADS}; архивных карточек: {sum(map(len,data.values()))}; подсказок: {len(rows)}; пар: {len({(x[1],x[2]) for x in rows})}; секунд: {time.monotonic()-start:.1f}')
+ print(f'Независимых заданий: {submitted}; пик одновременно живых корутин: {peak}; максимум рабочих потоков: {THREADS}; архивных карточек: {sum(map(len,data.values()))}; подсказок: {len(rows)}; пар: {len({(x[1],x[2]) for x in rows})}; секунд: {time.monotonic()-start:.1f}')
 if __name__=='__main__':main()
