@@ -62,6 +62,16 @@ class CandidateTests(unittest.TestCase):
                 was_old|=is_old
         self.assertTrue(seen)
 
+    def test_new_size_discrepancies(self):
+        with (ROOT/'results/dimensioned_garden_candidates.csv').open(encoding='utf-8-sig', newline='') as f:
+            rows=list(csv.DictReader(f))
+        chains=[r for r in rows if r['SKU'] in ('89372625','18825975')]
+        self.assertTrue(chains)
+        self.assertTrue(all(r['вердикт']=='Отклонить' and 'звеньев' in r['конкретная причина'] for r in chains))
+        film=[r for r in rows if r['SKU']=='89471803']
+        self.assertTrue(any(r['вердикт']=='Отклонить' for r in film))
+        self.assertTrue(any(r['вердикт']=='Проверить в браузере' for r in film))
+
     def test_combined_coverage(self):
         import collections
         with zipfile.ZipFile(fc.HANDOFF) as z:

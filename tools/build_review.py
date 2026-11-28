@@ -4,7 +4,7 @@ import csv, json, zipfile
 from pathlib import Path
 import find_candidates as fc
 ROOT=fc.ROOT
-FILES=[ROOT/'results/new_candidates_browser_review.csv',ROOT/'results/rare_model_candidates.csv',ROOT/'results/pot_model_candidates.csv']
+FILES=[ROOT/'results/new_candidates_browser_review.csv',ROOT/'results/rare_model_candidates.csv',ROOT/'results/pot_model_candidates.csv',ROOT/'results/garden_product_candidates.csv',ROOT/'results/dimensioned_garden_candidates.csv',ROOT/'results/model_code_candidates.csv',ROOT/'results/live_search_candidates.csv']
 OBS=ROOT/'results/manual_observations.json'
 OUT=ROOT/'results/combined_results.csv'
 
