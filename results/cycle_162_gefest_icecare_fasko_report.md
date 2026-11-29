@@ -66,8 +66,8 @@
 
 ## Текущее состояние
 
-- `results/combined_results.csv`: **246 строк, 121 пара** — **Отклонить 227 / Подтвердить 13 / Проверить в браузере 6**.
-- `results/manual_observations.json`: **76 наблюдений**.
+- `results/combined_results.csv`: **247 строк, 121 пара** — **Отклонить 227 / Подтвердить 14 / Проверить в браузере 6**.
+- `results/manual_observations.json`: **77 наблюдений**.
 - Код и JSON в этом цикле не менялись.
 
 ARENA_CYCLE_DONE
