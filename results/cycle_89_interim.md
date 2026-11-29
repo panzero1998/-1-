@@ -80,7 +80,7 @@
 
 Выполнены `python3 tools/rebuild_all.py` и `python3 -m unittest discover -s tests -q`; пройдены **12/12** тестов. После пересборки: очередь — 4 671 строка данных, `live_search_candidates.csv` — 76, `combined_results.csv` — 272, `manual_observations.json` — 102. У всех десяти выбранных пар остаётся 0 кандидатных строк, 0 combined rows и 0 связанных observations.
 
-Подробный итог — [`results/cycle_89_torf_shovels_chains_report.md`](cycle_89_torf_shovels_chains_report.md). `ARENA_CYCLE_DONE` не дублируется в этой промежуточной заметке.
+Подробный итог — [`results/cycle_89_torf_shovels_chains_report.md`](cycle_89_torf_shovels_chains_report.md). Компактная таблица с кликабельными ссылками и отдельными URL — [`results/cycle_89_lemana_competitor_links.xlsx`](cycle_89_lemana_competitor_links.xlsx). `ARENA_CYCLE_DONE` не дублируется в этой промежуточной заметке.
 
 ## Рабочие правила цикла
 
