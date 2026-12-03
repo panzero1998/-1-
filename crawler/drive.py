@@ -8,7 +8,9 @@
 """
 from __future__ import annotations
 
+import gzip
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -42,23 +44,62 @@ def split_large_file(path: Path, chunk_size: int = MAX_FILE_BYTES) -> list[Path]
     return parts
 
 
+def _versioned_name(path: Path, version: int) -> str:
+    """Имя файла с версией: categories.csv.gz -> categories_v1.csv.gz."""
+    name = path.name
+    tail = ""
+    if name.endswith(".gz"):
+        name, tail = name[:-3], ".gz"
+    if name.lower().endswith(".csv"):
+        base, ext = name[:-4], ".csv"
+    else:
+        base, ext = Path(name).stem, Path(name).suffix
+    return f"{base}_v{version}{ext}{tail}"
+
+
+# Канонический порядок выгрузки в Drive. Первые три файла уже загружены,
+# поэтому порядок менять нельзя: он же зафиксирован в NIGHT_STATUS.
+# compress=True означает, что перед выгрузкой файл пакуется в .gz.
+PUBLISH_MANIFEST: tuple[tuple[str, str, str, bool], ...] = (
+    ("NIGHT_STATUS.txt", "NIGHT_STATUS_v{version}.txt", "text/plain", False),
+    ("products_full.csv", "products_full_v{version}.csv", "text/csv", False),
+    ("product_attributes.jsonl", "product_attributes_v{version}.jsonl", "application/x-ndjson", False),
+    ("crawl_progress.csv", "crawl_progress_v{version}.csv", "text/csv", False),
+    ("crawl_errors.csv", "crawl_errors_v{version}.csv.gz", "application/gzip", True),
+    ("verified_product_urls.csv", "verified_product_urls_v{version}.csv.gz", "application/gzip", True),
+    ("categories.csv.gz", "categories_v{version}.csv.gz", "application/gzip", False),
+)
+
+
+def gzip_copy(source: Path, target: Path) -> Path:
+    """Сжимает файл в .gz рядом с ним (идемпотентно)."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(source, "rb") as src:
+        with gzip.open(target, "wb", compresslevel=9) as dst:
+            shutil.copyfileobj(src, dst)
+    return target
+
+
 def build_upload_plan(exports_dir: Path, version: int) -> list[dict]:
-    """План выгрузки: имя с версией, mime, размер, пауза после загрузки."""
+    """План выгрузки по манифесту: имя с версией, mime, размер, пауза."""
     exports_dir = Path(exports_dir)
     plan: list[dict] = []
-    for path in sorted(exports_dir.iterdir()):
-        if not path.is_file():
+    for source_name, drive_name, mime, compress in PUBLISH_MANIFEST:
+        source = exports_dir / source_name
+        if not source.is_file():
             continue
-        if path.suffix == ".tmp":
-            continue
+        if compress:
+            path = source.with_suffix(source.suffix + ".gz")
+            if not path.is_file() or path.stat().st_mtime < source.stat().st_mtime:
+                gzip_copy(source, path)
+        else:
+            path = source
         for part in split_large_file(path):
-            name = f"{part.stem}_v{version}{part.suffix}"
-            if part != path:
-                name = f"{part.stem.replace(part.suffix, '')}_v{version}{part.suffix}"
             plan.append({
-                "name": name,
+                "name": drive_name.format(version=version) if part is path
+                        else _versioned_name(part, version),
                 "path": str(part),
-                "mime": MIME_TYPES.get(part.suffix, "application/octet-stream"),
+                "mime": mime,
                 "size": part.stat().st_size,
                 "pause_after_seconds": MIN_UPLOAD_PAUSE_SECONDS,
             })

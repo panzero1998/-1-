@@ -1,51 +1,51 @@
 [
   {
     "name": "NIGHT_STATUS_v1.txt",
-    "path": "/tmp/decor-run/exports/NIGHT_STATUS.txt",
+    "path": "exports/NIGHT_STATUS.txt",
     "mime": "text/plain",
-    "size": 1220,
-    "pause_after_seconds": 16
-  },
-  {
-    "name": "categories.csv_v1.gz",
-    "path": "/tmp/decor-run/exports/categories.csv.gz",
-    "mime": "application/gzip",
-    "size": 14864,
-    "pause_after_seconds": 16
-  },
-  {
-    "name": "crawl_errors_v1.csv",
-    "path": "/tmp/decor-run/exports/crawl_errors.csv",
-    "mime": "text/csv",
-    "size": 48917,
-    "pause_after_seconds": 16
-  },
-  {
-    "name": "crawl_progress_v1.csv",
-    "path": "/tmp/decor-run/exports/crawl_progress.csv",
-    "mime": "text/csv",
-    "size": 645,
-    "pause_after_seconds": 16
-  },
-  {
-    "name": "product_attributes_v1.jsonl",
-    "path": "/tmp/decor-run/exports/product_attributes.jsonl",
-    "mime": "application/x-ndjson",
-    "size": 4739938,
+    "size": 1384,
     "pause_after_seconds": 16
   },
   {
     "name": "products_full_v1.csv",
-    "path": "/tmp/decor-run/exports/products_full.csv",
+    "path": "exports/products_full.csv",
     "mime": "text/csv",
     "size": 7310988,
     "pause_after_seconds": 16
   },
   {
-    "name": "verified_product_urls_v1.csv",
-    "path": "/tmp/decor-run/exports/verified_product_urls.csv",
+    "name": "product_attributes_v1.jsonl",
+    "path": "exports/product_attributes.jsonl",
+    "mime": "application/x-ndjson",
+    "size": 4739938,
+    "pause_after_seconds": 16
+  },
+  {
+    "name": "crawl_progress_v1.csv",
+    "path": "exports/crawl_progress.csv",
     "mime": "text/csv",
-    "size": 557128,
+    "size": 648,
+    "pause_after_seconds": 16
+  },
+  {
+    "name": "crawl_errors_v1.csv.gz",
+    "path": "exports/crawl_errors.csv.gz",
+    "mime": "application/gzip",
+    "size": 3360,
+    "pause_after_seconds": 16
+  },
+  {
+    "name": "verified_product_urls_v1.csv.gz",
+    "path": "exports/verified_product_urls.csv.gz",
+    "mime": "application/gzip",
+    "size": 45601,
+    "pause_after_seconds": 16
+  },
+  {
+    "name": "categories_v1.csv.gz",
+    "path": "exports/categories.csv.gz",
+    "mime": "application/gzip",
+    "size": 14864,
     "pause_after_seconds": 16
   }
 ]
