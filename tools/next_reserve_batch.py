@@ -53,7 +53,7 @@ def load_reserve(include_claimed=False):
             done_pairs.add((r['SKU'], r['магазин']))
             done_skus.add(r['SKU'])
     if OBS.exists():
-        with OBS.open(encoding='utf-8') as f:
+        with OBS.open(encoding='utf-8-sig') as f:
             done_skus |= {o['SKU'] for o in json.load(f)}
     if not include_claimed:
         rep_skus, rep_pairs = claimed_by_reports()
