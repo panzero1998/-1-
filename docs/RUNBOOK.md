@@ -87,11 +87,31 @@ python -m crawler.cli backup          # wal_checkpoint(TRUNCATE) + gzip + про
 ```
 
 * `crawler_master.sqlite3.gz` — бэкап базы; при следующем старте `init_db`
-  распаковывает его атомарно, если самой базы нет или она меньше 1 МБ;
+  распаковывает его атомарно, если самой базы нет или она меньше 1 МБ.
+  В CI база лежит в `$RUN/data/`, поэтому `.gz` публикуется в ветке данных
+  вместе с выгрузками (`data/crawler_master.sqlite3.gz`);
 * выгрузки в Drive — строго последовательно, **пауза ≥ 16 секунд** между
   файлами (иначе Drive отвечает `file_transfer_failed: Merge is rate-limiting
   file uploads`);
 * файл больше 25 МБ режется на части (`split_large_file`).
+
+### 6.1 Два разных лимита загрузки в Drive
+
+Ограничений два, и путать их нельзя:
+
+1. **Лимит Drive API** (`file_transfer_failed: Merge is rate-limiting file
+   uploads`) — снимается паузой ≥ 16 секунд между файлами. Обходится
+   последовательной выгрузкой по плану `drive_upload_plan.json`.
+2. **Лимит Arena на передачу файла в коннектор** (`Arena did not send this
+   file to the app`, «try again in at least 15 seconds») — это уже не лимит
+   Google, а ограничение самой платформы на число передач файлов за ответ.
+   Он не снимается паузой: следующий вызов `upload_file` в том же ответе
+   будет отклонён заранее.
+
+Когда включён второй лимит, файлы до 25 МБ загружаются **инлайново**:
+`create_file` (пустой файл) → `update_file_content` с `is_base64=true`.
+Так уже выгружены `crawl_progress_v1.csv`, `categories_v1.csv.gz`,
+`crawl_errors_v1.csv.gz`, `verified_product_urls_v1.csv.gz`.
 
 ## 7. Ошибки, которых нельзя допускать
 
