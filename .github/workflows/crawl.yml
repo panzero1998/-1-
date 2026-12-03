@@ -46,7 +46,7 @@ jobs:
       LIMIT: ${{ inputs.limit || '1200' }}
       MAX_SECONDS: ${{ inputs.max_seconds || '240' }}
       VERSION: ${{ inputs.version || '1' }}
-      RUN: ${{ runner.temp }}/run
+      RUN: /tmp/decor-run
       DATA_BRANCH: data/dekor-crawl
     steps:
       - uses: actions/checkout@v4
@@ -127,7 +127,7 @@ jobs:
         with:
           name: decor-crawl-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/run/exports/
-            ${{ runner.temp }}/run/data/crawler_master.sqlite3.gz
+            /tmp/decor-run/exports/
+            /tmp/decor-run/data/crawler_master.sqlite3.gz
           retention-days: 14
           if-no-files-found: ignore

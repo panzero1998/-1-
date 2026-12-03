@@ -39,7 +39,7 @@ jobs:
     env:
       DOMAINS: ${{ inputs.domains }}
       SAMPLES: ${{ inputs.samples || '2' }}
-      RUN: ${{ runner.temp }}/run
+      RUN: /tmp/decor-run
       DATA_BRANCH: data/dekor-crawl
     steps:
       - uses: actions/checkout@v4
@@ -83,6 +83,6 @@ jobs:
         with:
           name: decor-probe-${{ github.run_id }}
           path: |
-            ${{ runner.temp }}/run/data/samples/
+            /tmp/decor-run/data/samples/
           retention-days: 14
           if-no-files-found: ignore
