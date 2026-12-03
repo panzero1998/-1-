@@ -1,0 +1,10 @@
+domain,discovered,verified,extracted,duplicates,errors,queue_remaining,last_update,next_action
+8,999111.ru,6803,1500,1500,0,0,5303,2026-12-03T15:53:12Z,stage_c
+9,climate-group.ru,0,0,0,0,0,0,2026-12-03T15:53:12Z,done
+5,karniz.ru,7190,1233,1233,0,0,5957,2026-12-03T15:49:26Z,stage_c
+3,komus.ru,0,0,0,0,0,0,2026-12-03T15:41:24Z,done
+6,leonardo.ru,0,0,0,0,0,0,2026-12-03T15:49:26Z,done
+2,oboi-palitra.ru,13729,0,0,0,13,13716,2026-12-03T15:41:24Z,review
+4,oboideco.ru,5981,685,681,0,224,5072,2026-12-03T15:45:25Z,stage_c
+7,palitra-vl.ru,0,0,0,0,0,0,2026-12-03T15:49:26Z,done
+1,stenova.ru,7010,557,532,0,0,6453,2026-12-03T15:34:52Z,stage_c
