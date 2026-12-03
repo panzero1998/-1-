@@ -191,13 +191,22 @@ def from_jsonld(node: dict) -> Extraction:
     if isinstance(category, list) and category:
         category = _ld_name(category)
     if isinstance(category, str):
-        out.category = clean_text(category, 300)
-        if "/" in out.category:
-            parts = [p.strip() for p in out.category.split("/") if p.strip()]
-            if parts:
-                out.category = parts[-1]
-                out.category_path = " / ".join(parts)
-                out.subcategory = parts[-2] if len(parts) > 1 else None
+        category_text = clean_text(category, 300)
+        # некоторые сайты кладут в category название товара — это не категория
+        if category_text and out.title:
+            title_low = out.title.strip().lower()
+            cat_low = category_text.strip().lower()
+            code = title_low.split()[-1] if title_low else ""
+            if cat_low == title_low or (len(code) >= 4 and code in cat_low):
+                category_text = None
+        if category_text:
+            out.category = category_text
+            if "/" in out.category:
+                parts = [p.strip() for p in out.category.split("/") if p.strip()]
+                if parts:
+                    out.category = parts[-1]
+                    out.category_path = " / ".join(parts)
+                    out.subcategory = parts[-2] if len(parts) > 1 else None
     # offers
     offers = node.get("offers")
     if isinstance(offers, dict):
@@ -266,7 +275,13 @@ def from_microdata(soup: BeautifulSoup) -> Extraction:
     out.model = clean_text(prop("model"), 100)
     out.barcode = clean_text(prop("gtin13") or prop("gtin") or prop("gtin12"), 100)
     out.brand = clean_text(prop("brand"), 200)
-    out.category = clean_text(prop("category"), 300)
+    category = clean_text(prop("category"), 300)
+    if category:
+        parts = [p.strip() for p in category.replace(" / ", "/").split("/") if p.strip()]
+        if parts:
+            out.category = parts[-1]
+            out.category_path = " / ".join(parts)
+            out.subcategory = parts[-2] if len(parts) > 1 else None
     out.image_url = prop("image")
     price_raw = prop("price")
     if price_raw is None:
@@ -331,6 +346,19 @@ def from_css(soup: BeautifulSoup, selectors: dict) -> Extraction:
             name, value = _split_spec(row.get_text(" ", strip=True))
             if name and value:
                 out.attributes.setdefault(name, value)
+    # парные селекторы: имя и значение лежат рядом, разделителя нет
+    for pair in selectors.get("attribute_pairs", []) or []:
+        try:
+            name_sel, value_sel = pair[0], pair[1]
+        except (TypeError, IndexError):
+            continue
+        names = soup.select(name_sel)
+        values = soup.select(value_sel)
+        for name_node, value_node in zip(names, values):
+            name = clean_text(name_node.get_text(" ", strip=True), 200)
+            value = clean_text(value_node.get_text(" ", strip=True), 1000)
+            if name and value:
+                out.attributes.setdefault(name, value)
     return out
 
 
@@ -387,6 +415,20 @@ def price_from_text(soup: BeautifulSoup, product_url: str) -> float | None:
     return None
 
 
+def article_from_text(soup: BeautifulSoup) -> str | None:
+    """Ищет артикул в видимом тексте («Артикул PL71502-12», «арт. 9810725200»).
+
+    Значение обязано содержать цифру — иначе цепляется мусор из подсказок
+    поиска («Введите артикул или название коллекции»).
+    """
+    text = soup.get_text(" ", strip=True)
+    for match in ARTICLE_TEXT_RE.finditer(text):
+        value = clean_text(match.group(1), 100)
+        if value and any(ch.isdigit() for ch in value):
+            return value
+    return None
+
+
 def from_text(soup: BeautifulSoup) -> Extraction:
     """Fallback: h1 + цена в тексте + артикул + наличие + характеристики."""
     out = Extraction(source="text")
@@ -404,9 +446,13 @@ def from_text(soup: BeautifulSoup) -> Extraction:
     out.price = price_from_text(soup, "")
     # артикул
     body_text = soup.get_text(" ", strip=True)
-    article_match = ARTICLE_TEXT_RE.search(body_text)
-    if article_match:
-        out.seller_article = clean_text(article_match.group(1), 100)
+    for article_match in ARTICLE_TEXT_RE.finditer(body_text):
+        value = clean_text(article_match.group(1), 100)
+        if value and any(ch.isdigit() for ch in value):
+            out.seller_article = value
+            break
+    if out.seller_article is None:
+        out.seller_article = article_from_text(soup)
     # наличие
     if OUT_STOCK_RE.search(body_text):
         out.availability = "OutOfStock"
@@ -436,21 +482,28 @@ def from_text(soup: BeautifulSoup) -> Extraction:
 # --------------------------------------------------------------------------- сборка
 
 def _breadcrumbs(soup: BeautifulSoup) -> list[str]:
+    """Хлебные крошки. Отсекаем мега-меню: не больше 12 пунктов."""
     out: list[str] = []
     seen: set[str] = set()
     for sel in (
-        '[class*="breadcrumb"] a',
-        'nav[aria-label*="readcrumb"] a',
         '.breadcrumbs a',
+        'nav[aria-label*="readcrumb"] a',
         '.breadcrumb a',
+        '[class*="breadcrumb"] a',
     ):
         for node in soup.select(sel):
             text = clean_text(node.get_text(" ", strip=True), 120)
-            if text and text.lower() not in seen and text.lower() not in {"главная", "home"}:
-                seen.add(text.lower())
-                out.append(text)
+            href = node.get("href") or ""
+            if not text or "?" in href:
+                continue
+            if text.lower() in seen or text.lower() in {"главная", "home", "каталог"}:
+                continue
+            seen.add(text.lower())
+            out.append(text)
         if out:
             break
+    if len(out) > 12:
+        return []
     return out
 
 
@@ -502,9 +555,19 @@ def extract(html: str, url: str, domain_cfg, min_price: float = 10.0) -> Extract
         result.merge(css, "css")
     if domain_cfg.structured_data == "text" and (result.title is None or result.price is None):
         result.merge(from_text(soup), "text")
+    # артикул ищем в тексте всегда: без него карточка не проходит валидацию
+    if not (result.seller_article or result.manufacturer_article or result.model):
+        result.seller_article = article_from_text(soup)
 
     # хлебные крошки — источник категории
     crumbs = _breadcrumbs(soup)
+    if crumbs and result.title:
+        # последняя крошка часто повторяет название товара — она нам не нужна
+        title_low = result.title.strip().lower()
+        last_low = crumbs[-1].strip().lower()
+        code = title_low.split()[-1] if title_low else ""
+        if last_low == title_low or (len(code) >= 4 and code in last_low):
+            crumbs = crumbs[:-1]
     if crumbs:
         result.category_path = result.category_path or " / ".join(crumbs)
         result.category = result.category or crumbs[-1]

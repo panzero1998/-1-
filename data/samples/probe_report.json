@@ -2,11 +2,11 @@
   {
     "domain": "stenova.ru",
     "base_url": "https://www.stenova.ru",
-    "probed_at": "2026-12-03T14:05:22Z",
+    "probed_at": "2026-12-03T15:19:15Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 2.5,
+      "elapsed": 1.37,
       "error": null
     },
     "robots": {
@@ -32,7 +32,7 @@
       {
         "url": "https://www.stenova.ru/stenova-home/spalnya/pledy/",
         "status": 200,
-        "elapsed": 0.58,
+        "elapsed": 0.42,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/stenova.ru/sample_1.html",
         "structured_data": {
@@ -67,7 +67,7 @@
       {
         "url": "https://www.stenova.ru/stenova-home/spalnya/pokryvala/",
         "status": 200,
-        "elapsed": 0.63,
+        "elapsed": 0.56,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/stenova.ru/sample_2.html",
         "structured_data": {
@@ -105,11 +105,11 @@
   {
     "domain": "oboi-palitra.ru",
     "base_url": "https://oboi-palitra.ru",
-    "probed_at": "2026-12-03T14:05:28Z",
+    "probed_at": "2026-12-03T15:19:19Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 1.23,
+      "elapsed": 0.91,
       "error": null
     },
     "robots": {
@@ -137,7 +137,7 @@
       {
         "url": "https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_12/",
         "status": 200,
-        "elapsed": 0.2,
+        "elapsed": 0.15,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/oboi-palitra.ru/sample_1.html",
         "structured_data": {
@@ -167,7 +167,7 @@
       {
         "url": "https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_44/",
         "status": 200,
-        "elapsed": 0.2,
+        "elapsed": 0.14,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/oboi-palitra.ru/sample_2.html",
         "structured_data": {
@@ -201,11 +201,11 @@
   {
     "domain": "komus.ru",
     "base_url": "https://www.komus.ru",
-    "probed_at": "2026-12-03T14:05:32Z",
+    "probed_at": "2026-12-03T15:19:23Z",
     "channel": "firecrawl",
     "homepage": {
       "status": 503,
-      "elapsed": 0.18,
+      "elapsed": 0.2,
       "error": null
     },
     "robots": {
@@ -233,11 +233,11 @@
   {
     "domain": "oboideco.ru",
     "base_url": "https://oboideco.ru",
-    "probed_at": "2026-12-03T14:09:09Z",
+    "probed_at": "2026-12-03T15:22:57Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 1.83,
+      "elapsed": 1.6,
       "error": null
     },
     "robots": {
@@ -260,7 +260,7 @@
       {
         "url": "https://oboideco.ru/vinilovye/alessandro_allori/argiano/alessandro_allori_argiano_15034_6/",
         "status": 200,
-        "elapsed": 0.66,
+        "elapsed": 0.57,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/oboideco.ru/sample_1.html",
         "structured_data": {
@@ -289,7 +289,7 @@
       {
         "url": "https://oboideco.ru/vinilovye/alessandro_allori/argiano/alessandro_allori_argiano_15024_6/",
         "status": 200,
-        "elapsed": 0.68,
+        "elapsed": 0.56,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/oboideco.ru/sample_2.html",
         "structured_data": {
@@ -322,11 +322,11 @@
   {
     "domain": "karniz.ru",
     "base_url": "https://www.karniz.ru",
-    "probed_at": "2026-12-03T14:09:14Z",
+    "probed_at": "2026-12-03T15:23:01Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 1.91,
+      "elapsed": 1.82,
       "error": null
     },
     "robots": {
@@ -345,7 +345,7 @@
       {
         "url": "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_kubok_zoloto_antik_200sm/",
         "status": 200,
-        "elapsed": 0.35,
+        "elapsed": 0.48,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/karniz.ru/sample_1.html",
         "structured_data": {
@@ -373,7 +373,7 @@
       {
         "url": "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_shar_kristalnyy_zoloto_antik_200sm/",
         "status": 200,
-        "elapsed": 0.37,
+        "elapsed": 0.53,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/karniz.ru/sample_2.html",
         "structured_data": {
@@ -405,11 +405,11 @@
   {
     "domain": "leonardo.ru",
     "base_url": "https://www.leonardo.ru",
-    "probed_at": "2026-12-03T14:09:18Z",
+    "probed_at": "2026-12-03T15:23:05Z",
     "channel": "firecrawl",
     "homepage": {
       "status": 403,
-      "elapsed": 0.24,
+      "elapsed": 0.17,
       "error": null
     },
     "robots": {
@@ -426,11 +426,11 @@
   {
     "domain": "palitra-vl.ru",
     "base_url": "https://palitra-vl.ru",
-    "probed_at": "2026-12-03T14:09:18Z",
+    "probed_at": "2026-12-03T15:23:06Z",
     "channel": "proxy",
     "homepage": {
       "status": 403,
-      "elapsed": 0.87,
+      "elapsed": 1.34,
       "error": null
     },
     "robots": {
@@ -447,11 +447,11 @@
   {
     "domain": "999111.ru",
     "base_url": "https://999111.ru",
-    "probed_at": "2026-12-03T14:09:19Z",
+    "probed_at": "2026-12-03T15:23:07Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 1.15,
+      "elapsed": 2.72,
       "error": null
     },
     "robots": {
@@ -476,7 +476,7 @@
       {
         "url": "https://999111.ru/product/aerator-kanaliz-sinikon-110-abs-79-l-s-ser-srz-ut-00003438",
         "status": 200,
-        "elapsed": 0.23,
+        "elapsed": 0.18,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/999111.ru/sample_1.html",
         "structured_data": {
@@ -505,7 +505,7 @@
       {
         "url": "https://999111.ru/product/aerator-kanaliz-sinikon-110-abs-79-l-s-ser-srz-ut-00003438",
         "status": 200,
-        "elapsed": 0.22,
+        "elapsed": 0.18,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/999111.ru/sample_2.html",
         "structured_data": {
@@ -538,11 +538,11 @@
   {
     "domain": "climate-group.ru",
     "base_url": "https://climate-group.ru",
-    "probed_at": "2026-12-03T14:09:23Z",
+    "probed_at": "2026-12-03T15:23:12Z",
     "channel": "firecrawl",
     "homepage": {
       "status": 200,
-      "elapsed": 1.36,
+      "elapsed": 0.89,
       "error": null
     },
     "robots": {

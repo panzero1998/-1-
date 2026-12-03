@@ -82,7 +82,8 @@ def cmd_discover(args) -> int:
               f"в очереди +{stats_a.get('added', 0)}")
         if not args.skip_stage_b:
             print(f"[stage B] {dc.domain} …")
-            stats_b = stage_b(conn, dc, http)
+            stats_b = stage_b(conn, dc, http,
+                                 max_seconds=min(settings.soft_deadline_seconds, 90))
             print(f"  страниц разделов: {stats_b.get('category_pages', 0)}, "
                   f"в очереди +{stats_b.get('added', 0)}")
     conn.close()
@@ -138,6 +139,26 @@ def cmd_status(args) -> int:
     total = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
     attrs = conn.execute("SELECT COUNT(*) FROM product_attributes").fetchone()[0]
     print(f"\nИТОГО: товаров {total}, характеристик {attrs}")
+    conn.close()
+    return 0
+
+
+def cmd_sample(args) -> int:
+    """Печать случайной выборки карточек — ручная сверка (раздел 10 промта)."""
+    conn, _ = _open(args)
+    rows = conn.execute(
+        """SELECT domain, url, title, brand, seller_article, manufacturer_article,
+                  price, currency, availability, category, attributes_json
+           FROM products ORDER BY RANDOM() LIMIT ?""",
+        (args.count,),
+    ).fetchall()
+    for i, row in enumerate(rows, start=1):
+        attrs = json.loads(row["attributes_json"] or "{}")
+        print(f"--- {i}. {row['domain']} | {row['title']}")
+        print(f"    url={row['url']}")
+        print(f"    brand={row['brand']!r} sku={row['seller_article']!r} mpn={row['manufacturer_article']!r}")
+        print(f"    price={row['price']} {row['currency']} availability={row['availability']}")
+        print(f"    category={row['category']!r} attrs={len(attrs)}: {list(attrs.items())[:4]}")
     conn.close()
     return 0
 
@@ -201,6 +222,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_status = sub.add_parser("status", help="счётчики по доменам")
     p_status.set_defaults(func=cmd_status)
+
+    p_sample = sub.add_parser("sample", help="случайная выборка карточек для сверки")
+    p_sample.add_argument("--count", type=int, default=10)
+    p_sample.set_defaults(func=cmd_sample)
 
     p_backup = sub.add_parser("backup", help="checkpoint + gzip-бэкап БД")
     p_backup.set_defaults(func=cmd_backup)

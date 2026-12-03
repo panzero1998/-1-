@@ -4,6 +4,8 @@ name: decor-crawler
 # Этапы A (sitemap) -> B (разделы и пагинация) -> C (извлечение) -> экспорт.
 # Результат публикуется в ветку данных data/dekor-crawl, откуда агент
 # забирает базу и выгружает её в Google Drive.
+#
+# Важно: глобальные ключи (--db, --exports) указываются ДО имени команды.
 
 on:
   workflow_dispatch:
@@ -19,7 +21,7 @@ on:
       limit:
         description: "Лимит карточек на домен за прогон"
         required: false
-        default: "1200"
+        default: "1500"
       max_seconds:
         description: "Мягкий дедлайн на домен, секунд"
         required: false
@@ -43,7 +45,7 @@ jobs:
     env:
       STAGE: ${{ inputs.stage || 'crawl' }}
       DOMAINS: ${{ inputs.domains }}
-      LIMIT: ${{ inputs.limit || '1200' }}
+      LIMIT: ${{ inputs.limit || '1500' }}
       MAX_SECONDS: ${{ inputs.max_seconds || '240' }}
       VERSION: ${{ inputs.version || '1' }}
       RUN: /tmp/decor-run
@@ -79,7 +81,6 @@ jobs:
         if: ${{ env.STAGE == 'probe' || env.STAGE == 'all' }}
         continue-on-error: true
         run: |
-          mkdir -p "$RUN"
           python -m crawler.cli --db "$RUN/crawler_master.sqlite3" probe \
             --domains "$DOMAINS" --samples 2 --out "$RUN/data/samples"
 
@@ -88,24 +89,10 @@ jobs:
         run: |
           python -m crawler.cli --db "$RUN/crawler_master.sqlite3" discover --domains "$DOMAINS"
 
-      - name: Stage C - extract product cards
-        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+      - name: Backup and publish after discovery
+        if: always()
         run: |
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" extract --domains "$DOMAINS" \
-            --limit "$LIMIT" --max-seconds "$MAX_SECONDS"
-
-      - name: Export and backup
-        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
-        run: |
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" export --version "$VERSION" \
-            --exports "$RUN/exports" \
-            --next-step "выгрузить в Drive и сверить выборку карточек"
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" backup
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" status
-
-      - name: Publish data to data branch
-        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
-        run: |
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" backup || true
           git config user.name  'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
           git fetch origin "$DATA_BRANCH" || true
@@ -114,6 +101,42 @@ jobs:
           else
             git checkout -B "$DATA_BRANCH"
           fi
+          # возвращаем актуальный код движка (ветка данных могла отставать)
+          git checkout "$GITHUB_SHA" -- crawler config tests requirements.txt .github/workflows || true
+          mkdir -p data exports
+          cp -r "$RUN/data/." data/ || true
+          git add -A data exports
+          git commit -m "data: очередь и состояние доменов-конкурентов" || echo 'nothing to commit'
+          git push origin "$DATA_BRANCH"
+
+      - name: Stage C - extract product cards
+        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        run: |
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" extract --domains "$DOMAINS" \
+            --limit "$LIMIT" --max-seconds "$MAX_SECONDS"
+
+      - name: Export
+        if: always()
+        run: |
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" --exports "$RUN/exports" \
+            export --version "$VERSION" \
+            --next-step "выгрузить в Drive и сверить выборку карточек"
+
+      - name: Backup and publish final state
+        if: always()
+        run: |
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" backup || true
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" status || true
+          git config user.name  'arena-bot'
+          git config user.email 'arena-bot@users.noreply.github.com'
+          git fetch origin "$DATA_BRANCH" || true
+          if git rev-parse --verify "origin/$DATA_BRANCH" >/dev/null 2>&1; then
+            git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
+          else
+            git checkout -B "$DATA_BRANCH"
+          fi
+          # возвращаем актуальный код движка (ветка данных могла отставать)
+          git checkout "$GITHUB_SHA" -- crawler config tests requirements.txt .github/workflows || true
           mkdir -p data exports
           cp -r "$RUN/data/." data/ || true
           cp -r "$RUN/exports/." exports/ || true
@@ -129,5 +152,6 @@ jobs:
           path: |
             /tmp/decor-run/exports/
             /tmp/decor-run/data/crawler_master.sqlite3.gz
+            /tmp/decor-run/data/samples/
           retention-days: 14
           if-no-files-found: ignore
