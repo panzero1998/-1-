@@ -1,0 +1,11 @@
+https://999111.ru/sitemap.xml => 200 37.230.114.188
+https://oboi-palitra.ru/sitemap.xml => 200 93.188.43.247
+https://www.stenova.ru/sitemap.xml => 200 46.16.12.138
+https://www.karniz.ru/sitemap.xml => 200 185.43.4.52
+https://oboideco.ru/sitemap.xml => 200 195.60.247.197
+https://www.komus.ru/sitemap/0.xml => 503 195.208.66.228
+https://www.leonardo.ru/sitemap.xml => 403 172.67.74.178
+https://palitra-vl.ru/sitemap.xml => 403 31.31.198.74
+https://climate-group.ru/shop => curl: (28) Connection timed out after 20002 milliseconds
+000 
+https://api.github.com => 200 140.82.114.5

@@ -1,0 +1,559 @@
+[
+  {
+    "domain": "stenova.ru",
+    "base_url": "https://www.stenova.ru",
+    "probed_at": "2026-12-03T13:54:06Z",
+    "channel": "direct",
+    "homepage": {
+      "status": 200,
+      "elapsed": 1.32,
+      "error": null
+    },
+    "robots": {
+      "status": 200,
+      "has_sitemap": true
+    },
+    "sitemaps": [
+      "https://www.stenova.ru/sitemap.xml",
+      "https://www.stenova.ru/sitemap-iblock-5.xml",
+      "https://www.stenova.ru/sitemap-iblock-11.xml",
+      "https://www.stenova.ru/sitemap-iblock-15.xml",
+      "https://www.stenova.ru/sitemap-iblock-99.xml",
+      "https://www.stenova.ru/sitemap-iblock-101.xml",
+      "https://www.stenova.ru/sitemap-iblock-155.xml",
+      "https://www.stenova.ru/sitemap-iblock-159.xml"
+    ],
+    "sitemap_errors": [],
+    "sample_urls": [
+      "https://www.stenova.ru/stenova-home/spalnya/pledy/",
+      "https://www.stenova.ru/stenova-home/spalnya/pokryvala/"
+    ],
+    "samples": [
+      {
+        "url": "https://www.stenova.ru/stenova-home/spalnya/pledy/",
+        "status": 200,
+        "elapsed": 0.5,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/stenova.ru/sample_1.html",
+        "structured_data": {
+          "jsonld_product": false,
+          "jsonld_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "FAQPage",
+            "ItemList",
+            "ListItem",
+            "Question"
+          ],
+          "microdata_product": false,
+          "microdata_price": false,
+          "microdata_availability": false
+        },
+        "selector_hints": {
+          "price": [
+            ".stenova-home-catalog-card__cost",
+            ".split-price__cost"
+          ],
+          "article": [],
+          "availability": [
+            ".burger-menu__sub-list-link",
+            ".stenova-home-catalog-card__name"
+          ],
+          "brand": [],
+          "h1": ".section-title.header__title.header__title--w-100"
+        },
+        "title": "Пледы"
+      },
+      {
+        "url": "https://www.stenova.ru/stenova-home/spalnya/pokryvala/",
+        "status": 200,
+        "elapsed": 0.72,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/stenova.ru/sample_2.html",
+        "structured_data": {
+          "jsonld_product": false,
+          "jsonld_types": [
+            "BreadcrumbList",
+            "CollectionPage",
+            "FAQPage",
+            "ItemList",
+            "ListItem",
+            "Question"
+          ],
+          "microdata_product": false,
+          "microdata_price": false,
+          "microdata_availability": false
+        },
+        "selector_hints": {
+          "price": [
+            ".stenova-home-catalog-card__cost",
+            ".split-price__cost"
+          ],
+          "article": [],
+          "availability": [
+            ".burger-menu__sub-list-link"
+          ],
+          "brand": [],
+          "h1": ".section-title.header__title.header__title--w-100"
+        },
+        "title": "Покрывала"
+      }
+    ],
+    "sitemap_total_urls": 6998,
+    "sitemap_product_urls": 5618
+  },
+  {
+    "domain": "oboi-palitra.ru",
+    "base_url": "https://oboi-palitra.ru",
+    "probed_at": "2026-12-03T13:54:12Z",
+    "channel": "direct",
+    "homepage": {
+      "status": 200,
+      "elapsed": 1.31,
+      "error": null
+    },
+    "robots": {
+      "status": 200,
+      "has_sitemap": true
+    },
+    "sitemaps": [
+      "https://oboi-palitra.ru/sitemap.xml",
+      "https://oboi-palitra.ru/sitemap-files.xml",
+      "https://oboi-palitra.ru/sitemap-iblock-32.xml",
+      "https://oboi-palitra.ru/sitemap-iblock-33.xml",
+      "https://oboi-palitra.ru/sitemap-iblock-60.xml",
+      "https://oboi-palitra.ru/sitemap-iblock-81.xml",
+      "https://oboi-palitra.ru/sitemap-iblock-84.xml",
+      "https://oboi-palitra.ru/sitemap-iblock-88.xml",
+      "https://oboi-palitra.ru/sitemap-iblock-90.xml",
+      "https://oboi-palitra.ru/sitemap-iblock-131.xml"
+    ],
+    "sitemap_errors": [],
+    "sample_urls": [
+      "https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_12/",
+      "https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_44/"
+    ],
+    "samples": [
+      {
+        "url": "https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_12/",
+        "status": 200,
+        "elapsed": 0.2,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/oboi-palitra.ru/sample_1.html",
+        "structured_data": {
+          "jsonld_product": false,
+          "jsonld_types": [],
+          "microdata_product": true,
+          "microdata_price": true,
+          "microdata_availability": true
+        },
+        "selector_hints": {
+          "price": [],
+          "article": [
+            ".label",
+            ".caption",
+            ".product-top__controls-list",
+            ".product-top__controls-list.active"
+          ],
+          "availability": [],
+          "brand": [
+            ".caption",
+            ".label"
+          ],
+          "h1": null
+        },
+        "title": "PL71502-12"
+      },
+      {
+        "url": "https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_44/",
+        "status": 200,
+        "elapsed": 2.88,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/oboi-palitra.ru/sample_2.html",
+        "structured_data": {
+          "jsonld_product": false,
+          "jsonld_types": [],
+          "microdata_product": true,
+          "microdata_price": true,
+          "microdata_availability": true
+        },
+        "selector_hints": {
+          "price": [],
+          "article": [
+            ".label",
+            ".caption",
+            ".product-top__controls-list",
+            ".product-top__controls-list.active"
+          ],
+          "availability": [],
+          "brand": [
+            ".caption",
+            ".label"
+          ],
+          "h1": null
+        },
+        "title": "PL71502-44"
+      }
+    ],
+    "sitemap_total_urls": 13520,
+    "sitemap_product_urls": 10338
+  },
+  {
+    "domain": "komus.ru",
+    "base_url": "https://www.komus.ru",
+    "probed_at": "2026-12-03T13:54:19Z",
+    "channel": "firecrawl",
+    "homepage": {
+      "status": 503,
+      "elapsed": 0.21,
+      "error": null
+    },
+    "robots": {
+      "status": 503,
+      "has_sitemap": false
+    },
+    "sitemaps": [],
+    "sitemap_errors": [
+      "https://www.komus.ru/sitemap/0.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/1.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/2.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/3.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/4.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/5.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/6.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/7.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/8.xml -> http=503 err=None",
+      "https://www.komus.ru/sitemap/9.xml -> http=503 err=None"
+    ],
+    "sample_urls": [],
+    "samples": [],
+    "sitemap_total_urls": 0,
+    "sitemap_product_urls": 0
+  },
+  {
+    "domain": "oboideco.ru",
+    "base_url": "https://oboideco.ru",
+    "probed_at": "2026-12-03T13:58:00Z",
+    "channel": "direct",
+    "homepage": {
+      "status": 200,
+      "elapsed": 2.11,
+      "error": null
+    },
+    "robots": {
+      "status": 200,
+      "has_sitemap": true
+    },
+    "sitemaps": [
+      "https://oboideco.ru/sitemap.xml",
+      "https://oboideco.ru/sitemap-files.xml",
+      "https://oboideco.ru/sitemap-iblock-25.xml",
+      "https://oboideco.ru/sitemap-iblock-32.xml",
+      "https://oboideco.ru/sitemap-iblock-33.xml"
+    ],
+    "sitemap_errors": [],
+    "sample_urls": [
+      "https://oboideco.ru/vinilovye/alessandro_allori/argiano/alessandro_allori_argiano_15034_6/",
+      "https://oboideco.ru/vinilovye/alessandro_allori/argiano/alessandro_allori_argiano_15024_6/"
+    ],
+    "samples": [
+      {
+        "url": "https://oboideco.ru/vinilovye/alessandro_allori/argiano/alessandro_allori_argiano_15034_6/",
+        "status": 200,
+        "elapsed": 0.72,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/oboideco.ru/sample_1.html",
+        "structured_data": {
+          "jsonld_product": true,
+          "jsonld_types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "microdata_product": false,
+          "microdata_price": false,
+          "microdata_availability": false
+        },
+        "selector_hints": {
+          "price": [
+            ".buy__price-description",
+            ".fixed-basket__price-description"
+          ],
+          "article": [],
+          "availability": [],
+          "brand": [],
+          "h1": ".oboi_top_block__title"
+        },
+        "title": "Alessandro Allori Argiano (Арджиано) 15034-6"
+      },
+      {
+        "url": "https://oboideco.ru/vinilovye/alessandro_allori/argiano/alessandro_allori_argiano_15024_6/",
+        "status": 200,
+        "elapsed": 0.73,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/oboideco.ru/sample_2.html",
+        "structured_data": {
+          "jsonld_product": true,
+          "jsonld_types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Product"
+          ],
+          "microdata_product": false,
+          "microdata_price": false,
+          "microdata_availability": false
+        },
+        "selector_hints": {
+          "price": [
+            ".buy__price-description",
+            ".fixed-basket__price-description"
+          ],
+          "article": [],
+          "availability": [],
+          "brand": [],
+          "h1": ".oboi_top_block__title"
+        },
+        "title": "Alessandro Allori Argiano (Арджиано) 15024-6"
+      }
+    ],
+    "sitemap_total_urls": 5169,
+    "sitemap_product_urls": 4142
+  },
+  {
+    "domain": "karniz.ru",
+    "base_url": "https://www.karniz.ru",
+    "probed_at": "2026-12-03T13:58:05Z",
+    "channel": "direct",
+    "homepage": {
+      "status": 200,
+      "elapsed": 2.16,
+      "error": null
+    },
+    "robots": {
+      "status": 200,
+      "has_sitemap": true
+    },
+    "sitemaps": [
+      "https://www.karniz.ru/sitemap.xml"
+    ],
+    "sitemap_errors": [],
+    "sample_urls": [
+      "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_kubok_zoloto_antik_200sm/",
+      "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_shar_kristalnyy_zoloto_antik_200sm/"
+    ],
+    "samples": [
+      {
+        "url": "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_kubok_zoloto_antik_200sm/",
+        "status": 200,
+        "elapsed": 0.39,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/karniz.ru/sample_1.html",
+        "structured_data": {
+          "jsonld_product": false,
+          "jsonld_types": [],
+          "microdata_product": true,
+          "microdata_price": true,
+          "microdata_availability": true
+        },
+        "selector_hints": {
+          "price": [
+            ".price_currency"
+          ],
+          "article": [
+            ".article__title"
+          ],
+          "availability": [],
+          "brand": [
+            ".link-title.color-theme-hover"
+          ],
+          "h1": "#pagetitle"
+        },
+        "title": "Карниз для штор двухрядный, штанги 25 мм и 16 мм, Кубок, золото антик, 200см"
+      },
+      {
+        "url": "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_shar_kristalnyy_zoloto_antik_200sm/",
+        "status": 200,
+        "elapsed": 0.59,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/karniz.ru/sample_2.html",
+        "structured_data": {
+          "jsonld_product": false,
+          "jsonld_types": [],
+          "microdata_product": true,
+          "microdata_price": true,
+          "microdata_availability": true
+        },
+        "selector_hints": {
+          "price": [
+            ".price_currency"
+          ],
+          "article": [
+            ".article__title"
+          ],
+          "availability": [],
+          "brand": [
+            ".link-title.color-theme-hover"
+          ],
+          "h1": "#pagetitle"
+        },
+        "title": "Карниз для штор двухрядный, штанги 25 мм и 16 мм, Шар кристальный, золото антик, 200см"
+      }
+    ],
+    "sitemap_total_urls": 7162,
+    "sitemap_product_urls": 6786
+  },
+  {
+    "domain": "leonardo.ru",
+    "base_url": "https://www.leonardo.ru",
+    "probed_at": "2026-12-03T13:58:09Z",
+    "channel": "firecrawl",
+    "homepage": {
+      "status": 403,
+      "elapsed": 0.12,
+      "error": null
+    },
+    "robots": {
+      "status": 403,
+      "has_sitemap": false
+    },
+    "sitemaps": [],
+    "sitemap_errors": [],
+    "sample_urls": [],
+    "samples": [],
+    "sitemap_total_urls": 0,
+    "sitemap_product_urls": 0
+  },
+  {
+    "domain": "palitra-vl.ru",
+    "base_url": "https://palitra-vl.ru",
+    "probed_at": "2026-12-03T13:58:10Z",
+    "channel": "proxy",
+    "homepage": {
+      "status": 403,
+      "elapsed": 0.97,
+      "error": null
+    },
+    "robots": {
+      "status": 403,
+      "has_sitemap": false
+    },
+    "sitemaps": [],
+    "sitemap_errors": [],
+    "sample_urls": [],
+    "samples": [],
+    "sitemap_total_urls": 0,
+    "sitemap_product_urls": 0
+  },
+  {
+    "domain": "999111.ru",
+    "base_url": "https://999111.ru",
+    "probed_at": "2026-12-03T13:58:11Z",
+    "channel": "direct",
+    "homepage": {
+      "status": 200,
+      "elapsed": 1.31,
+      "error": null
+    },
+    "robots": {
+      "status": 200,
+      "has_sitemap": true
+    },
+    "sitemaps": [
+      "https://999111.ru/sitemap.xml",
+      "https://999111.ru/sitemaps/catalog-categories-001.xml",
+      "https://999111.ru/sitemaps/catalog-products-001.xml",
+      "https://999111.ru/sitemaps/content-articles-001.xml",
+      "https://999111.ru/sitemaps/content-news-001.xml",
+      "https://999111.ru/sitemaps/content-promos-001.xml",
+      "https://999111.ru/sitemaps/static-pages-001.xml"
+    ],
+    "sitemap_errors": [],
+    "sample_urls": [
+      "https://999111.ru/product/adapter-dlia-rolikov-250-480-mm-decor-1-5-ut-00000880",
+      "https://999111.ru/product/adapter-dlia-rolikov-250-480-mm-decor-1-5-ut-00000880"
+    ],
+    "samples": [
+      {
+        "url": "https://999111.ru/product/adapter-dlia-rolikov-250-480-mm-decor-1-5-ut-00000880",
+        "status": 200,
+        "elapsed": 0.23,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/999111.ru/sample_1.html",
+        "structured_data": {
+          "jsonld_product": true,
+          "jsonld_types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Organization",
+            "Product"
+          ],
+          "microdata_product": false,
+          "microdata_price": false,
+          "microdata_availability": false
+        },
+        "selector_hints": {
+          "price": [
+            ".t-h2.sm:tm-h1"
+          ],
+          "article": [],
+          "availability": [],
+          "brand": [],
+          "h1": ".t-h1.mt-5.mb-10"
+        },
+        "title": "Адаптер для роликов 250 - 480 мм DЕCOR 1/5"
+      },
+      {
+        "url": "https://999111.ru/product/adapter-dlia-rolikov-250-480-mm-decor-1-5-ut-00000880",
+        "status": 200,
+        "elapsed": 0.22,
+        "error": null,
+        "saved": "/tmp/decor-run/data/samples/999111.ru/sample_2.html",
+        "structured_data": {
+          "jsonld_product": true,
+          "jsonld_types": [
+            "BreadcrumbList",
+            "ListItem",
+            "Organization",
+            "Product"
+          ],
+          "microdata_product": false,
+          "microdata_price": false,
+          "microdata_availability": false
+        },
+        "selector_hints": {
+          "price": [
+            ".t-h2.sm:tm-h1"
+          ],
+          "article": [],
+          "availability": [],
+          "brand": [],
+          "h1": ".t-h1.mt-5.mb-10"
+        },
+        "title": "Адаптер для роликов 250 - 480 мм DЕCOR 1/5"
+      }
+    ],
+    "sitemap_total_urls": 8881,
+    "sitemap_product_urls": 8124
+  },
+  {
+    "domain": "climate-group.ru",
+    "base_url": "https://climate-group.ru",
+    "probed_at": "2026-12-03T13:58:15Z",
+    "channel": "firecrawl",
+    "homepage": {
+      "status": 200,
+      "elapsed": 1.32,
+      "error": null
+    },
+    "robots": {
+      "status": 200,
+      "has_sitemap": false
+    },
+    "sitemaps": [],
+    "sitemap_errors": [],
+    "sample_urls": [],
+    "samples": [],
+    "sitemap_total_urls": 0,
+    "sitemap_product_urls": 0
+  }
+]

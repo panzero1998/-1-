@@ -1,0 +1,133 @@
+name: decor-crawler
+
+# Сбор базы товарных карточек конкурентов отдела «Декор».
+# Этапы A (sitemap) -> B (разделы и пагинация) -> C (извлечение) -> экспорт.
+# Результат публикуется в ветку данных data/dekor-crawl, откуда агент
+# забирает базу и выгружает её в Google Drive.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Этап: probe / crawl / all"
+        required: false
+        default: "crawl"
+      domains:
+        description: "Список доменов через запятую (пусто — все)"
+        required: false
+        default: ""
+      limit:
+        description: "Лимит карточек на домен за прогон"
+        required: false
+        default: "1200"
+      max_seconds:
+        description: "Мягкий дедлайн на домен, секунд"
+        required: false
+        default: "240"
+      version:
+        description: "Версия выгрузки"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decor-crawler
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      STAGE: ${{ inputs.stage || 'crawl' }}
+      DOMAINS: ${{ inputs.domains }}
+      LIMIT: ${{ inputs.limit || '1200' }}
+      MAX_SECONDS: ${{ inputs.max_seconds || '240' }}
+      VERSION: ${{ inputs.version || '1' }}
+      RUN: /tmp/decor-run
+      DATA_BRANCH: data/dekor-crawl
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m pytest tests -q
+
+      - name: Restore previous state
+        run: |
+          mkdir -p "$RUN"
+          git fetch origin "$DATA_BRANCH" || true
+          if git rev-parse --verify "origin/$DATA_BRANCH" >/dev/null 2>&1; then
+            git show "origin/$DATA_BRANCH:data/crawler_master.sqlite3.gz" \
+              > "$RUN/crawler_master.sqlite3.gz" || echo 'нет предыдущего бэкапа'
+          fi
+          ls -la "$RUN"
+
+      - name: Stage 0 - probe domains
+        if: ${{ env.STAGE == 'probe' || env.STAGE == 'all' }}
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUN"
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" probe \
+            --domains "$DOMAINS" --samples 2 --out "$RUN/data/samples"
+
+      - name: Stages A+B - sitemap and categories
+        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        run: |
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" discover --domains "$DOMAINS"
+
+      - name: Stage C - extract product cards
+        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        run: |
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" extract --domains "$DOMAINS" \
+            --limit "$LIMIT" --max-seconds "$MAX_SECONDS"
+
+      - name: Export and backup
+        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        run: |
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" export --version "$VERSION" \
+            --exports "$RUN/exports" \
+            --next-step "выгрузить в Drive и сверить выборку карточек"
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" backup
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" status
+
+      - name: Publish data to data branch
+        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        run: |
+          git config user.name  'arena-bot'
+          git config user.email 'arena-bot@users.noreply.github.com'
+          git fetch origin "$DATA_BRANCH" || true
+          if git rev-parse --verify "origin/$DATA_BRANCH" >/dev/null 2>&1; then
+            git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
+          else
+            git checkout -B "$DATA_BRANCH"
+          fi
+          mkdir -p data exports
+          cp -r "$RUN/data/." data/ || true
+          cp -r "$RUN/exports/." exports/ || true
+          git add -A data exports
+          git commit -m "data: карточки конкурентов (отдел Декор), версия v$VERSION" || echo 'nothing to commit'
+          git push origin "$DATA_BRANCH"
+
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decor-crawl-${{ github.run_id }}
+          path: |
+            /tmp/decor-run/exports/
+            /tmp/decor-run/data/crawler_master.sqlite3.gz
+          retention-days: 14
+          if-no-files-found: ignore
