@@ -1,0 +1,88 @@
+name: decor-probe
+
+# Этап 0 — проба доменов-конкурентов: коды ответов, robots/sitemap,
+# сырые HTML-карточки и кандидаты в CSS-селекторы.
+# Результат публикуется в ветку данных data/dekor-crawl.
+
+on:
+  push:
+    branches:
+      - main
+      - arena/04caf657-1
+    paths:
+      - 'crawler/**'
+      - 'config/**'
+      - 'requirements.txt'
+      - '.github/workflows/probe.yml'
+  workflow_dispatch:
+    inputs:
+      domains:
+        description: "Список доменов через запятую (пусто — все)"
+        required: false
+        default: ""
+      samples:
+        description: "Сколько карточек сохранять на домен"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decor-probe
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DOMAINS: ${{ inputs.domains }}
+      SAMPLES: ${{ inputs.samples || '2' }}
+      RUN: ${{ runner.temp }}/run
+      DATA_BRANCH: data/dekor-crawl
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Probe domains
+        run: |
+          mkdir -p "$RUN"
+          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" probe \
+            --domains "$DOMAINS" --samples "$SAMPLES" --out "$RUN/data/samples"
+
+      - name: Publish samples to data branch
+        run: |
+          git config user.name  'arena-bot'
+          git config user.email 'arena-bot@users.noreply.github.com'
+          git fetch origin "$DATA_BRANCH" || true
+          if git rev-parse --verify "origin/$DATA_BRANCH" >/dev/null 2>&1; then
+            git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
+          else
+            git checkout -B "$DATA_BRANCH"
+          fi
+          mkdir -p data exports
+          cp -r "$RUN/data/." data/ || true
+          git add -A data
+          git commit -m "probe: образцы карточек доменов-конкурентов" || echo 'nothing to commit'
+          git push origin "$DATA_BRANCH"
+
+      - name: Upload probe artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decor-probe-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/run/data/samples/
+          retention-days: 14
+          if-no-files-found: ignore
