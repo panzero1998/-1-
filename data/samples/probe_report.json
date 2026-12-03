@@ -2,11 +2,11 @@
   {
     "domain": "stenova.ru",
     "base_url": "https://www.stenova.ru",
-    "probed_at": "2026-12-03T13:54:06Z",
+    "probed_at": "2026-12-03T14:05:22Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 1.32,
+      "elapsed": 2.5,
       "error": null
     },
     "robots": {
@@ -32,7 +32,7 @@
       {
         "url": "https://www.stenova.ru/stenova-home/spalnya/pledy/",
         "status": 200,
-        "elapsed": 0.5,
+        "elapsed": 0.58,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/stenova.ru/sample_1.html",
         "structured_data": {
@@ -67,7 +67,7 @@
       {
         "url": "https://www.stenova.ru/stenova-home/spalnya/pokryvala/",
         "status": 200,
-        "elapsed": 0.72,
+        "elapsed": 0.63,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/stenova.ru/sample_2.html",
         "structured_data": {
@@ -105,11 +105,11 @@
   {
     "domain": "oboi-palitra.ru",
     "base_url": "https://oboi-palitra.ru",
-    "probed_at": "2026-12-03T13:54:12Z",
+    "probed_at": "2026-12-03T14:05:28Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 1.31,
+      "elapsed": 1.23,
       "error": null
     },
     "robots": {
@@ -167,7 +167,7 @@
       {
         "url": "https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_44/",
         "status": 200,
-        "elapsed": 2.88,
+        "elapsed": 0.2,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/oboi-palitra.ru/sample_2.html",
         "structured_data": {
@@ -201,11 +201,11 @@
   {
     "domain": "komus.ru",
     "base_url": "https://www.komus.ru",
-    "probed_at": "2026-12-03T13:54:19Z",
+    "probed_at": "2026-12-03T14:05:32Z",
     "channel": "firecrawl",
     "homepage": {
       "status": 503,
-      "elapsed": 0.21,
+      "elapsed": 0.18,
       "error": null
     },
     "robots": {
@@ -233,11 +233,11 @@
   {
     "domain": "oboideco.ru",
     "base_url": "https://oboideco.ru",
-    "probed_at": "2026-12-03T13:58:00Z",
+    "probed_at": "2026-12-03T14:09:09Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 2.11,
+      "elapsed": 1.83,
       "error": null
     },
     "robots": {
@@ -260,7 +260,7 @@
       {
         "url": "https://oboideco.ru/vinilovye/alessandro_allori/argiano/alessandro_allori_argiano_15034_6/",
         "status": 200,
-        "elapsed": 0.72,
+        "elapsed": 0.66,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/oboideco.ru/sample_1.html",
         "structured_data": {
@@ -289,7 +289,7 @@
       {
         "url": "https://oboideco.ru/vinilovye/alessandro_allori/argiano/alessandro_allori_argiano_15024_6/",
         "status": 200,
-        "elapsed": 0.73,
+        "elapsed": 0.68,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/oboideco.ru/sample_2.html",
         "structured_data": {
@@ -322,11 +322,11 @@
   {
     "domain": "karniz.ru",
     "base_url": "https://www.karniz.ru",
-    "probed_at": "2026-12-03T13:58:05Z",
+    "probed_at": "2026-12-03T14:09:14Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 2.16,
+      "elapsed": 1.91,
       "error": null
     },
     "robots": {
@@ -345,7 +345,7 @@
       {
         "url": "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_kubok_zoloto_antik_200sm/",
         "status": 200,
-        "elapsed": 0.39,
+        "elapsed": 0.35,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/karniz.ru/sample_1.html",
         "structured_data": {
@@ -373,7 +373,7 @@
       {
         "url": "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_shar_kristalnyy_zoloto_antik_200sm/",
         "status": 200,
-        "elapsed": 0.59,
+        "elapsed": 0.37,
         "error": null,
         "saved": "/tmp/decor-run/data/samples/karniz.ru/sample_2.html",
         "structured_data": {
@@ -405,11 +405,11 @@
   {
     "domain": "leonardo.ru",
     "base_url": "https://www.leonardo.ru",
-    "probed_at": "2026-12-03T13:58:09Z",
+    "probed_at": "2026-12-03T14:09:18Z",
     "channel": "firecrawl",
     "homepage": {
       "status": 403,
-      "elapsed": 0.12,
+      "elapsed": 0.24,
       "error": null
     },
     "robots": {
@@ -426,11 +426,11 @@
   {
     "domain": "palitra-vl.ru",
     "base_url": "https://palitra-vl.ru",
-    "probed_at": "2026-12-03T13:58:10Z",
+    "probed_at": "2026-12-03T14:09:18Z",
     "channel": "proxy",
     "homepage": {
       "status": 403,
-      "elapsed": 0.97,
+      "elapsed": 0.87,
       "error": null
     },
     "robots": {
@@ -447,11 +447,11 @@
   {
     "domain": "999111.ru",
     "base_url": "https://999111.ru",
-    "probed_at": "2026-12-03T13:58:11Z",
+    "probed_at": "2026-12-03T14:09:19Z",
     "channel": "direct",
     "homepage": {
       "status": 200,
-      "elapsed": 1.31,
+      "elapsed": 1.15,
       "error": null
     },
     "robots": {
@@ -469,12 +469,12 @@
     ],
     "sitemap_errors": [],
     "sample_urls": [
-      "https://999111.ru/product/adapter-dlia-rolikov-250-480-mm-decor-1-5-ut-00000880",
-      "https://999111.ru/product/adapter-dlia-rolikov-250-480-mm-decor-1-5-ut-00000880"
+      "https://999111.ru/product/aerator-kanaliz-sinikon-110-abs-79-l-s-ser-srz-ut-00003438",
+      "https://999111.ru/product/aerator-kanaliz-sinikon-110-abs-79-l-s-ser-srz-ut-00003438"
     ],
     "samples": [
       {
-        "url": "https://999111.ru/product/adapter-dlia-rolikov-250-480-mm-decor-1-5-ut-00000880",
+        "url": "https://999111.ru/product/aerator-kanaliz-sinikon-110-abs-79-l-s-ser-srz-ut-00003438",
         "status": 200,
         "elapsed": 0.23,
         "error": null,
@@ -500,10 +500,10 @@
           "brand": [],
           "h1": ".t-h1.mt-5.mb-10"
         },
-        "title": "Адаптер для роликов 250 - 480 мм DЕCOR 1/5"
+        "title": "Аэратор канализ Sinikon 110 АБС, 79 л/с сер. СРЗ"
       },
       {
-        "url": "https://999111.ru/product/adapter-dlia-rolikov-250-480-mm-decor-1-5-ut-00000880",
+        "url": "https://999111.ru/product/aerator-kanaliz-sinikon-110-abs-79-l-s-ser-srz-ut-00003438",
         "status": 200,
         "elapsed": 0.22,
         "error": null,
@@ -529,20 +529,20 @@
           "brand": [],
           "h1": ".t-h1.mt-5.mb-10"
         },
-        "title": "Адаптер для роликов 250 - 480 мм DЕCOR 1/5"
+        "title": "Аэратор канализ Sinikon 110 АБС, 79 л/с сер. СРЗ"
       }
     ],
-    "sitemap_total_urls": 8881,
-    "sitemap_product_urls": 8124
+    "sitemap_total_urls": 8883,
+    "sitemap_product_urls": 8123
   },
   {
     "domain": "climate-group.ru",
     "base_url": "https://climate-group.ru",
-    "probed_at": "2026-12-03T13:58:15Z",
+    "probed_at": "2026-12-03T14:09:23Z",
     "channel": "firecrawl",
     "homepage": {
       "status": 200,
-      "elapsed": 1.32,
+      "elapsed": 1.36,
       "error": null
     },
     "robots": {
