@@ -1,0 +1,11 @@
+{
+  "timeout": 30,
+  "max_attempts": 3,
+  "warmup_limit": 60,
+  "soft_deadline_seconds": 780,
+  "default_workers": 4,
+  "default_delay": 0.15,
+  "batch_limit": 1500,
+  "min_price": 10.0,
+  "drive_folder_id": null
+}

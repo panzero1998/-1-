@@ -1,0 +1,122 @@
+name: decor-crawler
+
+# Сбор базы товарных карточек конкурентов отдела «Декор».
+# Запускается вручную (workflow_dispatch) либо автоматически при изменении
+# движка/конфига в main. Результат публикуется в ветку данных data/dekor-crawl,
+# откуда его забирает агент и выгружает в Google Drive.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Этап: probe (проба доменов) / crawl (сбор) / all"
+        required: false
+        default: "all"
+      domains:
+        description: "Список доменов через запятую (пусто — все)"
+        required: false
+        default: ""
+      limit:
+        description: "Лимит карточек на домен за прогон"
+        required: false
+        default: "1200"
+      max_seconds:
+        description: "Мягкий дедлайн на домен, секунд"
+        required: false
+        default: "300"
+      version:
+        description: "Версия выгрузки"
+        required: false
+        default: "1"
+  push:
+    branches:
+      - main
+    paths:
+      - 'crawler/**'
+      - 'config/**'
+      - 'requirements.txt'
+      - '.github/workflows/crawl.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decor-crawler
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DOMAINS: ${{ inputs.domains }}
+      LIMIT: ${{ inputs.limit }}
+      MAX_SECONDS: ${{ inputs.max_seconds }}
+      VERSION: ${{ inputs.version }}
+      DATA_BRANCH: data/dekor-crawl
+      DB_PATH: data/crawler_master.sqlite3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Unit tests
+        run: python -m pytest tests -q
+
+      - name: Stage 0 - probe domains
+        if: ${{ inputs.stage == 'probe' || inputs.stage == 'all' }}
+        continue-on-error: true
+        run: |
+          python -m crawler.cli --db "$DB_PATH" probe \
+            --domains "$DOMAINS" --samples 2 --out data/samples
+
+      - name: Stages A+B - sitemap and categories
+        if: ${{ inputs.stage == 'crawl' || inputs.stage == 'all' }}
+        run: |
+          python -m crawler.cli --db "$DB_PATH" discover --domains "$DOMAINS"
+
+      - name: Stage C - extract product cards
+        if: ${{ inputs.stage == 'crawl' || inputs.stage == 'all' }}
+        run: |
+          python -m crawler.cli --db "$DB_PATH" extract --domains "$DOMAINS" \
+            --limit "$LIMIT" --max-seconds "$MAX_SECONDS"
+
+      - name: Export and backup
+        if: ${{ inputs.stage == 'crawl' || inputs.stage == 'all' }}
+        run: |
+          python -m crawler.cli --db "$DB_PATH" export --version "$VERSION" \
+            --next-step "выгрузить в Drive и сверить выборку карточек"
+          python -m crawler.cli --db "$DB_PATH" backup
+          python -m crawler.cli --db "$DB_PATH" status
+
+      - name: Publish artifacts to data branch
+        if: ${{ inputs.stage == 'crawl' || inputs.stage == 'all' }}
+        run: |
+          git config user.name  'arena-bot'
+          git config user.email 'arena-bot@users.noreply.github.com'
+          git checkout -B "$DATA_BRANCH"
+          git add -A data exports || true
+          git commit -m "data: карточки конкурентов (отдел Декор), версия v$VERSION" || echo 'nothing to commit'
+          git push origin "$DATA_BRANCH"
+
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decor-crawl-${{ github.run_id }}
+          path: |
+            exports/
+            data/samples/probe_report.json
+            data/crawler_master.sqlite3.gz
+          retention-days: 14
+          if-no-files-found: ignore

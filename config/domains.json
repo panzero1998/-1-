@@ -1,0 +1,221 @@
+{
+  "domains": [
+    {
+      "domain": "stenova.ru",
+      "base_url": "https://www.stenova.ru",
+      "sitemap": ["https://www.stenova.ru/sitemap.xml"],
+      "product_patterns": [
+        "^https://www\\.stenova\\.ru/laminat/[^/]+/?$",
+        "^https://www\\.stenova\\.ru/stenova-home/[^/]+/[^/]+/?$",
+        "^https://www\\.stenova\\.ru/[^/]+/[^/]+/[^/]+/?$"
+      ],
+      "exclude_patterns": [
+        "/news/", "/magazine/", "/seminar/", "/sertifikaty-i-garantii/", "/contacts/",
+        "/blog/", "/article/", "/reviews/", "/help/", "/video/", "/opt/", "/dostavka/"
+      ],
+      "category_seeds": [],
+      "pagination": {},
+      "channel": "direct",
+      "structured_data": "jsonld",
+      "selectors": {},
+      "workers": 4,
+      "delay": 0.15,
+      "notes": "Bitrix. iblock-15 обои /<бренд>/<коллекция>/<товар>/, iblock-159 ламинат /laminat/<товар>/, iblock-11 /stenova-home/<раздел>/<товар>/. JSON-LD Product присутствует.",
+      "sitemap_examples": [
+        "https://www.stenova.ru/oboi-ostima/adel/motiv-adel-88741/"
+      ]
+    },
+    {
+      "domain": "oboi-palitra.ru",
+      "base_url": "https://oboi-palitra.ru",
+      "sitemap": ["https://oboi-palitra.ru/sitemap.xml"],
+      "product_patterns": [
+        "^https://oboi-palitra\\.ru/oboi/oboi-[a-z0-9_]+/?$"
+      ],
+      "exclude_patterns": [
+        "/about_company/", "/vacancy/", "/news/", "/dealers/", "/advice/", "/collections/",
+        "/oboi/about_our_brands/", "/oboi/oboi-/?$", "/stores/", "/contacts/", "/archive/",
+        "/en/", "/learning/", "/wallpaperblog/", "/logotips/", "/gymn/", "/hymn/"
+      ],
+      "category_seeds": [],
+      "pagination": {"param": "PAGEN_1", "max_pages": 3},
+      "channel": "direct",
+      "structured_data": "jsonld",
+      "selectors": {},
+      "workers": 4,
+      "delay": 0.15,
+      "notes": "Bitrix, фабрика обоев. Товары iblock-81: /oboi/oboi-<бренд>_<артикул>[_<суффикс>]/. В sitemap есть дубли <loc> — полагаемся на UNIQUE(url_hash).",
+      "sitemap_examples": [
+        "https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_12/"
+      ]
+    },
+    {
+      "domain": "komus.ru",
+      "base_url": "https://www.komus.ru",
+      "sitemap": [
+        "https://www.komus.ru/sitemap/0.xml", "https://www.komus.ru/sitemap/1.xml",
+        "https://www.komus.ru/sitemap/2.xml", "https://www.komus.ru/sitemap/3.xml",
+        "https://www.komus.ru/sitemap/4.xml", "https://www.komus.ru/sitemap/5.xml",
+        "https://www.komus.ru/sitemap/6.xml", "https://www.komus.ru/sitemap/7.xml",
+        "https://www.komus.ru/sitemap/8.xml", "https://www.komus.ru/sitemap/9.xml",
+        "https://www.komus.ru/sitemap/10.xml", "https://www.komus.ru/sitemap/11.xml",
+        "https://www.komus.ru/sitemap/12.xml", "https://www.komus.ru/sitemap/13.xml",
+        "https://www.komus.ru/sitemap/14.xml", "https://www.komus.ru/sitemap/15.xml",
+        "https://www.komus.ru/sitemap/16.xml", "https://www.komus.ru/sitemap/17.xml",
+        "https://www.komus.ru/sitemap/18.xml", "https://www.komus.ru/sitemap/19.xml",
+        "https://www.komus.ru/sitemap/20.xml", "https://www.komus.ru/sitemap/21.xml",
+        "https://www.komus.ru/sitemap/22.xml", "https://www.komus.ru/sitemap/23.xml",
+        "https://www.komus.ru/sitemap/24.xml", "https://www.komus.ru/sitemap/25.xml",
+        "https://www.komus.ru/sitemap/26.xml", "https://www.komus.ru/sitemap/27.xml",
+        "https://www.komus.ru/sitemap/28.xml", "https://www.komus.ru/sitemap/29.xml",
+        "https://www.komus.ru/sitemap/30.xml"
+      ],
+      "product_patterns": [
+        "^https://www\\.komus\\.ru/.+/p/\\d+/?$"
+      ],
+      "exclude_patterns": [
+        "/reviews", "/otzyvy", "/news", "/blog", "/help", "/article", "/video",
+        "/brand/", "/akcii", "/services", "/info"
+      ],
+      "category_seeds": [],
+      "pagination": {},
+      "channel": "firecrawl",
+      "structured_data": "jsonld",
+      "selectors": {},
+      "workers": 3,
+      "delay": 0.15,
+      "notes": "Антибот: прямой curl блок, Decodo US даёт 503 при >1 req/min/IP. Рабочий канал — Firecrawl (~1 кредит/URL, ~10 req/min). Без FIRECRAWL_API_KEY домен ждёт канала.",
+      "sitemap_examples": []
+    },
+    {
+      "domain": "oboideco.ru",
+      "base_url": "https://oboideco.ru",
+      "sitemap": ["https://oboideco.ru/sitemap.xml"],
+      "product_patterns": [
+        "^https://oboideco\\.ru/[^/]+/[^/]+/[^/]+/[^/]+/?$"
+      ],
+      "exclude_patterns": [
+        "/contacts/", "/blog/", "/news/", "/reviews/", "/help/", "/article/", "/dostavka/"
+      ],
+      "category_seeds": [],
+      "pagination": {},
+      "channel": "direct",
+      "structured_data": "jsonld",
+      "selectors": {},
+      "workers": 4,
+      "delay": 0.15,
+      "notes": "Bitrix, обои/декор. Товары iblock-32 — 4 уровня: /<категория>/<бренд>/<коллекция>/<товар-артикул>/. Разделы — 1–3 уровня, под паттерн товара не попадают.",
+      "sitemap_examples": [
+        "https://oboideco.ru/detskie/alessandro_allori_1/dolce_vita/alessandro_allori_dolce_vita_2401_5/"
+      ]
+    },
+    {
+      "domain": "karniz.ru",
+      "base_url": "https://www.karniz.ru",
+      "sitemap": ["https://www.karniz.ru/sitemap.xml"],
+      "product_patterns": [
+        "^https://www\\.karniz\\.ru/catalog/product/[^/]+/?$"
+      ],
+      "exclude_patterns": [
+        "/info/", "/contacts/", "/include/", "/blog/", "/company/", "/services/", "/help/",
+        "/sale/", "/category/", "/opt/", "/dostavka/"
+      ],
+      "category_seeds": [],
+      "pagination": {},
+      "channel": "direct",
+      "structured_data": "microdata",
+      "selectors": {},
+      "workers": 4,
+      "delay": 0.15,
+      "notes": "Карнизы/текстиль. JSON-LD нет, есть microdata: itemprop=\"price\", itemprop=\"availability\". Категории: /catalog/<раздел>/ — 2 уровня, товар — /catalog/product/<slug>/.",
+      "sitemap_examples": [
+        "https://www.karniz.ru/catalog/product/karniz_dlya_shtor_dvukhryadnyy_shtangi_25_mm_i_16_mm_kubok_zoloto_antik_200sm/"
+      ]
+    },
+    {
+      "domain": "leonardo.ru",
+      "base_url": "https://www.leonardo.ru",
+      "sitemap": [],
+      "product_patterns": [
+        "^https://www\\.leonardo\\.ru/[^/]+/[^/]+/\\d+/?$"
+      ],
+      "exclude_patterns": ["/reviews/", "/news/", "/blog/", "/help/", "/article/"],
+      "category_seeds": [],
+      "pagination": {},
+      "channel": "firecrawl",
+      "structured_data": "jsonld",
+      "selectors": {},
+      "workers": 2,
+      "delay": 0.3,
+      "notes": "Cloudflare-челлендж (Just a moment...) + JS-заглушка. robots/sitemap недоступны. Паттерн и точка входа — предварительные, уточняются после первого успешного доступа (Firecrawl или RU residential IP). CAPTCHA не обходить.",
+      "sitemap_examples": []
+    },
+    {
+      "domain": "palitra-vl.ru",
+      "base_url": "https://palitra-vl.ru",
+      "sitemap": [],
+      "product_patterns": [
+        "^https://palitra-vl\\.ru/[^/]+/[^/]+/[^/]+/?$"
+      ],
+      "exclude_patterns": ["/news/", "/blog/", "/contacts/", "/reviews/"],
+      "category_seeds": [],
+      "pagination": {},
+      "channel": "proxy",
+      "structured_data": "jsonld",
+      "selectors": {},
+      "workers": 2,
+      "delay": 0.3,
+      "notes": "nginx 403 на всё с US-IP (robots, sitemap, www). Домен ждёт RU-IP/residential прокси. После доступа — уточнить паттерн по выборке карточек.",
+      "sitemap_examples": []
+    },
+    {
+      "domain": "999111.ru",
+      "base_url": "https://999111.ru",
+      "sitemap": ["https://999111.ru/sitemap.xml"],
+      "product_patterns": [
+        "^https://999111\\.ru/product/[a-z0-9-]+$"
+      ],
+      "exclude_patterns": [
+        "/articles/", "/news/", "/actions/", "/contacts/", "/catalog/", "/product/.*/reviews",
+        "/official/", "/opt/", "/dostavka/", "/vozvrat"
+      ],
+      "category_seeds": [],
+      "pagination": {},
+      "channel": "direct",
+      "structured_data": "css",
+      "selectors": {
+        "title": "h1",
+        "price": "",
+        "availability": "",
+        "article": "",
+        "brand": "",
+        "category": "",
+        "attributes": ""
+      },
+      "workers": 4,
+      "delay": 0.15,
+      "notes": "Строительные/отделочные товары. schema.org-разметки нет — цену/наличие/артикул подбираем CSS-селекторами после пробы (Этап 0, data/samples). Товары: /product/<slug-в-нижнем-регистре> без слэша на конце, slug оканчивается кодом артикула.",
+      "sitemap_examples": [
+        "https://999111.ru/product/aerator-rs5311-swes-choice-00-00014589"
+      ]
+    },
+    {
+      "domain": "climate-group.ru",
+      "base_url": "https://climate-group.ru",
+      "sitemap": [],
+      "product_patterns": [
+        "^https://climate-group\\.ru/products?/[^/]+/?$"
+      ],
+      "exclude_patterns": ["/news/", "/blog/", "/help/", "/contacts/"],
+      "category_seeds": ["https://climate-group.ru/shop", "https://climate-group.ru/products"],
+      "pagination": {},
+      "channel": "firecrawl",
+      "structured_data": "jsonld",
+      "selectors": {},
+      "workers": 2,
+      "delay": 0.3,
+      "notes": "Ботам отдаётся JS-заглушка (все ссылки с ?from=bot), sitemap/robots — оболочка SPA. Нужен Firecrawl или настоящий браузер, старт с /shop.",
+      "sitemap_examples": []
+    }
+  ]
+}
