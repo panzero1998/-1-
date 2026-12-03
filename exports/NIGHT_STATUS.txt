@@ -1,16 +1,16 @@
-<отчёт по сбору — версия v1, 2026-12-03T15:53:12Z>
+<отчёт по сбору — версия v2, 2026-12-03T16:39:00Z>
 Домен | DISCOVERED | VERIFIED | EXTRACTED (with_attrs) | DUPLICATES | ERRORS | QUEUE | Статус
-999111.ru | 6803 | 1500 | 1500 (0) | 0 | 0 | 5303 | В РАБОТЕ
+999111.ru | 6831 | 6 | 6 (0) | 0 | 0 | 6825 | В РАБОТЕ
 climate-group.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН
-karniz.ru | 7190 | 1233 | 1233 (1176) | 0 | 0 | 5957 | В РАБОТЕ
+karniz.ru | 7190 | 6 | 6 (6) | 0 | 0 | 7184 | В РАБОТЕ
 komus.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН
 leonardo.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН
-oboi-palitra.ru | 13729 | 0 | 0 (0) | 0 | 13 | 13716 | В РАБОТЕ
-oboideco.ru | 5981 | 685 | 681 (681) | 0 | 224 | 5072 | В РАБОТЕ
+oboi-palitra.ru | 13486 | 2 | 2 (1171) | 0 | 4 | 13480 | В РАБОТЕ
+oboideco.ru | 5981 | 6 | 6 (6) | 0 | 0 | 5975 | В РАБОТЕ
 palitra-vl.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН
-stenova.ru | 7010 | 557 | 532 (531) | 0 | 0 | 6453 | В РАБОТЕ
+stenova.ru | 7010 | 593 | 568 (567) | 0 | 0 | 6417 | В РАБОТЕ
 
-ИТОГО: товаров в базе: 3946; характеристик: 19151; категорий: 773.
-Карточек с характеристиками: 2388 (61%).
-Выгружено в Drive: products_full.csv_v1, product_attributes.jsonl_v1, verified_product_urls.csv_v1, categories.csv.gz_v1, crawl_progress.csv_v1, crawl_errors.csv_v1
+ИТОГО: товаров в базе: 1757; характеристик: 18750; категорий: 676.
+Карточек с характеристиками: 1750 (100%).
+Выгружено в Drive: products_full.csv_v2, product_attributes.jsonl_v2, verified_product_urls.csv_v2, categories.csv.gz_v2, crawl_progress.csv_v2, crawl_errors.csv_v2
 Следующий шаг: выгрузить в Drive и сверить выборку карточек
