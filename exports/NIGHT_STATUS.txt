@@ -1,0 +1,16 @@
+<отчёт по сбору — версия v1, 2026-12-03T15:54:42Z>
+Домен | DISCOVERED | VERIFIED | EXTRACTED (with_attrs) | DUPLICATES | ERRORS | QUEUE | Статус
+999111.ru | 6803 | 1500 | 1500 (0) | 0 | 0 | 5303 | В РАБОТЕ
+climate-group.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН
+karniz.ru | 7190 | 1233 | 1233 (1176) | 0 | 0 | 5957 | В РАБОТЕ
+komus.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН
+leonardo.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН
+oboi-palitra.ru | 13729 | 0 | 0 (0) | 0 | 13 | 13716 | В РАБОТЕ
+oboideco.ru | 5981 | 685 | 681 (681) | 0 | 224 | 5072 | В РАБОТЕ
+palitra-vl.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН
+stenova.ru | 7010 | 557 | 532 (531) | 0 | 0 | 6453 | В РАБОТЕ
+
+ИТОГО: товаров в базе: 3946; характеристик: 19151; категорий: 773.
+Карточек с характеристиками: 2388 (61%).
+Выгружено в Drive: NIGHT_STATUS_v1.txt, products_full_v1.csv, product_attributes_v1.jsonl, verified_product_urls_v1.csv, categories_v1.csv.gz, crawl_progress_v1.csv, crawl_errors_v1.csv
+Следующий шаг: догонять очередь oboi-palitra.ru (таймауты), расширять выборку 999111.ru/stenova.ru, подключить Firecrawl для komus/leonardo/climate-group и RU-IP для palitra-vl.ru
