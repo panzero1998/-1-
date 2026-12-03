@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import sqlite3
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlencode, urlsplit
@@ -21,6 +22,12 @@ from .sitemap import collect_sitemap_urls
 from .util import normalize_url, path_depth, url_hash, utcnow
 
 MAX_CATEGORY_PAGES = 400
+
+# Одна SQLite-коннекция используется из нескольких потоков. Python-sqlite3
+# сериализует вызовы, но ТРАНЗАКЦИЯ общая: commit() другого потока закрывает
+# чужую транзакцию -> "cannot commit - no transaction is active". Поэтому все
+# блоки записи (execute + commit) выполняются под этим локом.
+DB_WRITE_LOCK = threading.RLock()
 
 
 # --------------------------------------------------------------------------- служебное
@@ -302,69 +309,72 @@ def stage_c(conn: sqlite3.Connection, dc: DomainConfig, http: HttpClient,
         res = http.get(url, dc.domain)
         status = res.status
         if status in (404, 410):
-            conn.execute(
-                """UPDATE url_frontier SET status='error', attempts=attempts+1, last_checked=?,
-                   http_status=?, final_url=?, page_type='error', updated_at=? WHERE id=?""",
-                (utcnow(), status, res.final_url, utcnow(), row["id"]))
-            log_error(conn, dc.domain, url, "fetch", f"http_{status}", "permanent not found", status)
-            conn.execute(
-                """INSERT INTO url_checks(domain, url, checked_at, http_status, final_url,
-                   page_type, is_product, is_category, is_error, notes)
-                   VALUES(?,?,?,?,?,'error',0,0,1,?)""",
-                (dc.domain, url, utcnow(), status, res.final_url, f"http_{status}"))
-            conn.commit()
+            with DB_WRITE_LOCK:
+                conn.execute(
+                    """UPDATE url_frontier SET status='error', attempts=attempts+1, last_checked=?,
+                       http_status=?, final_url=?, page_type='error', updated_at=? WHERE id=?""",
+                    (utcnow(), status, res.final_url, utcnow(), row["id"]))
+                log_error(conn, dc.domain, url, "fetch", f"http_{status}", "permanent not found", status)
+                conn.execute(
+                    """INSERT INTO url_checks(domain, url, checked_at, http_status, final_url,
+                       page_type, is_product, is_category, is_error, notes)
+                       VALUES(?,?,?,?,?,'error',0,0,1,?)""",
+                    (dc.domain, url, utcnow(), status, res.final_url, f"http_{status}"))
+                conn.commit()
             return "errors"
 
         if not res.ok or res.text is None:
-            conn.execute(
-                """UPDATE url_frontier SET status='error', attempts=attempts+1, last_checked=?,
-                   http_status=?, final_url=?, page_type='error', updated_at=? WHERE id=?""",
-                (utcnow(), status, res.final_url, utcnow(), row["id"]))
-            log_error(conn, dc.domain, url, "fetch", "network", res.error or f"http_{status}", status)
-            conn.execute(
-                """INSERT INTO url_checks(domain, url, checked_at, http_status, final_url,
-                   page_type, is_product, is_category, is_error, notes)
-                   VALUES(?,?,?,?,?,'error',0,0,1,?)""",
-                (dc.domain, url, utcnow(), status, res.final_url, res.error or f"http_{status}"))
-            conn.commit()
+            with DB_WRITE_LOCK:
+                conn.execute(
+                    """UPDATE url_frontier SET status='error', attempts=attempts+1, last_checked=?,
+                       http_status=?, final_url=?, page_type='error', updated_at=? WHERE id=?""",
+                    (utcnow(), status, res.final_url, utcnow(), row["id"]))
+                log_error(conn, dc.domain, url, "fetch", "network", res.error or f"http_{status}", status)
+                conn.execute(
+                    """INSERT INTO url_checks(domain, url, checked_at, http_status, final_url,
+                       page_type, is_product, is_category, is_error, notes)
+                       VALUES(?,?,?,?,?,'error',0,0,1,?)""",
+                    (dc.domain, url, utcnow(), status, res.final_url, res.error or f"http_{status}"))
+                conn.commit()
             return "errors"
 
         ex = extract(res.text, url, dc, min_price=getattr(http, "min_price", 10.0))
-        if ex.is_product:
-            norm = normalize_url(url)
-            exists = conn.execute("SELECT id FROM products WHERE url=?", (norm,)).fetchone()
-            if exists is not None:
+        with DB_WRITE_LOCK:
+            if ex.is_product:
+                norm = normalize_url(url)
+                exists = conn.execute("SELECT id FROM products WHERE url=?", (norm,)).fetchone()
+                if exists is not None:
+                    conn.execute(
+                        """UPDATE url_frontier SET status='duplicate', attempts=attempts+1,
+                           last_checked=?, http_status=?, final_url=?, page_type='duplicate',
+                           updated_at=? WHERE id=?""",
+                        (utcnow(), status, res.final_url, utcnow(), row["id"]))
+                    conn.commit()
+                    return "duplicates"
+                _save_product(conn, dc, url, ex, status, res.final_url)
                 conn.execute(
-                    """UPDATE url_frontier SET status='duplicate', attempts=attempts+1,
-                       last_checked=?, http_status=?, final_url=?, page_type='duplicate',
-                       updated_at=? WHERE id=?""",
+                    """UPDATE url_frontier SET status='extracted', attempts=attempts+1, last_checked=?,
+                       http_status=?, final_url=?, page_type='product', updated_at=? WHERE id=?""",
                     (utcnow(), status, res.final_url, utcnow(), row["id"]))
+                conn.execute(
+                    """INSERT INTO url_checks(domain, url, checked_at, http_status, final_url,
+                       page_type, is_product, is_category, is_error, notes)
+                       VALUES(?,?,?,?,?,'product',1,0,0,?)""",
+                    (dc.domain, url, utcnow(), status, res.final_url, ex.notes))
                 conn.commit()
-                return "duplicates"
-            _save_product(conn, dc, url, ex, status, res.final_url)
+                return "extracted"
+
             conn.execute(
-                """UPDATE url_frontier SET status='extracted', attempts=attempts+1, last_checked=?,
-                   http_status=?, final_url=?, page_type='product', updated_at=? WHERE id=?""",
-                (utcnow(), status, res.final_url, utcnow(), row["id"]))
+                """UPDATE url_frontier SET status='checked_nonproduct', attempts=attempts+1,
+                   last_checked=?, http_status=?, final_url=?, page_type=?, updated_at=? WHERE id=?""",
+                (utcnow(), status, res.final_url, ex.page_type, utcnow(), row["id"]))
             conn.execute(
                 """INSERT INTO url_checks(domain, url, checked_at, http_status, final_url,
                    page_type, is_product, is_category, is_error, notes)
-                   VALUES(?,?,?,?,?,'product',1,0,0,?)""",
-                (dc.domain, url, utcnow(), status, res.final_url, ex.notes))
+                   VALUES(?,?,?,?,?,?,0,0,0,?)""",
+                (dc.domain, url, utcnow(), status, res.final_url, ex.page_type, ex.notes))
             conn.commit()
-            return "extracted"
-
-        conn.execute(
-            """UPDATE url_frontier SET status='checked_nonproduct', attempts=attempts+1,
-               last_checked=?, http_status=?, final_url=?, page_type=?, updated_at=? WHERE id=?""",
-            (utcnow(), status, res.final_url, ex.page_type, utcnow(), row["id"]))
-        conn.execute(
-            """INSERT INTO url_checks(domain, url, checked_at, http_status, final_url,
-               page_type, is_product, is_category, is_error, notes)
-               VALUES(?,?,?,?,?,?,0,0,0,?)""",
-            (dc.domain, url, utcnow(), status, res.final_url, ex.page_type, ex.notes))
-        conn.commit()
-        return "nonproduct"
+            return "nonproduct"
 
     with ThreadPoolExecutor(max_workers=lock_limit) as pool:
         futures = {pool.submit(worker, row): row for row in rows}
@@ -373,9 +383,10 @@ def stage_c(conn: sqlite3.Connection, dc: DomainConfig, http: HttpClient,
                 key = future.result()
             except Exception as exc:  # noqa: BLE001 — ошибка воркера не должна ронять прогон
                 key = "errors"
-                log_error(conn, dc.domain, futures[future]["url"], "extract",
-                          type(exc).__name__, str(exc))
-                conn.commit()
+                with DB_WRITE_LOCK:
+                    log_error(conn, dc.domain, futures[future]["url"], "extract",
+                              type(exc).__name__, str(exc))
+                    conn.commit()
             stats[key] = stats.get(key, 0) + 1
             if time.time() - started > max_seconds:
                 # мягкая остановка: отменяем ещё не начатые задачи
