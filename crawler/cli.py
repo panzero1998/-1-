@@ -82,7 +82,8 @@ def cmd_discover(args) -> int:
               f"в очереди +{stats_a.get('added', 0)}")
         if not args.skip_stage_b:
             print(f"[stage B] {dc.domain} …")
-            stats_b = stage_b(conn, dc, http)
+            stats_b = stage_b(conn, dc, http,
+                                 max_seconds=min(settings.soft_deadline_seconds, 90))
             print(f"  страниц разделов: {stats_b.get('category_pages', 0)}, "
                   f"в очереди +{stats_b.get('added', 0)}")
     conn.close()

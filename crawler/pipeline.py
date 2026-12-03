@@ -135,9 +135,11 @@ def _is_category_like(url: str, dc: DomainConfig) -> bool:
     return True
 
 
-def stage_b(conn: sqlite3.Connection, dc: DomainConfig, http: HttpClient) -> dict:
+def stage_b(conn: sqlite3.Connection, dc: DomainConfig, http: HttpClient,
+            max_seconds: int = 240) -> dict:
     """Разделы каталога + пагинация: добираем товары, которых нет в sitemap."""
     ensure_domain(conn, dc)
+    started = time.time()
     seeds = list(dc.category_seeds)
     if not seeds:
         rows = conn.execute(
@@ -157,6 +159,8 @@ def stage_b(conn: sqlite3.Connection, dc: DomainConfig, http: HttpClient) -> dic
     added = 0
     pages = 0
     while queue and pages < MAX_CATEGORY_PAGES:
+        if time.time() - started > max_seconds:
+            break
         url = queue.pop(0)
         norm = normalize_url(url)
         if norm in seen_cats:
@@ -193,6 +197,8 @@ def stage_b(conn: sqlite3.Connection, dc: DomainConfig, http: HttpClient) -> dic
         if param and max_pages:
             base = res.final_url or url
             for page in range(2, max_pages + 1):
+                if time.time() - started > max_seconds:
+                    break
                 page_url = f"{base}?{urlencode({param: page})}"
                 page_res = http.get(page_url, dc.domain)
                 if not page_res.ok or not page_res.text:
