@@ -78,9 +78,12 @@ def export_categories(conn: sqlite3.Connection, exports: Path) -> int:
 
 def export_progress(conn: sqlite3.Connection, exports: Path) -> int:
     exports.mkdir(parents=True, exist_ok=True)
-    header = ["domain", "discovered", "verified", "extracted", "duplicates", "errors",
+    header = ["id", "domain", "discovered", "verified", "extracted", "duplicates", "errors",
               "queue_remaining", "last_update", "next_action"]
-    rows = conn.execute("SELECT * FROM crawl_progress ORDER BY domain")
+    rows = conn.execute(
+        """SELECT id, domain, discovered, verified, extracted, duplicates, errors,
+                  queue_remaining, last_update, next_action
+           FROM crawl_progress ORDER BY domain""")
     return _write_csv(exports / "crawl_progress.csv", header, (list(r) for r in rows))
 
 

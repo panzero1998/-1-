@@ -49,6 +49,7 @@ jobs:
       MAX_SECONDS: ${{ inputs.max_seconds || '240' }}
       VERSION: ${{ inputs.version || '1' }}
       RUN: /tmp/decor-run
+      DB: /tmp/decor-run/data/crawler_master.sqlite3
       DATA_BRANCH: data/dekor-crawl
     steps:
       - uses: actions/checkout@v4
@@ -69,11 +70,11 @@ jobs:
 
       - name: Restore previous state
         run: |
-          mkdir -p "$RUN"
+          mkdir -p "$RUN/data"
           git fetch origin "$DATA_BRANCH" || true
           if git rev-parse --verify "origin/$DATA_BRANCH" >/dev/null 2>&1; then
             git show "origin/$DATA_BRANCH:data/crawler_master.sqlite3.gz" \
-              > "$RUN/crawler_master.sqlite3.gz" || echo 'нет предыдущего бэкапа'
+              > "$RUN/data/crawler_master.sqlite3.gz" || echo 'нет предыдущего бэкапа'
           fi
           ls -la "$RUN"
 
@@ -81,18 +82,18 @@ jobs:
         if: ${{ env.STAGE == 'probe' || env.STAGE == 'all' }}
         continue-on-error: true
         run: |
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" probe \
+          python -m crawler.cli --db "$DB" probe \
             --domains "$DOMAINS" --samples 2 --out "$RUN/data/samples"
 
       - name: Stages A+B - sitemap and categories
         if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
         run: |
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" discover --domains "$DOMAINS"
+          python -m crawler.cli --db "$DB" discover --domains "$DOMAINS"
 
       - name: Backup and publish after discovery
         if: always()
         run: |
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" backup || true
+          python -m crawler.cli --db "$DB" backup || true
           git config user.name  'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
           git fetch origin "$DATA_BRANCH" || true
@@ -112,21 +113,21 @@ jobs:
       - name: Stage C - extract product cards
         if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
         run: |
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" extract --domains "$DOMAINS" \
+          python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
             --limit "$LIMIT" --max-seconds "$MAX_SECONDS"
 
       - name: Export
         if: always()
         run: |
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" --exports "$RUN/exports" \
+          python -m crawler.cli --db "$DB" --exports "$RUN/exports" \
             export --version "$VERSION" \
             --next-step "выгрузить в Drive и сверить выборку карточек"
 
       - name: Backup and publish final state
         if: always()
         run: |
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" backup || true
-          python -m crawler.cli --db "$RUN/crawler_master.sqlite3" status || true
+          python -m crawler.cli --db "$DB" backup || true
+          python -m crawler.cli --db "$DB" status || true
           git config user.name  'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
           git fetch origin "$DATA_BRANCH" || true
