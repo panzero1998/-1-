@@ -1,50 +1,50 @@
---- 1. oboi-palitra.ru | Купить серые обои PALITRA LIFE N1000-41 Soft Cage
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_n1000_41
-    brand='PALITRA LIFE' sku='N1000-41' mpn=None
+--- 1. oboi-palitra.ru | Купить серые обои PALITRA LIFE PL51019-44 Salvi
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl51019_44
+    brand='PALITRA LIFE' sku='PL51019-44' mpn=None
     price=None RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Вспененный винил'), ('Раппорт (см)', '21'), ('Стиль артикула', 'Скандинавский'), ('Рулонов в коробке', '16')]
---- 2. oboi-palitra.ru | Купить бежевые обои PALITRA LIFE PL71530-12 Sicilia
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71530_12
-    brand='PALITRA LIFE' sku='PL71530-12' mpn=None
-    price=2600.0 RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Классический'), ('Рулонов в коробке', '6')]
---- 3. stenova.ru | Фон APOLLO 285418
-    url=https://www.stenova.ru/oboi-stenova/apollo/fon-apollo-285418
-    brand='Victoria Stenova' sku='285418' mpn='285418'
+    category=None attrs=13: [('Способ производства', 'Вспененный винил'), ('Раппорт (см)', '32'), ('Стиль артикула', 'Классический'), ('Рулонов в коробке', '16')]
+--- 2. oboi-palitra.ru | Купить фиолетовые обои PALITRA LIFE PL71110-54 Graffiti
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71110_54
+    brand='PALITRA LIFE' sku='PL71110-54' mpn=None
     price=None RUB availability=OutOfStock
-    category='ОБОИ STENOVA' attrs=7: [('Коллекция', 'APOLLO'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 см'), ('Вес', '2.5 кг')]
---- 4. stenova.ru | Мотив ASTRA 589512
-    url=https://www.stenova.ru/oboi-exclusive/astra/motiv-astra-589512
-    brand='Victoria Stenova Exclusive' sku='589512' mpn='589512'
+    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Современный'), ('Рулонов в коробке', '8')]
+--- 3. stenova.ru | AMELI Фон 998475
+    url=https://www.stenova.ru/oboi-stenova/ameli-/ameli-fon-998475
+    brand='Victoria Stenova' sku='998475' mpn='998475'
     price=None RUB availability=OutOfStock
-    category='ОБОИ EXCLUSIVE' attrs=7: [('Коллекция', 'ASTRA / АСТРА'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 см'), ('Вес', '2.6 кг')]
---- 5. stenova.ru | Мотив ALESSANDRO 998967
-    url=https://www.stenova.ru/oboi-exclusive/alessandro/motiv-alessandro-998967-
-    brand='Victoria Stenova Exclusive' sku='998967' mpn='998967'
-    price=None RUB availability=OutOfStock
-    category='ОБОИ EXCLUSIVE' attrs=4: [('Коллекция', 'ALESSANDRO'), ('Размер', '1.06*10.05 м'), ('Вес', '2.8 кг'), ('Свойства', 'Моющиеся, особо стойкие')]
---- 6. oboi-palitra.ru | Купить бежевые обои PALITRA LIFE PL51015-22 Флорис / Floris
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl51015_22
-    brand='PALITRA LIFE' sku='5.0' mpn=None
+    category='ОБОИ STENOVA' attrs=4: [('Коллекция', 'AMELI'), ('Размер', '1,06*10,05 м'), ('Вес', '2.7 кг'), ('Свойства', 'Средняя светостойкость')]
+--- 4. oboi-palitra.ru | Купить зелёные обои PALITRA LIFE PL51001-17 Surinam
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl51001_17
+    brand='PALITRA LIFE' sku='PL51001-17' mpn=None
     price=None RUB availability=OutOfStock
     category=None attrs=13: [('Способ производства', 'Вспененный винил'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Современный'), ('Рулонов в коробке', '16')]
---- 7. oboi-palitra.ru | Купить серые обои PALITRA LIFE PL71578-49 Santa-Barbara
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71578_49
-    brand='PALITRA LIFE' sku='5.0' mpn=None
+--- 5. oboi-palitra.ru | Купить коричневые обои PALITRA LIFE PL71481-48 Rombas
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71481_48
+    brand='PALITRA LIFE' sku='PL71481-48' mpn=None
+    price=None RUB availability=OutOfStock
+    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '32'), ('Стиль артикула', 'Современный'), ('Рулонов в коробке', '6')]
+--- 6. oboi-palitra.ru | Купить коричневые обои PALITRA LIFE 7473-88 Rocky falls
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_7473_88
+    brand='PALITRA LIFE' sku='7473-88' mpn=None
+    price=None RUB availability=OutOfStock
+    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Современный'), ('Рулонов в коробке', '6')]
+--- 7. oboi-palitra.ru | Купить серые обои PALITRA LIFE PL71648-24 Луара / Luara
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71648_24
+    brand='PALITRA LIFE' sku='PL71648-24' mpn=None
     price=None RUB availability=OutOfStock
     category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Классический'), ('Рулонов в коробке', '6')]
---- 8. oboi-palitra.ru | Купить бежевые обои PALITRA LIFE 7252-21
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_7252_21
-    brand='PALITRA LIFE' sku='7252-21' mpn=None
+--- 8. oboi-palitra.ru | Купить бежевые обои PALITRA LIFE 3348-11
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_3348_11
+    brand='PALITRA LIFE' sku='3348-11' mpn=None
+    price=1469.0 RUB availability=OutOfStock
+    category=None attrs=11: [('Способ производства', 'Вспененный винил'), ('Раппорт (см)', '8'), ('Рулонов в коробке', '6'), ('Основа', 'Флизелиновая')]
+--- 9. stenova.ru | Фон ALEXANDER 998041
+    url=https://www.stenova.ru/oboi-stenova/alexander/fon-alexander-998041
+    brand='Victoria Stenova' sku='998041' mpn='998041'
     price=None RUB availability=OutOfStock
-    category=None attrs=12: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Классический'), ('Рулонов в коробке', '6')]
---- 9. oboi-palitra.ru | Купить серые обои PALITRA LIFE 7373-48 Osaka
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_7373_48
-    brand='PALITRA LIFE' sku='7373-48' mpn=None
-    price=None RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Минимализм'), ('Рулонов в коробке', '6')]
---- 10. stenova.ru | Мотив ANGELINA 587178
-    url=https://www.stenova.ru/oboi-avisto/angelina-anzhelina/motiv-angelina-587178
-    brand='Avisto' sku='587178' mpn='587178'
-    price=2960.0 RUB availability=InStock
-    category='ОБОИ AVISTO' attrs=8: [('Коллекция', 'ANGELINA / АНЖЕЛИНА'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 / 32 см'), ('Вес', '2.6 кг')]
+    category='ОБОИ STENOVA' attrs=4: [('Коллекция', 'ALEXANDER'), ('Размер', '1,06*10,05 м'), ('Вес', '2.8 кг'), ('Свойства', 'Моющиеся, особо стойкие')]
+--- 10. stenova.ru | Мотив AURELIA / АУРЕЛИЯ 587699
+    url=https://www.stenova.ru/oboi-exclusive/aurelia-aureliya/motiv-aurelia-aureliya-587699
+    brand='Victoria Stenova Exclusive' sku='587699' mpn='587699'
+    price=2345.0 RUB availability=InStock
+    category='ОБОИ EXCLUSIVE' attrs=8: [('Коллекция', 'AURELIA / АУРЕЛИЯ'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 см'), ('Вес', '2.4 кг')]
