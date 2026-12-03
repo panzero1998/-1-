@@ -110,6 +110,12 @@ jobs:
           git commit -m "data: очередь и состояние доменов-конкурентов" || echo 'nothing to commit'
           git push origin "$DATA_BRANCH"
 
+      - name: Stage C-0 - warmup (50-60 cards)
+        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        run: |
+          python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
+            --warmup --limit 60 --max-seconds 120
+
       - name: Stage C - extract product cards
         if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
         run: |
@@ -122,6 +128,13 @@ jobs:
           python -m crawler.cli --db "$DB" --exports "$RUN/exports" \
             export --version "$VERSION" \
             --next-step "выгрузить в Drive и сверить выборку карточек"
+
+      - name: Manual spot check sample
+        if: always()
+        run: |
+          python -m crawler.cli --db "$DB" sample --count 10 \
+            > "$RUN/exports/spot_check_sample.txt" 2>&1 || true
+          cat "$RUN/exports/spot_check_sample.txt"
 
       - name: Backup and publish final state
         if: always()

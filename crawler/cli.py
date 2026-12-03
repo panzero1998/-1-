@@ -95,10 +95,17 @@ def cmd_extract(args) -> int:
     domains = load_domains()
     selected = _select(domains, args.domains)
     http = _client(args, settings, selected)
+    # Разминка: короткий батч 50-60 карточек СУММАРНО по всем доменам
+    # (раздел 2 промта), а не по 60 на домен. Бюджет делится поровну.
+    per_domain = 0
+    if args.warmup:
+        warmup_budget = settings.warmup_limit
+        per_domain = max(1, warmup_budget // max(1, len(selected)))
+        print(f"[warmup] бюджет {warmup_budget} карточек, на домен <= {per_domain}")
     for dc in selected:
         limit = args.limit or settings.batch_limit
         if args.warmup:
-            limit = min(limit, settings.warmup_limit)
+            limit = min(limit, per_domain)
         print(f"[stage C] {dc.domain} (лимит {limit}, дедлайн {settings.soft_deadline_seconds} c) …")
         stats = stage_c(conn, dc, http, limit=limit,
                         max_seconds=settings.soft_deadline_seconds,
