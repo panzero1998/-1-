@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: "Этап: probe / crawl / all"
+        description: "Этап: probe / crawl / all / status (только экспорт и бэкап)"
         required: false
         default: "crawl"
       domains:
