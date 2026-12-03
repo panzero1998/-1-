@@ -7,6 +7,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+from .config import load_domains
+from .status import domain_status, waiting_access_action
 from .util import utcnow
 
 PRODUCT_FIELDS = [
@@ -96,7 +98,7 @@ def export_errors(conn: sqlite3.Connection, exports: Path) -> int:
 
 def build_status(conn: sqlite3.Connection, version: int, drive_files: list[str] | None = None,
                  next_step: str = "") -> str:
-    """Собирает сводный отчёт по формату раздела 11 промта."""
+    """Собирает сводный отчёт; домены без данных не объявляет завершёнными."""
     with_attrs = {
         row["domain"]: row["n"]
         for row in conn.execute(
@@ -104,17 +106,34 @@ def build_status(conn: sqlite3.Connection, version: int, drive_files: list[str] 
                WHERE attributes_json IS NOT NULL AND attributes_json NOT IN ('{}','')
                GROUP BY domain""")
     }
+    try:
+        configs = {item.domain: item for item in load_domains()}
+    except (OSError, ValueError):
+        configs = {}
+    progress_rows = list(conn.execute("SELECT * FROM crawl_progress ORDER BY domain"))
+    waiting_actions: list[str] = []
     lines = [f"<отчёт по сбору — версия v{version}, {utcnow()}>",
              "Домен | DISCOVERED | VERIFIED | EXTRACTED (with_attrs) | DUPLICATES | ERRORS | QUEUE | Статус"]
-    for row in conn.execute("SELECT * FROM crawl_progress ORDER BY domain"):
+    for row in progress_rows:
         domain = row["domain"]
-        status = "ЗАВЕРШЁН" if (row["queue_remaining"] or 0) == 0 else "В РАБОТЕ"
-        if (row["errors"] or 0) and (row["queue_remaining"] or 0) == 0:
-            status = "ЗАВЕРШЁН (с ошибками)"
+        config = configs.get(domain)
+        notes = config.notes if config else ""
+        channel = config.channel if config else ""
+        discovered = int(row["discovered"] or 0)
+        verified = int(row["verified"] or 0)
+        extracted = int(row["extracted"] or 0)
+        duplicates = int(row["duplicates"] or 0)
+        errors = int(row["errors"] or 0)
+        queue = int(row["queue_remaining"] or 0)
+        status = domain_status(discovered, verified, extracted, duplicates, errors, queue,
+                               notes=notes, channel=channel)
+        action = waiting_access_action(notes, channel)
+        if action and not any((discovered, verified, extracted, duplicates)):
+            waiting_actions.append(f"{domain}: {action}")
         lines.append(
-            f"{domain} | {row['discovered'] or 0} | {row['verified'] or 0} | "
-            f"{row['extracted'] or 0} ({with_attrs.get(domain, 0)}) | {row['duplicates'] or 0} | "
-            f"{row['errors'] or 0} | {row['queue_remaining'] or 0} | {status}"
+            f"{domain} | {discovered} | {verified} | "
+            f"{extracted} ({with_attrs.get(domain, 0)}) | {duplicates} | "
+            f"{errors} | {queue} | {status}"
         )
     total_products = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
     total_attrs = conn.execute("SELECT COUNT(*) FROM product_attributes").fetchone()[0]
@@ -125,6 +144,8 @@ def build_status(conn: sqlite3.Connection, version: int, drive_files: list[str] 
                  f"категорий: {total_cats}.")
     lines.append(f"Карточек с характеристиками: {total_with_attrs} "
                  f"({round(100.0 * total_with_attrs / total_products) if total_products else 0}%).")
+    if waiting_actions:
+        lines.append("Ожидают разрешённый канал: " + "; ".join(waiting_actions) + ".")
     if drive_files:
         lines.append("Выгружено в Drive: " + ", ".join(drive_files))
     if next_step:
