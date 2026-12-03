@@ -378,6 +378,9 @@ def stage_c(conn: sqlite3.Connection, dc: DomainConfig, http: HttpClient,
                 conn.commit()
             stats[key] = stats.get(key, 0) + 1
             if time.time() - started > max_seconds:
+                # мягкая остановка: отменяем ещё не начатые задачи
+                for pending in futures:
+                    pending.cancel()
                 break
 
     progress = refresh_progress(conn, dc, "stage_c" if stats["extracted"] else "review")
