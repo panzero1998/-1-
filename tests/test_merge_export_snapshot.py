@@ -120,6 +120,7 @@ class TestMergeExportSnapshot(unittest.TestCase):
                 writer.writerow(["domain", "discovered", "verified", "extracted", "duplicates",
                                  "errors", "queue_remaining", "last_update", "next_action"])
                 writer.writerow([1, "example.ru", 3, 1, 1, 0, 1, 1, now, "stage_c"])
+                writer.writerow([2, "komus.ru", 0, 0, 0, 0, 0, 0, now, "done"])
 
             first = merge_snapshot(db_path, exports)
             second = merge_snapshot(db_path, exports)
@@ -138,7 +139,11 @@ class TestMergeExportSnapshot(unittest.TestCase):
             self.assertEqual(conn.execute("SELECT status FROM url_frontier WHERE url=?", (product_url,)).fetchone()[0], "extracted")
             progress = conn.execute("SELECT discovered,verified,extracted,errors,queue_remaining FROM crawl_progress WHERE domain='example.ru'").fetchone()
             self.assertEqual(tuple(progress), (4, 2, 2, 1, 1))
-            self.assertEqual(conn.execute("SELECT COUNT(*) FROM crawl_progress").fetchone()[0], 1)
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM crawl_progress").fetchone()[0], 2)
+            blocked = conn.execute(
+                "SELECT next_action FROM crawl_progress WHERE domain='komus.ru'"
+            ).fetchone()
+            self.assertEqual(blocked["next_action"], "waiting_access")
             conn.close()
 
             self.assertEqual(first["products_inserted"], 1)

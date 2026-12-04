@@ -19,6 +19,7 @@ from .config import DomainConfig, Settings
 from .extract import extract
 from .http_client import HttpClient
 from .sitemap import collect_sitemap_urls
+from .status import progress_next_action
 from .util import normalize_url, path_depth, url_hash, utcnow
 
 MAX_CATEGORY_PAGES = 400
@@ -33,6 +34,7 @@ DB_WRITE_LOCK = threading.RLock()
 # --------------------------------------------------------------------------- служебное
 
 def ensure_domain(conn: sqlite3.Connection, dc: DomainConfig) -> None:
+    initial_action = progress_next_action("stage_a", dc.notes, dc.channel)
     conn.execute(
         """INSERT INTO domains(domain, base_url, status, last_crawl, notes)
            VALUES(?,?,?,?,?)
@@ -43,7 +45,7 @@ def ensure_domain(conn: sqlite3.Connection, dc: DomainConfig) -> None:
         """INSERT OR IGNORE INTO crawl_progress(domain, discovered, verified, extracted,
            duplicates, errors, queue_remaining, last_update, next_action)
            VALUES(?,0,0,0,0,0,0,?,?)""",
-        (dc.domain, utcnow(), "stage_a"),
+        (dc.domain, utcnow(), initial_action),
     )
     conn.commit()
 
@@ -71,6 +73,7 @@ def refresh_progress(conn: sqlite3.Connection, dc: DomainConfig, next_action: st
     ).fetchone()
     data = dict(row)
     data["verified"] = data["extracted"] + data["nonproduct"]
+    effective_action = progress_next_action(next_action, dc.notes, dc.channel)
     conn.execute(
         """INSERT INTO crawl_progress(domain, discovered, verified, extracted, duplicates, errors,
            queue_remaining, last_update, next_action)
@@ -81,7 +84,7 @@ def refresh_progress(conn: sqlite3.Connection, dc: DomainConfig, next_action: st
              queue_remaining=excluded.queue_remaining, last_update=excluded.last_update,
              next_action=excluded.next_action""",
         (dc.domain, data["discovered"], data["verified"], data["extracted"], data["duplicates"],
-         data["errors"], data["queue_remaining"], utcnow(), next_action),
+         data["errors"], data["queue_remaining"], utcnow(), effective_action),
     )
     conn.commit()
     return data

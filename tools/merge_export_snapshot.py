@@ -17,8 +17,10 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from crawler.config import load_domains  # noqa: E402
 from crawler.db import init_db  # noqa: E402
 from crawler.export import PRODUCT_FIELDS  # noqa: E402
+from crawler.status import progress_next_action  # noqa: E402
 from crawler.util import url_hash, utcnow  # noqa: E402
 
 
@@ -277,6 +279,7 @@ def _normalise_progress_row(row: dict) -> dict:
 
 def _merge_progress(conn: sqlite3.Connection, exports: Path) -> int:
     merged = 0
+    domain_configs = {item.domain: item for item in load_domains()}
     current_rows = {
         row["domain"]: row for row in conn.execute("SELECT * FROM crawl_progress")
     }
@@ -321,7 +324,12 @@ def _merge_progress(conn: sqlite3.Connection, exports: Path) -> int:
             ).fetchone()[0]
             last_update = (current["last_update"] if current and current["last_update"]
                            else legacy.get("last_update") or utcnow())
-            next_action = "stage_c" if queue else ("review" if errors else "done")
+            config = domain_configs.get(domain)
+            next_action = progress_next_action(
+                "stage_c" if queue else ("review" if errors else "done"),
+                notes=config.notes if config else "",
+                channel=config.channel if config else "",
+            )
             conn.execute(
                 """INSERT INTO crawl_progress
                    (domain,discovered,verified,extracted,duplicates,errors,queue_remaining,last_update,next_action)

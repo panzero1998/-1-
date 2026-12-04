@@ -141,7 +141,8 @@ python -m crawler.cli backup          # wal_checkpoint(TRUNCATE) + gzip + про
 7. **Webshare (10 IP)** — все адреса отдают 402 bandwidthlimit, не тратить время.
 8. **Блок по IP/гео**: часть сайтов отдаёт 403/антикапчу всем US-IP.
    CAPTCHA не обходить: домен помечается «ждёт RU-IP/residential» и
-   фиксируется в `crawl_progress.next_action`.
+   фиксируется в `crawl_progress.next_action=waiting_access`; пустая очередь
+   не означает, что такой домен завершён.
 9. **Агрессивный антибот (komus.ru)**: прямой доступ блок, прокси-US даёт
    503 при >1 req/min/IP. Резервный канал — Firecrawl (~1 кредит/URL,
    ~10 req/min), объём батча планируется заранее.
