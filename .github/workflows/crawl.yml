@@ -11,9 +11,24 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: "Этап: probe / crawl / all / status (только экспорт и бэкап)"
+        type: choice
+        description: "Этап отдельно: probe / discover / warmup / crawl / status. По умолчанию — только warmup."
+        required: true
+        default: "warmup"
+        options:
+          - probe
+          - discover
+          - warmup
+          - crawl
+          - status
+      manual_check_confirmed:
+        type: choice
+        description: "Для stage=crawl подтвердите ручную сверку 5–10 карточек после warmup"
         required: false
-        default: "crawl"
+        default: "no"
+        options:
+          - "no"
+          - "yes"
       domains:
         description: "Список доменов через запятую (пусто — все)"
         required: false
@@ -43,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      STAGE: ${{ inputs.stage || 'crawl' }}
+      STAGE: ${{ inputs.stage || 'warmup' }}
       DOMAINS: ${{ inputs.domains }}
       LIMIT: ${{ inputs.limit || '1500' }}
       MAX_SECONDS: ${{ inputs.max_seconds || '240' }}
@@ -68,94 +83,179 @@ jobs:
       - name: Unit tests
         run: python -m pytest tests -q
 
-      - name: Restore previous state
+      - name: Restore previous state and merge preserved export snapshot
+        id: restore
         run: |
-          mkdir -p "$RUN/data"
-          git fetch origin "$DATA_BRANCH" || true
-          if git rev-parse --verify "origin/$DATA_BRANCH" >/dev/null 2>&1; then
-            git show "origin/$DATA_BRANCH:data/crawler_master.sqlite3.gz" \
-              > "$RUN/data/crawler_master.sqlite3.gz" || echo 'нет предыдущего бэкапа'
+          set -euo pipefail
+          mkdir -p "$RUN/data" "$RUN/legacy"
+          git fetch --no-tags origin "$DATA_BRANCH"
+          git show "origin/$DATA_BRANCH:data/crawler_master.sqlite3.gz" \
+            > "$RUN/data/crawler_master.sqlite3.gz"
+          gzip -t "$RUN/data/crawler_master.sqlite3.gz"
+
+          # In the original successful run, products lived in CSV exports but
+          # were absent from the SQLite backup. Re-import that immutable snapshot
+          # additively; current DB values win, no rows are deleted.
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            git fetch --no-tags --unshallow origin "$DATA_BRANCH"
           fi
-          ls -la "$RUN"
+          LEGACY_EXPORT_COMMIT="e3a443997a6a3f2ee0ffec7f5f26590e8b1969a8"
+          git cat-file -e "$LEGACY_EXPORT_COMMIT:exports/products_full.csv"
+          for name in products_full.csv product_attributes.jsonl verified_product_urls.csv \
+                      categories.csv.gz crawl_errors.csv crawl_progress.csv; do
+            git show "$LEGACY_EXPORT_COMMIT:exports/$name" > "$RUN/legacy/$name"
+          done
+          gzip -t "$RUN/legacy/categories.csv.gz"
+          python tools/merge_export_snapshot.py --db "$DB" --exports "$RUN/legacy"
+
+          python -m crawler.cli --db "$DB" backup
+          gzip -t "$RUN/data/crawler_master.sqlite3.gz"
+          python - "$DB" <<'PY'
+          import sqlite3, sys
+          conn = sqlite3.connect(sys.argv[1])
+          result = conn.execute("PRAGMA integrity_check").fetchone()[0]
+          print(f"SQLite integrity_check: {result}")
+          conn.close()
+          if result != "ok":
+              raise SystemExit("SQLite integrity check failed")
+          PY
+          ls -la "$RUN/data"
 
       - name: Stage 0 - probe domains
-        if: ${{ env.STAGE == 'probe' || env.STAGE == 'all' }}
+        if: ${{ env.STAGE == 'probe' }}
         continue-on-error: true
         run: |
           python -m crawler.cli --db "$DB" probe \
             --domains "$DOMAINS" --samples 2 --out "$RUN/data/samples"
 
       - name: Stages A+B - sitemap and categories
-        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        if: ${{ env.STAGE == 'discover' }}
         run: |
           python -m crawler.cli --db "$DB" discover --domains "$DOMAINS"
 
-      - name: Backup and publish after discovery
-        if: always()
+      - name: Checkpoint and publish prepared state
+        if: ${{ always() && steps.restore.outcome == 'success' }}
         run: |
-          python -m crawler.cli --db "$DB" backup || true
+          set -euo pipefail
+          python -m crawler.cli --db "$DB" backup
+          gzip -t "$RUN/data/crawler_master.sqlite3.gz"
+          python - "$DB" <<'PY'
+          import sqlite3, sys
+          conn = sqlite3.connect(sys.argv[1])
+          result = conn.execute("PRAGMA integrity_check").fetchone()[0]
+          print(f"SQLite integrity_check: {result}")
+          conn.close()
+          if result != "ok":
+              raise SystemExit("SQLite integrity check failed")
+          PY
           git config user.name  'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
-          git fetch origin "$DATA_BRANCH" || true
-          if git rev-parse --verify "origin/$DATA_BRANCH" >/dev/null 2>&1; then
-            git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
-          else
-            git checkout -B "$DATA_BRANCH"
-          fi
-          # возвращаем актуальный код движка (ветка данных могла отставать)
-          git checkout "$GITHUB_SHA" -- crawler config tests requirements.txt .github/workflows || true
+          git fetch --no-tags origin "$DATA_BRANCH"
+          git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
+          # Возвращаем актуальный код движка, в том числе инструменты восстановления.
+          git checkout "$GITHUB_SHA" -- crawler config tests requirements.txt .github/workflows tools docs README.md
           mkdir -p data exports
-          cp -r "$RUN/data/." data/ || true
+          cp -r "$RUN/data/." data/
           git add -A data exports
-          git commit -m "data: очередь и состояние доменов-конкурентов" || echo 'nothing to commit'
+          git commit -m "data: восстановленное состояние доменов-конкурентов" || echo 'nothing to commit'
           git push origin "$DATA_BRANCH"
 
+      - name: Mark warmup sample window
+        id: warmup_window
+        if: ${{ env.STAGE == 'warmup' }}
+        run: echo "since=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
+
       - name: Stage C-0 - warmup (50-60 cards)
-        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        if: ${{ env.STAGE == 'warmup' }}
         run: |
           python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
             --warmup --limit 60 --max-seconds 120
 
+      - name: Validate manual warmup review gate
+        if: ${{ env.STAGE == 'crawl' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.manual_check_confirmed }}" != "yes" ]; then
+            echo "::error::Confirm the manual 5–10-card review before starting the long crawl."
+            exit 1
+          fi
+          if [ ! -f exports/spot_check_sample.txt ]; then
+            echo "::error::The previous warmup sample is missing; run stage=warmup first."
+            exit 1
+          fi
+          sample_count=$(grep -c '^--- ' exports/spot_check_sample.txt || true)
+          if [ "$sample_count" -lt 5 ] || [ "$sample_count" -gt 10 ]; then
+            echo "::error::Expected 5–10 warmup sample cards; found $sample_count."
+            exit 1
+          fi
+          echo "Manual warmup review confirmed for $sample_count cards."
+
       - name: Stage C - extract product cards
-        if: ${{ env.STAGE == 'crawl' || env.STAGE == 'all' }}
+        if: ${{ env.STAGE == 'crawl' && inputs.manual_check_confirmed == 'yes' }}
         run: |
           python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
             --limit "$LIMIT" --max-seconds "$MAX_SECONDS"
 
       - name: Export
-        if: always()
+        if: ${{ always() && steps.restore.outcome == 'success' }}
         run: |
+          case "$STAGE" in
+            warmup) NEXT_STEP="вручную сверить 5–10 карточек из spot_check_sample.txt; затем отдельно запустить stage=crawl" ;;
+            crawl) NEXT_STEP="проверить выборку и выгрузить итоговые артефакты в Drive" ;;
+            discover) NEXT_STEP="запустить отдельный warmup, вручную сверить выборку и только затем stage=crawl" ;;
+            status) NEXT_STEP="выгрузить в Drive по плану и подтвердить все файлы" ;;
+            probe) NEXT_STEP="проверить probe-отчёт; затем discover или warmup" ;;
+            *) NEXT_STEP="проверить результат этапа и выбрать следующий разрешённый шаг" ;;
+          esac
           python -m crawler.cli --db "$DB" --exports "$RUN/exports" \
-            export --version "$VERSION" \
-            --next-step "выгрузить в Drive и сверить выборку карточек"
+            export --version "$VERSION" --next-step "$NEXT_STEP"
 
       - name: Manual spot check sample
-        if: always()
+        if: ${{ always() && steps.restore.outcome == 'success' }}
         run: |
-          python -m crawler.cli --db "$DB" sample --count 10 \
-            > "$RUN/exports/spot_check_sample.txt" 2>&1 || true
-          cat "$RUN/exports/spot_check_sample.txt"
+          set -euo pipefail
+          if [ "$STAGE" = "warmup" ]; then
+            python -m crawler.cli --db "$DB" sample --count 10 \
+              --since "${{ steps.warmup_window.outputs.since }}" \
+              > "$RUN/exports/spot_check_sample.txt"
+            sample_count=$(grep -c '^--- ' "$RUN/exports/spot_check_sample.txt" || true)
+            cat "$RUN/exports/spot_check_sample.txt"
+            if [ "$sample_count" -lt 5 ]; then
+              echo "::error::Warmup sample has only $sample_count cards; manual check of 5–10 is required before extraction."
+              exit 1
+            fi
+          else
+            python -m crawler.cli --db "$DB" sample --count 10 \
+              > "$RUN/exports/spot_check_sample.txt"
+            cat "$RUN/exports/spot_check_sample.txt"
+          fi
 
-      - name: Backup and publish final state
-        if: always()
+      - name: Checkpoint and publish final state
+        if: ${{ always() && steps.restore.outcome == 'success' }}
         run: |
-          python -m crawler.cli --db "$DB" backup || true
-          python -m crawler.cli --db "$DB" status || true
+          set -euo pipefail
+          python -m crawler.cli --db "$DB" backup
+          gzip -t "$RUN/data/crawler_master.sqlite3.gz"
+          python - "$DB" <<'PY'
+          import sqlite3, sys
+          conn = sqlite3.connect(sys.argv[1])
+          result = conn.execute("PRAGMA integrity_check").fetchone()[0]
+          print(f"SQLite integrity_check: {result}")
+          conn.close()
+          if result != "ok":
+              raise SystemExit("SQLite integrity check failed")
+          PY
+          python -m crawler.cli --db "$DB" status
           git config user.name  'arena-bot'
           git config user.email 'arena-bot@users.noreply.github.com'
-          git fetch origin "$DATA_BRANCH" || true
-          if git rev-parse --verify "origin/$DATA_BRANCH" >/dev/null 2>&1; then
-            git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
-          else
-            git checkout -B "$DATA_BRANCH"
-          fi
-          # возвращаем актуальный код движка (ветка данных могла отставать)
-          git checkout "$GITHUB_SHA" -- crawler config tests requirements.txt .github/workflows || true
+          git fetch --no-tags origin "$DATA_BRANCH"
+          git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
+          git checkout "$GITHUB_SHA" -- crawler config tests requirements.txt .github/workflows tools docs README.md
           mkdir -p data exports
-          cp -r "$RUN/data/." data/ || true
-          cp -r "$RUN/exports/." exports/ || true
+          cp -r "$RUN/data/." data/
+          cp -r "$RUN/exports/." exports/
           git add -A data exports
-          git commit -m "data: карточки конкурентов (отдел Декор), версия v$VERSION" || echo 'nothing to commit'
+          git commit -m "data: crawler state and exports v$VERSION" || echo 'nothing to commit'
           git push origin "$DATA_BRANCH"
 
       - name: Upload run artifacts

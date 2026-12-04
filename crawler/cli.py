@@ -8,9 +8,9 @@ import sys
 import time
 from pathlib import Path
 
-from .config import Settings, get_domain, load_domains
+from .config import DomainConfig, Settings, get_domain, load_domains
 from .db import backup_db, init_db
-from .drive import build_upload_plan, save_plan
+from .drive import build_upload_plan, save_plan, save_public_plan
 from .export import export_all
 from .http_client import HttpClient
 from .pipeline import refresh_progress, stage_a, stage_b, stage_c
@@ -18,6 +18,26 @@ from .probe import probe_domain, write_report
 from .util import utcnow
 
 DEFAULT_DB = "data/crawler_master.sqlite3"
+
+
+def allocate_warmup_limits(queue_counts: dict[str, int], budget: int) -> dict[str, int]:
+    """Allocate one total warmup budget across domains with available URLs."""
+    active = [(domain, max(0, int(count))) for domain, count in queue_counts.items() if count > 0]
+    remaining = min(max(0, int(budget)), sum(count for _, count in active))
+    allocation: dict[str, int] = {}
+    while remaining > 0 and active:
+        share = (remaining + len(active) - 1) // len(active)
+        next_active: list[tuple[str, int]] = []
+        for domain, available in active:
+            take = min(available, share, remaining)
+            if take > 0:
+                allocation[domain] = allocation.get(domain, 0) + take
+                remaining -= take
+                available -= take
+            if available > 0:
+                next_active.append((domain, available))
+        active = next_active
+    return allocation
 
 
 def _settings(args) -> Settings:
@@ -95,27 +115,54 @@ def cmd_extract(args) -> int:
     domains = load_domains()
     selected = _select(domains, args.domains)
     http = _client(args, settings, selected)
-    # Разминка: короткий батч 50-60 карточек СУММАРНО по всем доменам
-    # (раздел 2 промта), а не по 60 на домен. Бюджет делится поровну.
-    per_domain = 0
+    # Разминка 50–60 карточек СУММАРНО. Бюджет делим только между доменами,
+    # где есть очередь; иначе домены, ожидающие разрешённого канала, съедали бы
+    # долю и прогон незаметно начинал длинное извлечение без полноценной пробы.
+    warmup_limits: dict[str, int] = {}
     if args.warmup:
-        warmup_budget = settings.warmup_limit
-        per_domain = max(1, warmup_budget // max(1, len(selected)))
-        print(f"[warmup] бюджет {warmup_budget} карточек, на домен <= {per_domain}")
+        warmup_budget = min(settings.warmup_limit, args.limit or settings.warmup_limit)
+        queued: list[tuple[DomainConfig, int]] = []
+        for dc in selected:
+            count = conn.execute(
+                "SELECT COUNT(*) FROM url_frontier WHERE domain=? AND status='discovered'",
+                (dc.domain,),
+            ).fetchone()[0]
+            if count > 0:
+                queued.append((dc, int(count)))
+        warmup_limits = allocate_warmup_limits(
+            {dc.domain: count for dc, count in queued}, warmup_budget
+        )
+        print(f"[warmup] общий бюджет {warmup_budget}; активных доменов {len(queued)}; "
+              f"план попыток {sum(warmup_limits.values())}")
+
+    warmup_processed = 0
     for dc in selected:
-        limit = args.limit or settings.batch_limit
         if args.warmup:
-            limit = min(limit, per_domain)
+            limit = warmup_limits.get(dc.domain, 0)
+            if limit <= 0:
+                print(f"[warmup] {dc.domain}: пропуск — очередь пуста")
+                continue
+        else:
+            limit = args.limit or settings.batch_limit
         print(f"[stage C] {dc.domain} (лимит {limit}, дедлайн {settings.soft_deadline_seconds} c) …")
         stats = stage_c(conn, dc, http, limit=limit,
                         max_seconds=settings.soft_deadline_seconds,
                         workers=dc.workers or settings.default_workers)
+        if args.warmup:
+            warmup_processed += sum(stats.get(key, 0)
+                                    for key in ("extracted", "nonproduct", "duplicates", "errors"))
         print(f"  извлечено: {stats.get('extracted', 0)}, "
               f"не-товар: {stats.get('nonproduct', 0)}, "
               f"дублей: {stats.get('duplicates', 0)}, "
               f"ошибок: {stats.get('errors', 0)}, "
               f"в очереди: {stats.get('queue_remaining', 0)}")
     conn.close()
+    if args.warmup and warmup_processed < 50:
+        print(f"[warmup] только {warmup_processed} из обязательных 50–60 попыток; "
+              "остановка до длинного извлечения")
+        return 2
+    if args.warmup:
+        print(f"[warmup] завершено {warmup_processed} попыток (обязательный диапазон 50–60)")
     return 0
 
 
@@ -126,7 +173,9 @@ def cmd_export(args) -> int:
         print(f"  {name}: {count}")
     plan = build_upload_plan(Path(args.exports), args.version)
     save_plan(plan, Path(args.exports) / "drive_upload_plan.json")
-    print(f"План выгрузки в Drive: {len(plan)} файл(ов)")
+    public_path = Path(args.exports) / f"drive_upload_plan_v{args.version}.json"
+    save_public_plan(plan, public_path, args.version)
+    print(f"План выгрузки в Drive: {len(plan)} файл(ов); публичный файл: {public_path}")
     conn.close()
     return 0
 
@@ -153,12 +202,16 @@ def cmd_status(args) -> int:
 def cmd_sample(args) -> int:
     """Печать случайной выборки карточек — ручная сверка (раздел 10 промта)."""
     conn, _ = _open(args)
-    rows = conn.execute(
-        """SELECT domain, url, title, brand, seller_article, manufacturer_article,
-                  price, currency, availability, category, attributes_json
-           FROM products ORDER BY RANDOM() LIMIT ?""",
-        (args.count,),
-    ).fetchall()
+    query = """SELECT domain, url, title, brand, seller_article, manufacturer_article,
+                      price, currency, availability, category, attributes_json
+               FROM products"""
+    params: list[object] = []
+    if args.since:
+        query += " WHERE checked_at >= ?"
+        params.append(args.since)
+    query += " ORDER BY RANDOM() LIMIT ?"
+    params.append(args.count)
+    rows = conn.execute(query, params).fetchall()
     for i, row in enumerate(rows, start=1):
         attrs = json.loads(row["attributes_json"] or "{}")
         print(f"--- {i}. {row['domain']} | {row['title']}")
@@ -232,6 +285,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_sample = sub.add_parser("sample", help="случайная выборка карточек для сверки")
     p_sample.add_argument("--count", type=int, default=10)
+    p_sample.add_argument("--since", default=None,
+                          help="брать только карточки, проверенные не раньше ISO-времени")
     p_sample.set_defaults(func=cmd_sample)
 
     p_backup = sub.add_parser("backup", help="checkpoint + gzip-бэкап БД")

@@ -86,7 +86,8 @@ def main() -> int:
     if waiting_actions:
         lines.append("Ожидают разрешённый канал: " + "; ".join(waiting_actions) + ".")
     if args.drive_files:
-        lines.append("Выгружено в Drive: " + args.drive_files)
+        lines.append("Плановая последовательность Drive: " + args.drive_files)
+        lines.append(f"Файл плана drive_upload_plan_v{version}.json отправить последним; он не включён в собственный список.")
     if args.next_step:
         lines.append(f"Следующий шаг: {args.next_step}")
     elif waiting_actions:

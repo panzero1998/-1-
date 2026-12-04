@@ -8,6 +8,7 @@ import sqlite3
 from pathlib import Path
 
 from .config import load_domains
+from .drive import PUBLISH_MANIFEST
 from .status import domain_status, waiting_access_action
 from .util import utcnow
 
@@ -147,7 +148,8 @@ def build_status(conn: sqlite3.Connection, version: int, drive_files: list[str] 
     if waiting_actions:
         lines.append("Ожидают разрешённый канал: " + "; ".join(waiting_actions) + ".")
     if drive_files:
-        lines.append("Выгружено в Drive: " + ", ".join(drive_files))
+        lines.append("Плановая последовательность Drive: " + ", ".join(drive_files))
+        lines.append(f"Файл плана drive_upload_plan_v{version}.json отправить последним; он не включён в собственный список.")
     if next_step:
         lines.append(f"Следующий шаг: {next_step}")
     return "\n".join(lines) + "\n"
@@ -166,8 +168,9 @@ def export_all(conn: sqlite3.Connection, exports_dir: Path, version: int,
         "crawl_progress.csv": export_progress(conn, exports),
         "crawl_errors.csv": export_errors(conn, exports),
     }
-    status = build_status(conn, version, drive_files=[f"{name}_v{version}" for name in summary],
-                          next_step=next_step)
+    drive_files = [target.format(version=version)
+                   for _source, target, _mime, _compress in PUBLISH_MANIFEST]
+    status = build_status(conn, version, drive_files=drive_files, next_step=next_step)
     (exports / "NIGHT_STATUS.txt").write_text(status, encoding="utf-8")
     summary["NIGHT_STATUS.txt"] = 1
     return summary
