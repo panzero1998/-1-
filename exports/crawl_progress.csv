@@ -4,7 +4,7 @@ id,domain,discovered,verified,extracted,duplicates,errors,queue_remaining,last_u
 5,karniz.ru,7190,1245,1245,0,0,5945,2026-12-04T23:11:00Z,stage_c
 3,komus.ru,0,0,0,0,0,0,2026-12-03T16:31:07Z,done
 6,leonardo.ru,0,0,0,0,0,0,2026-12-03T16:31:12Z,done
-2,oboi-palitra.ru,13486,1183,1183,0,67,12236,2026-12-04T23:10:52Z,stage_c
+2,oboi-palitra.ru,13729,1183,1183,0,67,12236,2026-12-04T23:10:52Z,stage_c
 4,oboideco.ru,5981,693,689,0,242,5046,2026-12-04T23:10:56Z,stage_c
 7,palitra-vl.ru,0,0,0,0,0,0,2026-12-03T16:31:12Z,done
 1,stenova.ru,7010,605,580,0,1,6404,2026-12-04T23:10:43Z,stage_c

@@ -1,11 +1,11 @@
-<отчёт по сбору — версия v2, 2026-12-04T23:11:04Z>
+<отчёт по сбору — версия v2, 2026-12-04T23:19:14Z>
 Домен | DISCOVERED | VERIFIED | EXTRACTED (with_attrs) | DUPLICATES | ERRORS | QUEUE | Статус
 999111.ru | 6937 | 1512 | 1512 (0) | 0 | 0 | 5425 | В РАБОТЕ
 climate-group.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЖДЁТ Firecrawl/разрешённый браузерный канал
 karniz.ru | 7190 | 1245 | 1245 (1188) | 0 | 0 | 5945 | В РАБОТЕ
 komus.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЖДЁТ Firecrawl/разрешённый браузерный канал
 leonardo.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЖДЁТ Firecrawl или RU-IP/residential proxy
-oboi-palitra.ru | 13486 | 1183 | 1183 (1183) | 0 | 67 | 12236 | В РАБОТЕ (с ошибками)
+oboi-palitra.ru | 13729 | 1183 | 1183 (1183) | 0 | 67 | 12236 | В РАБОТЕ (с ошибками)
 oboideco.ru | 5981 | 693 | 689 (689) | 0 | 242 | 5046 | В РАБОТЕ (с ошибками)
 palitra-vl.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЖДЁТ RU-IP/residential proxy
 stenova.ru | 7010 | 605 | 580 (579) | 0 | 1 | 6404 | В РАБОТЕ (с ошибками)
@@ -15,4 +15,4 @@ stenova.ru | 7010 | 605 | 580 (579) | 0 | 1 | 6404 | В РАБОТЕ (с оши�
 Ожидают разрешённый канал: climate-group.ru: дождаться разрешённый Firecrawl/браузерный канал; komus.ru: дождаться разрешённый Firecrawl/браузерный канал; leonardo.ru: дождаться разрешённый Firecrawl/браузерный канал или RU-IP/residential proxy; CAPTCHA не обходить; palitra-vl.ru: дождаться RU-IP/residential proxy.
 Плановая последовательность Drive: NIGHT_STATUS_v2.txt, products_full_v2.csv, product_attributes_v2.jsonl, crawl_progress_v2.csv, crawl_errors_v2.csv.gz, verified_product_urls_v2.csv.gz, categories_v2.csv.gz
 Файл плана drive_upload_plan_v2.json отправить последним; он не включён в собственный список.
-Следующий шаг: вручную сверить 5–10 карточек из spot_check_sample.txt; затем отдельно запустить stage=crawl
+Следующий шаг: выгрузить в Drive по плану и подтвердить все файлы
