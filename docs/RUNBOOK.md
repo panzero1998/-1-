@@ -163,7 +163,9 @@ python -m crawler.cli backup          # wal_checkpoint(TRUNCATE) + gzip + про
    домена в `config/domains.json` (или `config/settings.json`); блокировки не обходить.
 2. `discover` → наполняем очередь sitemap и разделами.
 3. Отдельный `warmup` → 50–60 попыток по доменам с очередью; получить sample
-   из 5–10 свежих карточек и вручную сверить поля.
+   из 5–10 свежих карточек и вручную сверить поля. Этапы `probe`/`discover`/`status`
+   не должны перезаписывать этот sample; новый sample создаётся только после
+   успешного `warmup` или завершившегося `crawl`.
 4. Только после успешной ручной сверки запустить отдельный `crawl`, явно выставив
    `manual_check_confirmed=yes`; workflow проверит наличие sample и мягкий дедлайн.
    Затем `export` → SQLite checkpoint → gzip-бэкап и integrity check.

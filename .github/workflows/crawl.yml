@@ -166,6 +166,7 @@ jobs:
         run: echo "since=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
 
       - name: Stage C-0 - warmup (50-60 cards)
+        id: warmup
         if: ${{ env.STAGE == 'warmup' }}
         run: |
           python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
@@ -191,6 +192,7 @@ jobs:
           echo "Manual warmup review confirmed for $sample_count cards."
 
       - name: Stage C - extract product cards
+        id: crawl_extract
         if: ${{ env.STAGE == 'crawl' && inputs.manual_check_confirmed == 'yes' }}
         run: |
           python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
@@ -211,7 +213,7 @@ jobs:
             export --version "$VERSION" --next-step "$NEXT_STEP"
 
       - name: Manual spot check sample
-        if: ${{ always() && steps.restore.outcome == 'success' }}
+        if: ${{ always() && steps.restore.outcome == 'success' && ((env.STAGE == 'warmup' && steps.warmup.outcome == 'success') || (env.STAGE == 'crawl' && steps.crawl_extract.outcome == 'success')) }}
         run: |
           set -euo pipefail
           if [ "$STAGE" = "warmup" ]; then
