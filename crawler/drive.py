@@ -107,9 +107,39 @@ def build_upload_plan(exports_dir: Path, version: int) -> list[dict]:
 
 
 def save_plan(plan: list[dict], path: Path) -> Path:
+    """Сохраняет внутренний план вместе с локальными путями для оператора."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def save_public_plan(plan: list[dict], path: Path, version: int) -> Path:
+    """Создаёт публикуемый план без локальных workspace-путей.
+
+    Сам JSON-план не включается в собственный список: его отправляют восьмым,
+    после последнего файла манифеста, с той же обязательной паузой.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    public_items = [
+        {key: item[key] for key in ("name", "mime", "size", "pause_after_seconds")}
+        for item in plan
+    ]
+    final_name = public_items[-1]["name"] if public_items else None
+    document = {
+        "version": version,
+        "minimum_pause_seconds_between_files": MIN_UPLOAD_PAUSE_SECONDS,
+        "upload_order": public_items,
+        "upload_plan_file": {
+            "name": path.name,
+            "mime": "application/json",
+            "upload_after": final_name,
+            "pause_after_seconds": MIN_UPLOAD_PAUSE_SECONDS,
+            "position": "last; not repeated in upload_order",
+        },
+    }
+    path.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
 
 

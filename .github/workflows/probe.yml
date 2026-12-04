@@ -5,15 +5,7 @@ name: decor-probe
 # Результат публикуется в ветку данных data/dekor-crawl.
 
 on:
-  push:
-    branches:
-      - main
-      - arena/04caf657-1
-    paths:
-      - 'crawler/**'
-      - 'config/**'
-      - 'requirements.txt'
-      - '.github/workflows/probe.yml'
+  # Только ручной запуск: probe обращается к сайтам и не должен повторяться при push.
   workflow_dispatch:
     inputs:
       domains:
