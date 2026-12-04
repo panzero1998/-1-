@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from crawler.config import load_domains  # noqa: E402
-from crawler.status import domain_status, unavailable_status, waiting_access_action  # noqa: E402
+from crawler.status import (domain_status, progress_next_action, unavailable_status,
+                            waiting_access_action)  # noqa: E402
 
 
 class TestDomainStatus(unittest.TestCase):
@@ -17,6 +18,13 @@ class TestDomainStatus(unittest.TestCase):
         cfg = next(item for item in load_domains() if item.domain == "komus.ru")
         status = domain_status(0, 0, 0, 0, 0, 0, notes=cfg.notes, channel=cfg.channel)
         self.assertEqual(status, "ЖДЁТ Firecrawl/разрешённый браузерный канал")
+
+    def test_blocked_domain_with_saved_products_never_appears_complete(self):
+        cfg = next(item for item in load_domains() if item.domain == "komus.ru")
+        status = domain_status(100, 100, 100, 0, 0, 0,
+                              notes=cfg.notes, channel=cfg.channel)
+        self.assertEqual(status, "ЖДЁТ Firecrawl/разрешённый браузерный канал")
+        self.assertEqual(progress_next_action("done", cfg.notes, cfg.channel), "waiting_access")
 
     def test_proxy_block_is_reported_as_waiting_for_ru_ip(self):
         cfg = next(item for item in load_domains() if item.domain == "palitra-vl.ru")

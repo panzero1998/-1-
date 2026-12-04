@@ -32,6 +32,13 @@ def unavailable_status(notes: str = "", channel: str = "") -> str | None:
     return marker
 
 
+def progress_next_action(next_action: str = "", notes: str = "", channel: str = "") -> str:
+    """Never expose a blocked domain as done or ready for extraction."""
+    if unavailable_status(notes, channel):
+        return "waiting_access"
+    return next_action or ""
+
+
 def waiting_access_action(notes: str = "", channel: str = "") -> str:
     """Describe the permitted next channel without suggesting CAPTCHA bypass."""
     if not _STATUS_NOTE_RE.search(notes or ""):
@@ -68,12 +75,13 @@ def domain_status(
     notes: str = "",
     channel: str = "",
 ) -> str:
-    """Classify a domain without treating an untouched/blocked domain as done."""
+    """Classify a domain without treating any blocked domain as complete."""
+    blocked = unavailable_status(notes, channel)
+    if blocked:
+        return blocked
+
     has_activity = any((discovered, verified, extracted, duplicates))
     if not has_activity:
-        blocked = unavailable_status(notes, channel)
-        if blocked:
-            return blocked
         if queue_remaining > 0:
             return "В РАБОТЕ (нет подтверждённых результатов)"
         return "НЕТ ДАННЫХ (не разведан)"

@@ -1,6 +1,7 @@
 """Status exports show real access waits and the exact Drive order."""
 from __future__ import annotations
 
+import csv
 import sys
 import tempfile
 import unittest
@@ -21,7 +22,7 @@ class TestExportStatus(unittest.TestCase):
             conn.execute(
                 """INSERT INTO crawl_progress
                    (domain,discovered,verified,extracted,duplicates,errors,queue_remaining,last_update,next_action)
-                   VALUES('komus.ru',0,0,0,0,0,0,'2026-12-03T00:00:00Z','waiting_channel')"""
+                   VALUES('komus.ru',0,0,0,0,0,0,'2026-12-03T00:00:00Z','done')"""
             )
             conn.commit()
             exports = root / "exports"
@@ -40,6 +41,9 @@ class TestExportStatus(unittest.TestCase):
             self.assertIn("Плановая последовательность Drive", text)
             self.assertNotIn("Выгружено в Drive", text)
             self.assertNotIn("komus.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЗАВЕРШЁН", text)
+            with open(exports / "crawl_progress.csv", encoding="utf-8", newline="") as fh:
+                progress = {row["domain"]: row for row in csv.DictReader(fh)}
+            self.assertEqual(progress["komus.ru"]["next_action"], "waiting_access")
 
 
 if __name__ == "__main__":

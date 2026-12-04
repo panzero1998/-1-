@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .config import load_domains
 from .drive import PUBLISH_MANIFEST
-from .status import domain_status, waiting_access_action
+from .status import domain_status, progress_next_action, waiting_access_action
 from .util import utcnow
 
 PRODUCT_FIELDS = [
@@ -87,7 +87,20 @@ def export_progress(conn: sqlite3.Connection, exports: Path) -> int:
         """SELECT id, domain, discovered, verified, extracted, duplicates, errors,
                   queue_remaining, last_update, next_action
            FROM crawl_progress ORDER BY domain""")
-    return _write_csv(exports / "crawl_progress.csv", header, (list(r) for r in rows))
+    try:
+        configs = {item.domain: item for item in load_domains()}
+    except (OSError, ValueError):
+        configs = {}
+
+    def normalized_rows():
+        for row in rows:
+            values = list(row)
+            config = configs.get(row["domain"])
+            if config:
+                values[-1] = progress_next_action(values[-1], config.notes, config.channel)
+            yield values
+
+    return _write_csv(exports / "crawl_progress.csv", header, normalized_rows())
 
 
 def export_errors(conn: sqlite3.Connection, exports: Path) -> int:
@@ -129,7 +142,7 @@ def build_status(conn: sqlite3.Connection, version: int, drive_files: list[str] 
         status = domain_status(discovered, verified, extracted, duplicates, errors, queue,
                                notes=notes, channel=channel)
         action = waiting_access_action(notes, channel)
-        if action and not any((discovered, verified, extracted, duplicates)):
+        if action:
             waiting_actions.append(f"{domain}: {action}")
         lines.append(
             f"{domain} | {discovered} | {verified} | "
