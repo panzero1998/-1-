@@ -1,50 +1,50 @@
---- 1. oboi-palitra.ru | Купить серые обои PALITRA LIFE PL51019-44 Salvi
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl51019_44
-    brand='PALITRA LIFE' sku='PL51019-44' mpn=None
+--- 1. stenova.ru | Фон BALANCE 281981
+    url=https://www.stenova.ru/oboi-stenova/balance/fon-balance-281981
+    brand='Victoria Stenova' sku='281981' mpn='281981'
     price=None RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Вспененный винил'), ('Раппорт (см)', '32'), ('Стиль артикула', 'Классический'), ('Рулонов в коробке', '16')]
---- 2. oboi-palitra.ru | Купить фиолетовые обои PALITRA LIFE PL71110-54 Graffiti
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71110_54
-    brand='PALITRA LIFE' sku='PL71110-54' mpn=None
+    category='ОБОИ STENOVA' attrs=7: [('Коллекция', 'BALANCE'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 см'), ('Вес', '2.3 кг')]
+--- 2. karniz.ru | Жалюзи, пластик, коричневый, 70х160
+    url=https://www.karniz.ru/catalog/product/zhalyuzi_plastik_korichnevyy_70kh160
+    brand=None sku='32841' mpn=None
+    price=792.0 RUB availability=InStock
+    category='Горизонтальные жалюзи на окна' attrs=6: [('Место назначения', 'Балкон, Детская, Гостиная и Спальня, Офис'), ('Цвет', 'Коричневый'), ('Страна производства', 'Россия'), ('Длина, см', '160')]
+--- 3. oboi-palitra.ru | Купить черные обои PALITRA LIFE 7430-44 Mysore
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_7430_44
+    brand='PALITRA LIFE' sku='7430-44' mpn=None
+    price=2830.0 RUB availability=OutOfStock
+    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '0'), ('Стиль артикула', 'Классический'), ('Рулонов в коробке', '6')]
+--- 4. stenova.ru | Фон BALANCE 281984
+    url=https://www.stenova.ru/oboi-stenova/balance/fon-balance-281984
+    brand='Victoria Stenova' sku='281984' mpn='281984'
     price=None RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Современный'), ('Рулонов в коробке', '8')]
---- 3. stenova.ru | AMELI Фон 998475
-    url=https://www.stenova.ru/oboi-stenova/ameli-/ameli-fon-998475
-    brand='Victoria Stenova' sku='998475' mpn='998475'
+    category='ОБОИ STENOVA' attrs=7: [('Коллекция', 'BALANCE'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 см'), ('Вес', '2.3 кг')]
+--- 5. 999111.ru | Акватекс бальзам бесцвет 0,75л
+    url=https://999111.ru/product/akvateks-bal-zam-bestsvet-0-75l-00-00008418
+    brand=None sku='00-00008418' mpn=None
+    price=1450.0 RUB availability=InStock
+    category=None attrs=0: []
+--- 6. oboideco.ru | Andrea Rossi Spectrum Box 54457-6
+    url=https://oboideco.ru/vinilovye/andrea_rossi/spectrum_box/andrea_rossi_spectrum_box_54457_6
+    brand='Andrea Rossi' sku=None mpn=None
+    price=4800.0 RUB availability=OutOfStock
+    category='Обои Spectrum Box (Спектрум Бокс) в Новосибирске' attrs=14: [('Страна производства', 'Корея'), ('Рисунок', 'Однотонный'), ('Размер', '1,06 x 10,05 м'), ('Назначение', 'гостиная, кабинет, коридор, кухня, подростку, прихожая, спальня, студия, универсальные')]
+--- 7. stenova.ru | Мотив BALANCE 281976
+    url=https://www.stenova.ru/oboi-stenova/balance/motiv-balance-281976
+    brand='Victoria Stenova' sku='281976' mpn='281976'
     price=None RUB availability=OutOfStock
-    category='ОБОИ STENOVA' attrs=4: [('Коллекция', 'AMELI'), ('Размер', '1,06*10,05 м'), ('Вес', '2.7 кг'), ('Свойства', 'Средняя светостойкость')]
---- 4. oboi-palitra.ru | Купить зелёные обои PALITRA LIFE PL51001-17 Surinam
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl51001_17
-    brand='PALITRA LIFE' sku='PL51001-17' mpn=None
+    category='ОБОИ STENOVA' attrs=7: [('Коллекция', 'BALANCE'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 см'), ('Вес', '2.3 кг')]
+--- 8. stenova.ru | Мотив BALANCE 281971
+    url=https://www.stenova.ru/oboi-stenova/balance/motiv-balance-281971
+    brand='Victoria Stenova' sku='281971' mpn='281971'
     price=None RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Вспененный винил'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Современный'), ('Рулонов в коробке', '16')]
---- 5. oboi-palitra.ru | Купить коричневые обои PALITRA LIFE PL71481-48 Rombas
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71481_48
-    brand='PALITRA LIFE' sku='PL71481-48' mpn=None
+    category='ОБОИ STENOVA' attrs=7: [('Коллекция', 'BALANCE'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 см'), ('Вес', '2.3 кг')]
+--- 9. oboi-palitra.ru | Купить бежевые обои PALITRA LIFE 7438-28 Albi
+    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_7438_28
+    brand='PALITRA LIFE' sku='7438-28' mpn=None
     price=None RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '32'), ('Стиль артикула', 'Современный'), ('Рулонов в коробке', '6')]
---- 6. oboi-palitra.ru | Купить коричневые обои PALITRA LIFE 7473-88 Rocky falls
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_7473_88
-    brand='PALITRA LIFE' sku='7473-88' mpn=None
-    price=None RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Современный'), ('Рулонов в коробке', '6')]
---- 7. oboi-palitra.ru | Купить серые обои PALITRA LIFE PL71648-24 Луара / Luara
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71648_24
-    brand='PALITRA LIFE' sku='PL71648-24' mpn=None
-    price=None RUB availability=OutOfStock
-    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '64'), ('Стиль артикула', 'Классический'), ('Рулонов в коробке', '6')]
---- 8. oboi-palitra.ru | Купить бежевые обои PALITRA LIFE 3348-11
-    url=https://oboi-palitra.ru/oboi/oboi-palitra_life_3348_11
-    brand='PALITRA LIFE' sku='3348-11' mpn=None
-    price=1469.0 RUB availability=OutOfStock
-    category=None attrs=11: [('Способ производства', 'Вспененный винил'), ('Раппорт (см)', '8'), ('Рулонов в коробке', '6'), ('Основа', 'Флизелиновая')]
---- 9. stenova.ru | Фон ALEXANDER 998041
-    url=https://www.stenova.ru/oboi-stenova/alexander/fon-alexander-998041
-    brand='Victoria Stenova' sku='998041' mpn='998041'
-    price=None RUB availability=OutOfStock
-    category='ОБОИ STENOVA' attrs=4: [('Коллекция', 'ALEXANDER'), ('Размер', '1,06*10,05 м'), ('Вес', '2.8 кг'), ('Свойства', 'Моющиеся, особо стойкие')]
---- 10. stenova.ru | Мотив AURELIA / АУРЕЛИЯ 587699
-    url=https://www.stenova.ru/oboi-exclusive/aurelia-aureliya/motiv-aurelia-aureliya-587699
-    brand='Victoria Stenova Exclusive' sku='587699' mpn='587699'
-    price=2345.0 RUB availability=InStock
-    category='ОБОИ EXCLUSIVE' attrs=8: [('Коллекция', 'AURELIA / АУРЕЛИЯ'), ('Размер', '1.06*10.05 м'), ('Раппорт', '64 см'), ('Вес', '2.4 кг')]
+    category=None attrs=13: [('Способ производства', 'Горячее тиснение'), ('Раппорт (см)', '32'), ('Стиль артикула', 'Лофт'), ('Рулонов в коробке', '8')]
+--- 10. karniz.ru | Жалюзи, пластик, коричневый, 50х160
+    url=https://www.karniz.ru/catalog/product/zhalyuzi_plastik_korichnevyy_50kh160
+    brand=None sku='32839' mpn=None
+    price=566.0 RUB availability=InStock
+    category='Горизонтальные жалюзи на окна' attrs=6: [('Место назначения', 'Балкон, Детская, Гостиная и Спальня, Офис'), ('Цвет', 'Коричневый'), ('Страна производства', 'Россия'), ('Длина, см', '160')]

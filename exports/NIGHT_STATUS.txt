@@ -1,17 +1,18 @@
-<отчёт по сбору — версия v1, 2026-12-03T16:39:33Z>
+<отчёт по сбору — версия v2, 2026-12-04T23:11:04Z>
 Домен | DISCOVERED | VERIFIED | EXTRACTED (with_attrs) | DUPLICATES | ERRORS | QUEUE | Статус
-999111.ru | 6831 | 6 | 6 (0) | 0 | 0 | 6825 | В РАБОТЕ
+999111.ru | 6937 | 1512 | 1512 (0) | 0 | 0 | 5425 | В РАБОТЕ
 climate-group.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЖДЁТ Firecrawl/разрешённый браузерный канал
-karniz.ru | 7190 | 6 | 6 (6) | 0 | 0 | 7184 | В РАБОТЕ
+karniz.ru | 7190 | 1245 | 1245 (1188) | 0 | 0 | 5945 | В РАБОТЕ
 komus.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЖДЁТ Firecrawl/разрешённый браузерный канал
 leonardo.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЖДЁТ Firecrawl или RU-IP/residential proxy
-oboi-palitra.ru | 13486 | 2 | 2 (1171) | 0 | 4 | 13480 | В РАБОТЕ (с ошибками)
-oboideco.ru | 5981 | 6 | 6 (6) | 0 | 0 | 5975 | В РАБОТЕ
+oboi-palitra.ru | 13486 | 1183 | 1183 (1183) | 0 | 67 | 12236 | В РАБОТЕ (с ошибками)
+oboideco.ru | 5981 | 693 | 689 (689) | 0 | 242 | 5046 | В РАБОТЕ (с ошибками)
 palitra-vl.ru | 0 | 0 | 0 (0) | 0 | 0 | 0 | ЖДЁТ RU-IP/residential proxy
-stenova.ru | 7010 | 593 | 568 (567) | 0 | 0 | 6417 | В РАБОТЕ
+stenova.ru | 7010 | 605 | 580 (579) | 0 | 1 | 6404 | В РАБОТЕ (с ошибками)
 
-ИТОГО: товаров в базе: 1757; характеристик: 18750; категорий: 676.
-Карточек с характеристиками: 1750 (100%).
+ИТОГО: товаров в базе: 5209; характеристик: 34776; категорий: 796.
+Карточек с характеристиками: 3639 (70%).
 Ожидают разрешённый канал: climate-group.ru: дождаться разрешённый Firecrawl/браузерный канал; komus.ru: дождаться разрешённый Firecrawl/браузерный канал; leonardo.ru: дождаться разрешённый Firecrawl/браузерный канал или RU-IP/residential proxy; CAPTCHA не обходить; palitra-vl.ru: дождаться RU-IP/residential proxy.
-Выгружено в Drive: products_full.csv_v1, product_attributes.jsonl_v1, verified_product_urls.csv_v1, categories.csv.gz_v1, crawl_progress.csv_v1, crawl_errors.csv_v1
-Следующий шаг: выгрузить в Drive и сверить выборку карточек
+Плановая последовательность Drive: NIGHT_STATUS_v2.txt, products_full_v2.csv, product_attributes_v2.jsonl, crawl_progress_v2.csv, crawl_errors_v2.csv.gz, verified_product_urls_v2.csv.gz, categories_v2.csv.gz
+Файл плана drive_upload_plan_v2.json отправить последним; он не включён в собственный список.
+Следующий шаг: вручную сверить 5–10 карточек из spot_check_sample.txt; затем отдельно запустить stage=crawl

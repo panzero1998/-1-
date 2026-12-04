@@ -1,51 +1,51 @@
 [
   {
-    "name": "NIGHT_STATUS_v1.txt",
+    "name": "NIGHT_STATUS_v2.txt",
     "path": "/tmp/decor-run/exports/NIGHT_STATUS.txt",
     "mime": "text/plain",
-    "size": 1852,
+    "size": 2197,
     "pause_after_seconds": 16
   },
   {
-    "name": "products_full_v1.csv",
+    "name": "products_full_v2.csv",
     "path": "/tmp/decor-run/exports/products_full.csv",
     "mime": "text/csv",
-    "size": 2571444,
+    "size": 9458746,
     "pause_after_seconds": 16
   },
   {
-    "name": "product_attributes_v1.jsonl",
+    "name": "product_attributes_v2.jsonl",
     "path": "/tmp/decor-run/exports/product_attributes.jsonl",
     "mime": "application/x-ndjson",
-    "size": 4110902,
+    "size": 8187082,
     "pause_after_seconds": 16
   },
   {
-    "name": "crawl_progress_v1.csv",
+    "name": "crawl_progress_v2.csv",
     "path": "/tmp/decor-run/exports/crawl_progress.csv",
     "mime": "text/csv",
-    "size": 630,
+    "size": 655,
     "pause_after_seconds": 16
   },
   {
-    "name": "crawl_errors_v1.csv.gz",
+    "name": "crawl_errors_v2.csv.gz",
     "path": "/tmp/decor-run/exports/crawl_errors.csv.gz",
     "mime": "application/gzip",
-    "size": 1474,
+    "size": 4286,
     "pause_after_seconds": 16
   },
   {
-    "name": "verified_product_urls_v1.csv.gz",
+    "name": "verified_product_urls_v2.csv.gz",
     "path": "/tmp/decor-run/exports/verified_product_urls.csv.gz",
     "mime": "application/gzip",
-    "size": 9148,
+    "size": 51751,
     "pause_after_seconds": 16
   },
   {
-    "name": "categories_v1.csv.gz",
+    "name": "categories_v2.csv.gz",
     "path": "/tmp/decor-run/exports/categories.csv.gz",
     "mime": "application/gzip",
-    "size": 13316,
+    "size": 15364,
     "pause_after_seconds": 16
   }
 ]

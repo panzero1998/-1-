@@ -105,3 +105,330 @@ id,domain,url,stage,error_type,message,http_status,occurred_at
 104,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_pl71068_46/,fetch,http_404,permanent not found,404,2026-12-03T16:38:29Z
 105,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_3355_21/,fetch,http_404,permanent not found,404,2026-12-03T16:38:40Z
 106,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_3355_14/,fetch,http_404,permanent not found,404,2026-12-03T16:38:42Z
+107,stenova.ru,https://www.stenova.ru/stenova-home/spalnya/postelnoe-bele/collection-postelnogo-belya-je-taime/kollektsiya_je_t_aime/,stage_b,http_404,,,2026-12-03T15:20:13Z
+108,oboi-palitra.ru,https://oboi-palitra.ru/404.php,stage_b,http_404,,,2026-12-03T15:21:05Z
+109,oboi-palitra.ru,https://oboi-palitra.ru/download.php,stage_b,http_404,,,2026-12-03T15:21:05Z
+110,oboi-palitra.ru,https://oboi-palitra.ru/dump.html,stage_b,http_404,,,2026-12-03T15:21:05Z
+111,oboi-palitra.ru,https://oboi-palitra.ru/storage.php,stage_b,http_500,,,2026-12-03T15:21:13Z
+112,oboi-palitra.ru,https://oboi-palitra.ru/9ok/,stage_b,http_404,,,2026-12-03T15:21:14Z
+113,oboi-palitra.ru,https://oboi-palitra.ru/about_company/index_desc.php,stage_b,http_200,,,2026-12-03T15:21:15Z
+114,oboi-palitra.ru,https://oboi-palitra.ru/advice/index%281%29.php,stage_b,http_404,,,2026-12-03T15:21:15Z
+115,oboi-palitra.ru,https://oboi-palitra.ru/collections/result_modifier.php,stage_b,http_200,,,2026-12-03T15:21:18Z
+116,oboi-palitra.ru,https://oboi-palitra.ru/countdown/mail.php,stage_b,http_200,,,2026-12-03T15:21:21Z
+117,oboi-palitra.ru,https://oboi-palitra.ru/dealers/index%281%29.php,stage_b,http_404,,,2026-12-03T15:21:23Z
+118,oboi-palitra.ru,https://oboi-palitra.ru/maininclude/infoportal_name.php,stage_b,http_200,,,2026-12-03T15:21:28Z
+119,oboi-palitra.ru,https://oboi-palitra.ru/oboi/filter.php,stage_b,http_200,,,2026-12-03T15:21:28Z
+120,oboi-palitra.ru,https://oboi-palitra.ru/oboi/filter_ost.php,stage_b,http_200,,,2026-12-03T15:21:29Z
+121,oboi-palitra.ru,https://oboi-palitra.ru/oboi_new/,stage_b,http_500,,,2026-12-03T15:21:43Z
+122,oboi-palitra.ru,https://oboi-palitra.ru/pub/im.file.php,stage_b,http_200,,,2026-12-03T15:21:50Z
+123,oboi-palitra.ru,https://oboi-palitra.ru/9ok/game/add_form_like.php,stage_b,http_404,,,2026-12-03T15:22:08Z
+124,oboi-palitra.ru,https://oboi-palitra.ru/9ok/game/add_form_nerual.php,stage_b,http_404,,,2026-12-03T15:22:08Z
+125,oboi-palitra.ru,https://oboi-palitra.ru/9ok/game/add_form_result.php,stage_b,http_404,,,2026-12-03T15:22:08Z
+126,oboi-palitra.ru,https://oboi-palitra.ru/9ok/game/add_form_speaker.php,stage_b,http_404,,,2026-12-03T15:22:08Z
+127,oboi-palitra.ru,https://oboi-palitra.ru/9ok/game/igra-nedeli.php,stage_b,http_404,,,2026-12-03T15:22:09Z
+128,oboi-palitra.ru,https://oboi-palitra.ru/9ok/game/,stage_b,http_404,,,2026-12-03T15:22:09Z
+129,oboi-palitra.ru,https://oboi-palitra.ru/9ok/game/new.php,stage_b,http_404,,,2026-12-03T15:22:09Z
+130,oboi-palitra.ru,https://oboi-palitra.ru/9ok/game/result.php,stage_b,http_404,,,2026-12-03T15:22:09Z
+131,oboi-palitra.ru,https://oboi-palitra.ru/9ok/landing/,stage_b,http_404,,,2026-12-03T15:22:10Z
+132,oboi-palitra.ru,https://oboi-palitra.ru/9ok/pod/,stage_b,http_404,,,2026-12-03T15:22:10Z
+133,oboi-palitra.ru,https://oboi-palitra.ru/9ok/reg/,stage_b,http_404,,,2026-12-03T15:22:10Z
+134,oboi-palitra.ru,https://oboi-palitra.ru/9ok/reg/new.php,stage_b,http_404,,,2026-12-03T15:22:10Z
+135,oboi-palitra.ru,https://oboi-palitra.ru/9ok/reg/rate.php,stage_b,http_404,,,2026-12-03T15:22:11Z
+136,oboi-palitra.ru,https://oboi-palitra.ru/about_company/production/%282%29%20index.php,stage_b,http_404,,,2026-12-03T15:22:26Z
+137,oboi-palitra.ru,https://oboi-palitra.ru/about_company/vacancy/index%281%29.php,stage_b,http_404,,,2026-12-03T15:22:28Z
+138,oboi-palitra.ru,https://oboi-palitra.ru/advice/flimania/,stage_b,http_404,,,2026-12-03T15:22:33Z
+139,oboi-palitra.ru,https://oboi-palitra.ru/advice/ispytaniya_oboev/,stage_b,http_404,,,2026-12-03T15:22:34Z
+140,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/0.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+141,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/1.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+142,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/2.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+143,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/3.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+144,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/4.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+145,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/5.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+146,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/6.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+147,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/7.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+148,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/8.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+149,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/9.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+150,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/10.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+151,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/11.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+152,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/12.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+153,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/13.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+154,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/14.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+155,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/15.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+156,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/16.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+157,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/17.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+158,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/18.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+159,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/19.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+160,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/20.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+161,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/21.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+162,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/22.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+163,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/23.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+164,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/24.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+165,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/25.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+166,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/26.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+167,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/27.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+168,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/28.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+169,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/29.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+170,komus.ru,-,stage_a,sitemap,https://www.komus.ru/sitemap/30.xml -> http=503 err=None,,2026-12-03T15:26:02Z
+171,oboideco.ru,https://oboideco.ru/catalog/,stage_b,http_404,,,2026-12-03T15:26:07Z
+172,oboideco.ru,https://oboideco.ru/contacts/728,stage_b,http_500,,,2026-12-03T15:26:23Z
+173,oboideco.ru,https://oboideco.ru/contacts/729,stage_b,http_500,,,2026-12-03T15:26:31Z
+174,oboideco.ru,https://oboideco.ru/contacts/stores/997855/,stage_b,http_404,,,2026-12-03T15:26:33Z
+175,oboideco.ru,https://oboideco.ru/contacts/730,stage_b,http_500,,,2026-12-03T15:26:39Z
+176,oboideco.ru,https://oboideco.ru/contacts/731,stage_b,http_500,,,2026-12-03T15:26:47Z
+177,oboideco.ru,https://oboideco.ru/contacts/732,stage_b,http_500,,,2026-12-03T15:26:55Z
+178,oboideco.ru,https://oboideco.ru/contacts/1419,stage_b,http_500,,,2026-12-03T15:27:02Z
+179,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/,stage_b,http_404,,,2026-12-03T15:27:05Z
+180,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/,stage_b,http_404,,,2026-12-03T15:27:07Z
+181,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/provasi/,stage_b,http_404,,,2026-12-03T15:27:10Z
+182,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/,stage_b,http_404,,,2026-12-03T15:27:14Z
+183,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/rossi/,stage_b,http_404,,,2026-12-03T15:27:18Z
+184,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/tornado/,stage_b,http_404,,,2026-12-03T15:27:18Z
+185,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/barbana/,stage_b,http_404,,,2026-12-03T15:27:19Z
+186,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/,stage_b,http_404,,,2026-12-03T15:27:22Z
+187,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/,stage_b,http_404,,,2026-12-03T15:27:23Z
+188,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/razolli/,stage_b,http_404,,,2026-12-03T15:27:24Z
+189,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/,stage_b,http_404,,,2026-12-03T15:27:25Z
+190,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/stromboli/,stage_b,http_404,,,2026-12-03T15:27:31Z
+191,oboideco.ru,https://oboideco.ru/vinilovye/avisto/biotrend/,stage_b,http_404,,,2026-12-03T15:27:32Z
+192,oboideco.ru,https://oboideco.ru/vinilovye/avisto/blesk/,stage_b,http_404,,,2026-12-03T15:27:33Z
+193,oboideco.ru,https://oboideco.ru/vinilovye/avisto/tarragona/,stage_b,http_404,,,2026-12-03T15:27:35Z
+194,oboideco.ru,https://oboideco.ru/vinilovye/duka/,stage_b,http_404,,,2026-12-03T15:27:35Z
+195,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_12/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:36:30Z
+196,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_44/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:36:30Z
+197,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_58/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:36:31Z
+198,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71502_67/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:36:31Z
+199,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71510_14/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:38:08Z
+200,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71501_19/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:38:08Z
+201,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71510_12/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:38:08Z
+202,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71510_24/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:38:09Z
+203,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71512_14/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:39:46Z
+204,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71512_23/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:39:46Z
+205,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71510_28/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:39:46Z
+206,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_3329_14/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:39:47Z
+207,oboi-palitra.ru,https://oboi-palitra.ru/oboi/oboi-palitra_life_pl71368_60/,fetch,network,"ReadTimeout: HTTPSConnectionPool(host='oboi-palitra.ru', port=443): Read timed out. (read timeout=30)",,2026-12-03T15:41:24Z
+208,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2603_1/,fetch,http_404,permanent not found,404,2026-12-03T15:41:33Z
+209,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2603_6/,fetch,http_404,permanent not found,404,2026-12-03T15:41:34Z
+210,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2606_1/,fetch,http_404,permanent not found,404,2026-12-03T15:41:34Z
+211,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2606_2/,fetch,http_404,permanent not found,404,2026-12-03T15:41:34Z
+212,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2606_3/,fetch,http_404,permanent not found,404,2026-12-03T15:41:34Z
+213,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2606_4/,fetch,http_404,permanent not found,404,2026-12-03T15:41:35Z
+214,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2606_5/,fetch,http_404,permanent not found,404,2026-12-03T15:41:35Z
+215,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2606_7/,fetch,http_404,permanent not found,404,2026-12-03T15:41:35Z
+216,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2606_8/,fetch,http_404,permanent not found,404,2026-12-03T15:41:35Z
+217,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2607_7/,fetch,http_404,permanent not found,404,2026-12-03T15:41:35Z
+218,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2608_5/,fetch,http_404,permanent not found,404,2026-12-03T15:41:36Z
+219,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2609_1/,fetch,http_404,permanent not found,404,2026-12-03T15:41:36Z
+220,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2609_2/,fetch,http_404,permanent not found,404,2026-12-03T15:41:36Z
+221,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2609_3/,fetch,http_404,permanent not found,404,2026-12-03T15:41:36Z
+222,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2609_6/,fetch,http_404,permanent not found,404,2026-12-03T15:41:36Z
+223,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2609_4/,fetch,http_404,permanent not found,404,2026-12-03T15:41:37Z
+224,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2609_7/,fetch,http_404,permanent not found,404,2026-12-03T15:41:37Z
+225,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_2610_7/,fetch,http_404,permanent not found,404,2026-12-03T15:41:37Z
+226,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65417_1/,fetch,http_404,permanent not found,404,2026-12-03T15:41:37Z
+227,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65417_3/,fetch,http_404,permanent not found,404,2026-12-03T15:41:37Z
+228,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65417_7/,fetch,http_404,permanent not found,404,2026-12-03T15:41:38Z
+229,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65417_8/,fetch,http_404,permanent not found,404,2026-12-03T15:41:38Z
+230,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65417_10/,fetch,http_404,permanent not found,404,2026-12-03T15:41:38Z
+231,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65417_11/,fetch,http_404,permanent not found,404,2026-12-03T15:41:38Z
+232,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65417_12/,fetch,http_404,permanent not found,404,2026-12-03T15:41:38Z
+233,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65438_10/,fetch,http_404,permanent not found,404,2026-12-03T15:41:38Z
+234,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65438_14/,fetch,http_404,permanent not found,404,2026-12-03T15:41:39Z
+235,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65438_17/,fetch,http_404,permanent not found,404,2026-12-03T15:41:39Z
+236,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65438_18/,fetch,http_404,permanent not found,404,2026-12-03T15:41:39Z
+237,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65438_19/,fetch,http_404,permanent not found,404,2026-12-03T15:41:39Z
+238,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65438_20/,fetch,http_404,permanent not found,404,2026-12-03T15:41:39Z
+239,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65438_21/,fetch,http_404,permanent not found,404,2026-12-03T15:41:40Z
+240,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/barbara/alessandro_allori_barbara_65438_22/,fetch,http_404,permanent not found,404,2026-12-03T15:41:40Z
+241,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2204_2/,fetch,http_404,permanent not found,404,2026-12-03T15:42:04Z
+242,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2203_1/,fetch,http_404,permanent not found,404,2026-12-03T15:42:05Z
+243,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2201_9/,fetch,http_404,permanent not found,404,2026-12-03T15:42:05Z
+244,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2203_9/,fetch,http_404,permanent not found,404,2026-12-03T15:42:05Z
+245,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2202_1/,fetch,http_404,permanent not found,404,2026-12-03T15:42:05Z
+246,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2207_1/,fetch,http_404,permanent not found,404,2026-12-03T15:42:05Z
+247,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2208_1/,fetch,http_404,permanent not found,404,2026-12-03T15:42:06Z
+248,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2202_10/,fetch,http_404,permanent not found,404,2026-12-03T15:42:06Z
+249,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2208_2/,fetch,http_404,permanent not found,404,2026-12-03T15:42:06Z
+250,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2201_6/,fetch,http_404,permanent not found,404,2026-12-03T15:42:06Z
+251,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2201_8/,fetch,http_404,permanent not found,404,2026-12-03T15:42:07Z
+252,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2203_8/,fetch,http_404,permanent not found,404,2026-12-03T15:42:07Z
+253,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2205_8/,fetch,http_404,permanent not found,404,2026-12-03T15:42:07Z
+254,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/breeze/alessandro_allori_breeze_2210_5/,fetch,http_404,permanent not found,404,2026-12-03T15:42:07Z
+255,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/provasi/alessandro_allori_provasi_2501_3/,fetch,http_404,permanent not found,404,2026-12-03T15:42:26Z
+256,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/provasi/alessandro_allori_provasi_2502_14/,fetch,http_404,permanent not found,404,2026-12-03T15:42:27Z
+257,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/provasi/alessandro_allori_provasi_2510_1/,fetch,http_404,permanent not found,404,2026-12-03T15:42:27Z
+258,oboideco.ru,https://oboideco.ru/vinilovye/alessandro_allori/provasi/alessandro_allori_provasi_2501_6/,fetch,http_404,permanent not found,404,2026-12-03T15:42:27Z
+259,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/antigua/as_creation_antigua_39092_3/,fetch,http_404,permanent not found,404,2026-12-03T15:42:50Z
+260,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/antigua/as_creation_antigua_39092_4/,fetch,http_404,permanent not found,404,2026-12-03T15:42:50Z
+261,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37842_1/,fetch,http_404,permanent not found,404,2026-12-03T15:43:01Z
+262,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37842_2/,fetch,http_404,permanent not found,404,2026-12-03T15:43:01Z
+263,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37842_3/,fetch,http_404,permanent not found,404,2026-12-03T15:43:01Z
+264,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37842_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:02Z
+265,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37843_2/,fetch,http_404,permanent not found,404,2026-12-03T15:43:02Z
+266,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37843_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:02Z
+267,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37843_5/,fetch,http_404,permanent not found,404,2026-12-03T15:43:02Z
+268,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37843_6/,fetch,http_404,permanent not found,404,2026-12-03T15:43:03Z
+269,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37843_7/,fetch,http_404,permanent not found,404,2026-12-03T15:43:03Z
+270,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37844_2/,fetch,http_404,permanent not found,404,2026-12-03T15:43:03Z
+271,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37844_3/,fetch,http_404,permanent not found,404,2026-12-03T15:43:03Z
+272,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37844_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:04Z
+273,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37846_2/,fetch,http_404,permanent not found,404,2026-12-03T15:43:04Z
+274,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37846_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:04Z
+275,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37848_1/,fetch,http_404,permanent not found,404,2026-12-03T15:43:05Z
+276,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37848_2/,fetch,http_404,permanent not found,404,2026-12-03T15:43:05Z
+277,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37848_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:05Z
+278,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37848_5/,fetch,http_404,permanent not found,404,2026-12-03T15:43:05Z
+279,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37850_1/,fetch,http_404,permanent not found,404,2026-12-03T15:43:05Z
+280,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37850_3/,fetch,http_404,permanent not found,404,2026-12-03T15:43:06Z
+281,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37850_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:06Z
+282,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37850_6/,fetch,http_404,permanent not found,404,2026-12-03T15:43:06Z
+283,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37856_1/,fetch,http_404,permanent not found,404,2026-12-03T15:43:06Z
+284,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37856_3/,fetch,http_404,permanent not found,404,2026-12-03T15:43:06Z
+285,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_37856_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:07Z
+286,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_3788_66/,fetch,http_404,permanent not found,404,2026-12-03T15:43:07Z
+287,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_3788_42/,fetch,http_404,permanent not found,404,2026-12-03T15:43:07Z
+288,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_3788_97/,fetch,http_404,permanent not found,404,2026-12-03T15:43:07Z
+289,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_3788_04/,fetch,http_404,permanent not found,404,2026-12-03T15:43:08Z
+290,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_3788_35/,fetch,http_404,permanent not found,404,2026-12-03T15:43:08Z
+291,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/karl_lagerfeld/as_creation_karl_lagerfeld_3788_80/,fetch,http_404,permanent not found,404,2026-12-03T15:43:08Z
+292,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/pintwalls2/as_creation_pintwalls2_39609_1/,fetch,http_404,permanent not found,404,2026-12-03T15:43:12Z
+293,oboideco.ru,https://oboideco.ru/vinilovye/as_creation/pintwalls2/as_creation_pintwalls2_39746_2/,fetch,http_404,permanent not found,404,2026-12-03T15:43:12Z
+294,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/rossi/ateliero_rossi_1075_06/,fetch,http_404,permanent not found,404,2026-12-03T15:43:18Z
+295,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/rossi/ateliero_rossi_1075_11/,fetch,http_404,permanent not found,404,2026-12-03T15:43:19Z
+296,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/rossi/ateliero_rossi_1075_15/,fetch,http_404,permanent not found,404,2026-12-03T15:43:19Z
+297,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/rossi/ateliero_rossi_1075_17/,fetch,http_404,permanent not found,404,2026-12-03T15:43:19Z
+298,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/rossi/ateliero_rossi_1075_01/,fetch,http_404,permanent not found,404,2026-12-03T15:43:19Z
+299,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/rossi/ateliero_rossi_1075_02/,fetch,http_404,permanent not found,404,2026-12-03T15:43:20Z
+300,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/tornado/ateliero_tornado_589239/,fetch,http_404,permanent not found,404,2026-12-03T15:43:20Z
+301,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/tornado/ateliero_tornado_589249/,fetch,http_404,permanent not found,404,2026-12-03T15:43:20Z
+302,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/tornado/ateliero_tornado_589231/,fetch,http_404,permanent not found,404,2026-12-03T15:43:20Z
+303,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/tornado/ateliero_tornado_589241/,fetch,http_404,permanent not found,404,2026-12-03T15:43:21Z
+304,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/tornado/ateliero_tornado_589236/,fetch,http_404,permanent not found,404,2026-12-03T15:43:21Z
+305,oboideco.ru,https://oboideco.ru/vinilovye/ateliero/tornado/ateliero_tornado_589246/,fetch,http_404,permanent not found,404,2026-12-03T15:43:21Z
+306,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/barbana/andrea_rossi_barbana_54287_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:21Z
+307,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/barbana/andrea_rossi_barbana_54292_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:21Z
+308,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/barbana/andrea_rossi_barbana_54290_2/,fetch,http_404,permanent not found,404,2026-12-03T15:43:22Z
+309,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/barbana/andrea_rossi_barbana_54281_4/,fetch,http_404,permanent not found,404,2026-12-03T15:43:22Z
+310,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/barbana/andrea_rossi_barbana_54283_3/,fetch,http_404,permanent not found,404,2026-12-03T15:43:22Z
+311,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54318_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:12Z
+312,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54317_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:12Z
+313,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54309_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:12Z
+314,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54308_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:12Z
+315,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54309_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:12Z
+316,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54308_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:13Z
+317,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54309_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:13Z
+318,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54308_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:13Z
+319,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54309_7/,fetch,http_404,permanent not found,404,2026-12-03T15:44:13Z
+320,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54308_7/,fetch,http_404,permanent not found,404,2026-12-03T15:44:14Z
+321,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54309_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:14Z
+322,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54308_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:14Z
+323,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54309_6/,fetch,http_404,permanent not found,404,2026-12-03T15:44:14Z
+324,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54308_6/,fetch,http_404,permanent not found,404,2026-12-03T15:44:14Z
+325,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54318_6/,fetch,http_404,permanent not found,404,2026-12-03T15:44:14Z
+326,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54316_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:15Z
+327,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54315_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:15Z
+328,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54308_5/,fetch,http_404,permanent not found,404,2026-12-03T15:44:15Z
+329,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54315_8/,fetch,http_404,permanent not found,404,2026-12-03T15:44:16Z
+330,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54317_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:16Z
+331,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54316_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:16Z
+332,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54315_7/,fetch,http_404,permanent not found,404,2026-12-03T15:44:16Z
+333,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54310_10/,fetch,http_404,permanent not found,404,2026-12-03T15:44:17Z
+334,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54314_5/,fetch,http_404,permanent not found,404,2026-12-03T15:44:17Z
+335,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54312_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:17Z
+336,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/gallinara/andrea_rossi_gallinara_54312_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:17Z
+337,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54324_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:30Z
+338,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54323_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:30Z
+339,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54321_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:30Z
+340,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54323_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:31Z
+341,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54321_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:31Z
+342,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54323_5/,fetch,http_404,permanent not found,404,2026-12-03T15:44:31Z
+343,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54321_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:31Z
+344,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54325_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:32Z
+345,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54324_5/,fetch,http_404,permanent not found,404,2026-12-03T15:44:32Z
+346,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54325_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:32Z
+347,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54324_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:32Z
+348,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54330_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:33Z
+349,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54329_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:33Z
+350,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54330_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:33Z
+351,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54329_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:33Z
+352,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54329_5/,fetch,http_404,permanent not found,404,2026-12-03T15:44:33Z
+353,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54328_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:34Z
+354,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54331_6/,fetch,http_404,permanent not found,404,2026-12-03T15:44:34Z
+355,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54332_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:34Z
+356,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54331_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:34Z
+357,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54331_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:35Z
+358,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54320_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:35Z
+359,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/nisida/andrea_rossi_nisida_54319_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:35Z
+360,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/razolli/andrea_rossi_razolli_54189_6/,fetch,http_404,permanent not found,404,2026-12-03T15:44:49Z
+361,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_7/,fetch,http_404,permanent not found,404,2026-12-03T15:44:49Z
+362,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_18/,fetch,http_404,permanent not found,404,2026-12-03T15:44:49Z
+363,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:49Z
+364,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_22/,fetch,http_404,permanent not found,404,2026-12-03T15:44:50Z
+365,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_18/,fetch,http_404,permanent not found,404,2026-12-03T15:44:50Z
+366,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_19/,fetch,http_404,permanent not found,404,2026-12-03T15:44:50Z
+367,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_17/,fetch,http_404,permanent not found,404,2026-12-03T15:44:50Z
+368,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:50Z
+369,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:51Z
+370,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_6/,fetch,http_404,permanent not found,404,2026-12-03T15:44:51Z
+371,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_9/,fetch,http_404,permanent not found,404,2026-12-03T15:44:51Z
+372,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_20/,fetch,http_404,permanent not found,404,2026-12-03T15:44:51Z
+373,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_1/,fetch,http_404,permanent not found,404,2026-12-03T15:44:51Z
+374,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:52Z
+375,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_5/,fetch,http_404,permanent not found,404,2026-12-03T15:44:52Z
+376,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:52Z
+377,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_16/,fetch,http_404,permanent not found,404,2026-12-03T15:44:52Z
+378,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_13/,fetch,http_404,permanent not found,404,2026-12-03T15:44:53Z
+379,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_14/,fetch,http_404,permanent not found,404,2026-12-03T15:44:53Z
+380,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_23/,fetch,http_404,permanent not found,404,2026-12-03T15:44:53Z
+381,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_9/,fetch,http_404,permanent not found,404,2026-12-03T15:44:53Z
+382,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_14/,fetch,http_404,permanent not found,404,2026-12-03T15:44:53Z
+383,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54338_3/,fetch,http_404,permanent not found,404,2026-12-03T15:44:54Z
+384,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_10/,fetch,http_404,permanent not found,404,2026-12-03T15:44:54Z
+385,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_6/,fetch,http_404,permanent not found,404,2026-12-03T15:44:54Z
+386,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:54Z
+387,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_7/,fetch,http_404,permanent not found,404,2026-12-03T15:44:54Z
+388,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_8/,fetch,http_404,permanent not found,404,2026-12-03T15:44:55Z
+389,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_11/,fetch,http_404,permanent not found,404,2026-12-03T15:44:55Z
+390,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_12/,fetch,http_404,permanent not found,404,2026-12-03T15:44:55Z
+391,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_15/,fetch,http_404,permanent not found,404,2026-12-03T15:44:55Z
+392,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_16/,fetch,http_404,permanent not found,404,2026-12-03T15:44:55Z
+393,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_17/,fetch,http_404,permanent not found,404,2026-12-03T15:44:56Z
+394,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_18/,fetch,http_404,permanent not found,404,2026-12-03T15:44:56Z
+395,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_19/,fetch,http_404,permanent not found,404,2026-12-03T15:44:56Z
+396,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_20/,fetch,http_404,permanent not found,404,2026-12-03T15:44:56Z
+397,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_21/,fetch,http_404,permanent not found,404,2026-12-03T15:44:56Z
+398,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_22/,fetch,http_404,permanent not found,404,2026-12-03T15:44:57Z
+399,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54333_23/,fetch,http_404,permanent not found,404,2026-12-03T15:44:57Z
+400,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_2/,fetch,http_404,permanent not found,404,2026-12-03T15:44:57Z
+401,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_4/,fetch,http_404,permanent not found,404,2026-12-03T15:44:57Z
+402,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_5/,fetch,http_404,permanent not found,404,2026-12-03T15:44:57Z
+403,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_7/,fetch,http_404,permanent not found,404,2026-12-03T15:44:58Z
+404,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_8/,fetch,http_404,permanent not found,404,2026-12-03T15:44:58Z
+405,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_10/,fetch,http_404,permanent not found,404,2026-12-03T15:44:58Z
+406,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_11/,fetch,http_404,permanent not found,404,2026-12-03T15:44:58Z
+407,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_12/,fetch,http_404,permanent not found,404,2026-12-03T15:44:58Z
+408,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_13/,fetch,http_404,permanent not found,404,2026-12-03T15:44:59Z
+409,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_14/,fetch,http_404,permanent not found,404,2026-12-03T15:44:59Z
+410,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_15/,fetch,http_404,permanent not found,404,2026-12-03T15:44:59Z
+411,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_16/,fetch,http_404,permanent not found,404,2026-12-03T15:44:59Z
+412,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_17/,fetch,http_404,permanent not found,404,2026-12-03T15:44:59Z
+413,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_20/,fetch,http_404,permanent not found,404,2026-12-03T15:45:00Z
+414,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54335_21/,fetch,http_404,permanent not found,404,2026-12-03T15:45:00Z
+415,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_2/,fetch,http_404,permanent not found,404,2026-12-03T15:45:00Z
+416,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_3/,fetch,http_404,permanent not found,404,2026-12-03T15:45:00Z
+417,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_4/,fetch,http_404,permanent not found,404,2026-12-03T15:45:00Z
+418,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_5/,fetch,http_404,permanent not found,404,2026-12-03T15:45:01Z
+419,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_6/,fetch,http_404,permanent not found,404,2026-12-03T15:45:01Z
+420,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_8/,fetch,http_404,permanent not found,404,2026-12-03T15:45:01Z
+421,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_9/,fetch,http_404,permanent not found,404,2026-12-03T15:45:01Z
+422,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_10/,fetch,http_404,permanent not found,404,2026-12-03T15:45:01Z
+423,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_11/,fetch,http_404,permanent not found,404,2026-12-03T15:45:02Z
+424,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_12/,fetch,http_404,permanent not found,404,2026-12-03T15:45:02Z
+425,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_13/,fetch,http_404,permanent not found,404,2026-12-03T15:45:02Z
+426,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_19/,fetch,http_404,permanent not found,404,2026-12-03T15:45:02Z
+427,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54337_21/,fetch,http_404,permanent not found,404,2026-12-03T15:45:03Z
+428,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54338_1/,fetch,http_404,permanent not found,404,2026-12-03T15:45:03Z
+429,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54338_4/,fetch,http_404,permanent not found,404,2026-12-03T15:45:03Z
+430,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54334_1/,fetch,http_404,permanent not found,404,2026-12-03T15:45:03Z
+431,oboideco.ru,https://oboideco.ru/vinilovye/andrea_rossi/spectrum/andrea_rossi_spectrum_54334_2/,fetch,http_404,permanent not found,404,2026-12-03T15:45:03Z
+432,karniz.ru,https://www.karniz.ru/catalog/product/vedro_5l_k_635/,extract,OperationalError,cannot commit - no transaction is active,,2026-12-03T15:48:45Z
+433,999111.ru,https://999111.ru/product/aerator-kanaliz-sinikon-50-30-ser-srz-ut-00003437,extract,OperationalError,cannot commit - no transaction is active,,2026-12-03T15:49:27Z

@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "minimum_pause_seconds_between_files": 16,
+  "upload_order": [
+    {
+      "name": "NIGHT_STATUS_v2.txt",
+      "mime": "text/plain",
+      "size": 2197,
+      "pause_after_seconds": 16
+    },
+    {
+      "name": "products_full_v2.csv",
+      "mime": "text/csv",
+      "size": 9458746,
+      "pause_after_seconds": 16
+    },
+    {
+      "name": "product_attributes_v2.jsonl",
+      "mime": "application/x-ndjson",
+      "size": 8187082,
+      "pause_after_seconds": 16
+    },
+    {
+      "name": "crawl_progress_v2.csv",
+      "mime": "text/csv",
+      "size": 655,
+      "pause_after_seconds": 16
+    },
+    {
+      "name": "crawl_errors_v2.csv.gz",
+      "mime": "application/gzip",
+      "size": 4286,
+      "pause_after_seconds": 16
+    },
+    {
+      "name": "verified_product_urls_v2.csv.gz",
+      "mime": "application/gzip",
+      "size": 51751,
+      "pause_after_seconds": 16
+    },
+    {
+      "name": "categories_v2.csv.gz",
+      "mime": "application/gzip",
+      "size": 15364,
+      "pause_after_seconds": 16
+    }
+  ],
+  "upload_plan_file": {
+    "name": "drive_upload_plan_v2.json",
+    "mime": "application/json",
+    "upload_after": "categories_v2.csv.gz",
+    "pause_after_seconds": 16,
+    "position": "last; not repeated in upload_order"
+  }
+}
