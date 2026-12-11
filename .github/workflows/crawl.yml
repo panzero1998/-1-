@@ -53,6 +53,7 @@ on:
 
 permissions:
   actions: read
+  checks: write
   contents: read
 
 concurrency:
@@ -253,6 +254,41 @@ jobs:
               > "$RUN/exports/spot_check_sample.txt"
             cat "$RUN/exports/spot_check_sample.txt"
           fi
+
+      - name: Publish preserved sample in GitHub check summary
+        if: ${{ always() && steps.restore.outcome == 'success' }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const samplePath = `${process.env.RUN}/exports/spot_check_sample.txt`;
+            if (!fs.existsSync(samplePath)) {
+              core.info('No spot-check sample is available in this run.');
+              return;
+            }
+            const sample = fs.readFileSync(samplePath, 'utf8').trim();
+            const runs = [...sample.matchAll(/`+/g)].map((match) => match[0].length);
+            const fence = '`'.repeat(Math.max(3, ...runs.map((length) => length + 1)));
+            const summary = [
+              'Manual review required before stage=crawl.',
+              '',
+              `${fence}text`,
+              sample,
+              fence,
+            ].join('\n');
+            const created = await github.rest.checks.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              name: `decor-crawler sample #${process.env.GITHUB_RUN_ID}`,
+              head_sha: context.sha,
+              status: 'completed',
+              conclusion: 'success',
+              output: {
+                title: `Spot-check sample from run ${process.env.GITHUB_RUN_ID}`,
+                summary,
+              },
+            });
+            core.info(`Created sample check ${created.data.id}`);
 
       - name: Checkpoint final state
         if: ${{ always() && steps.restore.outcome == 'success' }}
