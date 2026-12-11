@@ -13,12 +13,13 @@ on:
     inputs:
       stage:
         type: choice
-        description: "Этап отдельно: probe / discover / warmup / crawl / status. По умолчанию — только warmup."
+        description: "Этап отдельно: probe / discover / sample (5–10 карточек) / warmup / crawl / status."
         required: true
         default: "warmup"
         options:
           - probe
           - discover
+          - sample
           - warmup
           - crawl
           - status
@@ -35,9 +36,14 @@ on:
         required: false
         default: ""
       limit:
-        description: "Лимит карточек на домен за прогон"
+        description: "Лимит карточек на домен за длинный прогон"
         required: false
         default: "1500"
+      sample_limit:
+        type: number
+        description: "Сколько URL взять на домен в коротком sample-этапе (1–2; максимум 10 попыток)"
+        required: false
+        default: 2
       max_seconds:
         description: "Мягкий дедлайн на домен, секунд"
         required: false
@@ -68,6 +74,7 @@ jobs:
       STAGE: ${{ inputs.stage || 'warmup' }}
       DOMAINS: ${{ inputs.domains }}
       LIMIT: ${{ inputs.limit || '1500' }}
+      SAMPLE_LIMIT: ${{ inputs.sample_limit || '2' }}
       MAX_SECONDS: ${{ inputs.max_seconds || '240' }}
       VERSION: ${{ inputs.version || '1' }}
       RUN: /tmp/decor-run
@@ -183,9 +190,37 @@ jobs:
               raise SystemExit("SQLite integrity check failed")
           PY
 
-      - name: Mark warmup sample window
+      - name: Validate bounded 5–10-card sample request
+        if: ${{ env.STAGE == 'sample' }}
+        run: |
+          set -euo pipefail
+          python - "$DOMAINS" "$SAMPLE_LIMIT" "$GITHUB_ENV" <<'PY'
+          import sys
+
+          allowed = ("999111.ru", "karniz.ru", "oboi-palitra.ru", "oboideco.ru", "stenova.ru")
+          domains = [part.strip() for part in sys.argv[1].split(",") if part.strip()]
+          if not domains:
+              domains = list(allowed)
+          if len(set(domains)) != len(domains):
+              raise SystemExit("Duplicate domain in sample request")
+          if any(domain not in allowed for domain in domains):
+              raise SystemExit("Sample stage accepts only directly accessible domains")
+          try:
+              per_domain = int(sys.argv[2])
+          except ValueError:
+              raise SystemExit("sample_limit must be 1 or 2")
+          attempts = len(domains) * per_domain
+          if per_domain not in (1, 2) or not 5 <= attempts <= 10:
+              raise SystemExit("Sample stage is capped at 10 attempts and requires a 5–10 attempt budget")
+          with open(sys.argv[3], "a", encoding="utf-8") as env_file:
+              env_file.write("DOMAINS=" + ",".join(domains) + "\n")
+              env_file.write("LIMIT=" + str(per_domain) + "\n")
+          print(f"Bounded sample: {len(domains)} allowed domains × {per_domain} URLs = at most {attempts} attempts")
+          PY
+
+      - name: Mark warmup/sample window
         id: warmup_window
-        if: ${{ env.STAGE == 'warmup' }}
+        if: ${{ env.STAGE == 'warmup' || env.STAGE == 'sample' }}
         run: echo "since=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" >> "$GITHUB_OUTPUT"
 
       - name: Stage C-0 - warmup (50-60 cards)
@@ -194,6 +229,13 @@ jobs:
         run: |
           python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
             --warmup --limit 60 --max-seconds 120
+
+      - name: Stage C-0.5 - bounded 5-10-card sample
+        id: sample_extract
+        if: ${{ env.STAGE == 'sample' }}
+        run: |
+          python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
+            --limit "$LIMIT" --max-seconds "$MAX_SECONDS"
 
       - name: Validate manual warmup review gate
         if: ${{ env.STAGE == 'crawl' }}
@@ -225,9 +267,10 @@ jobs:
         if: ${{ always() && steps.restore.outcome == 'success' }}
         run: |
           case "$STAGE" in
+            sample) NEXT_STEP="вручную сверить 5–10 карточек из spot_check_sample.txt; затем отдельно запустить stage=crawl" ;;
             warmup) NEXT_STEP="вручную сверить 5–10 карточек из spot_check_sample.txt; затем отдельно запустить stage=crawl" ;;
             crawl) NEXT_STEP="проверить выборку и выгрузить итоговые артефакты в Drive" ;;
-            discover) NEXT_STEP="запустить отдельный warmup, вручную сверить выборку и только затем stage=crawl" ;;
+            discover) NEXT_STEP="запустить отдельный sample или warmup, вручную сверить выборку и только затем stage=crawl" ;;
             status) NEXT_STEP="выгрузить в Drive по плану и подтвердить все файлы" ;;
             probe) NEXT_STEP="проверить probe-отчёт; затем discover или warmup" ;;
             *) NEXT_STEP="проверить результат этапа и выбрать следующий разрешённый шаг" ;;
@@ -236,24 +279,27 @@ jobs:
             export --version "$VERSION" --next-step "$NEXT_STEP"
 
       - name: Manual spot check sample
-        if: ${{ always() && steps.restore.outcome == 'success' && ((env.STAGE == 'warmup' && steps.warmup.outcome == 'success') || (env.STAGE == 'crawl' && steps.crawl_extract.outcome == 'success')) }}
+        if: ${{ always() && steps.restore.outcome == 'success' && ((env.STAGE == 'warmup' && steps.warmup.outcome == 'success') || (env.STAGE == 'sample' && steps.sample_extract.outcome == 'success') || (env.STAGE == 'crawl' && steps.crawl_extract.outcome == 'success')) }}
         run: |
           set -euo pipefail
-          if [ "$STAGE" = "warmup" ]; then
+          sample_file="$RUN/exports/spot_check_sample.txt"
+          pending_sample="$sample_file.pending"
+          rm -f "$pending_sample"
+          if [ "$STAGE" = "warmup" ] || [ "$STAGE" = "sample" ]; then
             python -m crawler.cli --db "$DB" sample --count 10 \
               --since "${{ steps.warmup_window.outputs.since }}" \
-              > "$RUN/exports/spot_check_sample.txt"
-            sample_count=$(grep -c '^--- ' "$RUN/exports/spot_check_sample.txt" || true)
-            cat "$RUN/exports/spot_check_sample.txt"
-            if [ "$sample_count" -lt 5 ]; then
-              echo "::error::Warmup sample has only $sample_count cards; manual check of 5–10 is required before extraction."
-              exit 1
-            fi
+              > "$pending_sample"
           else
-            python -m crawler.cli --db "$DB" sample --count 10 \
-              > "$RUN/exports/spot_check_sample.txt"
-            cat "$RUN/exports/spot_check_sample.txt"
+            python -m crawler.cli --db "$DB" sample --count 10 > "$pending_sample"
           fi
+          sample_count=$(grep -c '^--- ' "$pending_sample" || true)
+          cat "$pending_sample"
+          if [ "$sample_count" -lt 5 ] || [ "$sample_count" -gt 10 ]; then
+            rm -f "$pending_sample"
+            echo "::error::Expected 5–10 fresh cards for manual review; found $sample_count. Preserved the previous sample."
+            exit 1
+          fi
+          mv "$pending_sample" "$sample_file"
 
       - name: Publish preserved sample in GitHub check summary
         if: ${{ always() && steps.restore.outcome == 'success' }}
