@@ -172,15 +172,20 @@ python -m crawler.cli backup          # wal_checkpoint(TRUNCATE) + gzip + про
    Затем `export` → SQLite checkpoint → gzip-бэкап и integrity check.
 5. Выгрузка в Drive строго по плану и последовательно, пауза ≥ 16 с между файлами.
 6. `NIGHT_STATUS.txt` со счётчиками, реальными статусами доменов и следующим шагом.
-7. Проверить фактические Drive-файлы и артефакт CI; коммитить код только в текущую ветку.
+7. Состояние нового workflow хранится в Actions artifact `decor-crawl-<run_id>` 30 дней;
+   для следующего этапа передать `restore_run_id` последнего успешного run.
+   Первый запуск читает snapshot из `data/dekor-crawl` только для чтения.
+   Workflow не переключает и не записывает другие ветки; код меняется только в активной ветке.
+8. Проверить фактические Drive-файлы и CI artifact; не загружать в Dot без отдельного запроса.
 
 ## 9. Текущие ограничения среды
 
 * Песочница агента выходит в интернет только к `github.com`, `api.github.com`,
   `codeload.github.com`, `registry.npmjs.org`, `pypi.org`,
   `files.pythonhosted.org` — прямой краулинг конкурентов из неё невозможен.
-  Полный прогон выполняется в GitHub Actions (раннеры с обычным интернетом),
-  результат публикуется в ветку `data/dekor-crawl`.
+  Пробы и сбор выполняются в GitHub Actions (раннеры с обычным интернетом).
+  Первый запуск читает snapshot из `data/dekor-crawl` без checkout/push; результаты
+  передаются между этапами через Actions artifacts с хранением 30 дней.
 * `FIRECRAWL_API_KEY` и креды Decodo не заданы: домены `komus.ru`,
   `leonardo.ru`, `climate-group.ru` остаются в статусе «ждёт канала»,
   `palitra-vl.ru` — «ждёт RU-IP».

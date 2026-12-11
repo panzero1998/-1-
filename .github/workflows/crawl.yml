@@ -2,8 +2,9 @@ name: decor-crawler
 
 # Сбор базы товарных карточек конкурентов отдела «Декор».
 # Этапы A (sitemap) -> B (разделы и пагинация) -> C (извлечение) -> экспорт.
-# Результат публикуется в ветку данных data/dekor-crawl, откуда агент
-# забирает базу и выгружает её в Google Drive.
+# Код и workflow остаются на текущей ветке; состояние передаётся между
+# запусками через Actions artifact. Первый запуск читает исходную БД из
+# data/dekor-crawl, последующие можно продолжать по restore_run_id.
 #
 # Важно: глобальные ключи (--db, --exports) указываются ДО имени команды.
 
@@ -45,9 +46,14 @@ on:
         description: "Версия выгрузки"
         required: false
         default: "1"
+      restore_run_id:
+        description: "ID успешного предыдущего run для продолжения из его artifact (пусто — начальное состояние)"
+        required: false
+        default: ""
 
 permissions:
-  contents: write
+  actions: read
+  contents: read
 
 concurrency:
   group: decor-crawler
@@ -66,6 +72,7 @@ jobs:
       RUN: /tmp/decor-run
       DB: /tmp/decor-run/data/crawler_master.sqlite3
       DATA_BRANCH: data/dekor-crawl
+      RESTORE_RUN_ID: ${{ inputs.restore_run_id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -83,30 +90,56 @@ jobs:
       - name: Unit tests
         run: python -m pytest tests -q
 
-      - name: Restore previous state and merge preserved export snapshot
+      - name: Download previous run artifact
+        if: ${{ inputs.restore_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: decor-crawl-${{ inputs.restore_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.restore_run_id }}
+          path: /tmp/decor-run/restore
+
+      - name: Restore prior state or initial data snapshot
         id: restore
         run: |
           set -euo pipefail
-          mkdir -p "$RUN/data" "$RUN/legacy"
-          git fetch --no-tags origin "$DATA_BRANCH"
-          git show "origin/$DATA_BRANCH:data/crawler_master.sqlite3.gz" \
-            > "$RUN/data/crawler_master.sqlite3.gz"
-          gzip -t "$RUN/data/crawler_master.sqlite3.gz"
+          mkdir -p "$RUN/data" "$RUN/legacy" "$RUN/exports"
 
-          # In the original successful run, products lived in CSV exports but
-          # were absent from the SQLite backup. Re-import that immutable snapshot
-          # additively; current DB values win, no rows are deleted.
-          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
-            git fetch --no-tags --unshallow origin "$DATA_BRANCH"
+          if [ -n "$RESTORE_RUN_ID" ]; then
+            test -s "$RUN/restore/data/crawler_master.sqlite3.gz"
+            gzip -t "$RUN/restore/data/crawler_master.sqlite3.gz"
+            cp "$RUN/restore/data/crawler_master.sqlite3.gz" "$RUN/data/crawler_master.sqlite3.gz"
+            if [ -d "$RUN/restore/exports" ]; then
+              cp -r "$RUN/restore/exports/." "$RUN/exports/"
+            fi
+          else
+            git fetch --no-tags origin "$DATA_BRANCH"
+            git show "origin/$DATA_BRANCH:data/crawler_master.sqlite3.gz" \
+              > "$RUN/data/crawler_master.sqlite3.gz"
+            gzip -t "$RUN/data/crawler_master.sqlite3.gz"
+
+            # Keep the last approved warmup sample available through probe,
+            # discover, and status runs. Only warmup/crawl may replace it.
+            if git cat-file -e "origin/$DATA_BRANCH:exports/spot_check_sample.txt" 2>/dev/null; then
+              git show "origin/$DATA_BRANCH:exports/spot_check_sample.txt" \
+                > "$RUN/exports/spot_check_sample.txt"
+            fi
+
+            # In the original successful run, products lived in CSV exports but
+            # were absent from the SQLite backup. Re-import that immutable snapshot
+            # additively; current DB values win, no rows are deleted.
+            if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+              git fetch --no-tags --unshallow origin "$DATA_BRANCH"
+            fi
+            LEGACY_EXPORT_COMMIT="e3a443997a6a3f2ee0ffec7f5f26590e8b1969a8"
+            git cat-file -e "$LEGACY_EXPORT_COMMIT:exports/products_full.csv"
+            for name in products_full.csv product_attributes.jsonl verified_product_urls.csv \
+                        categories.csv.gz crawl_errors.csv crawl_progress.csv; do
+              git show "$LEGACY_EXPORT_COMMIT:exports/$name" > "$RUN/legacy/$name"
+            done
+            gzip -t "$RUN/legacy/categories.csv.gz"
+            python tools/merge_export_snapshot.py --db "$DB" --exports "$RUN/legacy"
           fi
-          LEGACY_EXPORT_COMMIT="e3a443997a6a3f2ee0ffec7f5f26590e8b1969a8"
-          git cat-file -e "$LEGACY_EXPORT_COMMIT:exports/products_full.csv"
-          for name in products_full.csv product_attributes.jsonl verified_product_urls.csv \
-                      categories.csv.gz crawl_errors.csv crawl_progress.csv; do
-            git show "$LEGACY_EXPORT_COMMIT:exports/$name" > "$RUN/legacy/$name"
-          done
-          gzip -t "$RUN/legacy/categories.csv.gz"
-          python tools/merge_export_snapshot.py --db "$DB" --exports "$RUN/legacy"
 
           python -m crawler.cli --db "$DB" backup
           gzip -t "$RUN/data/crawler_master.sqlite3.gz"
@@ -133,7 +166,7 @@ jobs:
         run: |
           python -m crawler.cli --db "$DB" discover --domains "$DOMAINS"
 
-      - name: Checkpoint and publish prepared state
+      - name: Checkpoint prepared state
         if: ${{ always() && steps.restore.outcome == 'success' }}
         run: |
           set -euo pipefail
@@ -148,17 +181,6 @@ jobs:
           if result != "ok":
               raise SystemExit("SQLite integrity check failed")
           PY
-          git config user.name  'arena-bot'
-          git config user.email 'arena-bot@users.noreply.github.com'
-          git fetch --no-tags origin "$DATA_BRANCH"
-          git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
-          # Возвращаем актуальный код движка, в том числе инструменты восстановления.
-          git checkout "$GITHUB_SHA" -- crawler config tests requirements.txt .github/workflows tools docs README.md
-          mkdir -p data exports
-          cp -r "$RUN/data/." data/
-          git add -A data exports
-          git commit -m "data: восстановленное состояние доменов-конкурентов" || echo 'nothing to commit'
-          git push origin "$DATA_BRANCH"
 
       - name: Mark warmup sample window
         id: warmup_window
@@ -180,11 +202,11 @@ jobs:
             echo "::error::Confirm the manual 5–10-card review before starting the long crawl."
             exit 1
           fi
-          if [ ! -f exports/spot_check_sample.txt ]; then
+          if [ ! -f "$RUN/exports/spot_check_sample.txt" ]; then
             echo "::error::The previous warmup sample is missing; run stage=warmup first."
             exit 1
           fi
-          sample_count=$(grep -c '^--- ' exports/spot_check_sample.txt || true)
+          sample_count=$(grep -c '^--- ' "$RUN/exports/spot_check_sample.txt" || true)
           if [ "$sample_count" -lt 5 ] || [ "$sample_count" -gt 10 ]; then
             echo "::error::Expected 5–10 warmup sample cards; found $sample_count."
             exit 1
@@ -232,7 +254,7 @@ jobs:
             cat "$RUN/exports/spot_check_sample.txt"
           fi
 
-      - name: Checkpoint and publish final state
+      - name: Checkpoint final state
         if: ${{ always() && steps.restore.outcome == 'success' }}
         run: |
           set -euo pipefail
@@ -248,17 +270,6 @@ jobs:
               raise SystemExit("SQLite integrity check failed")
           PY
           python -m crawler.cli --db "$DB" status
-          git config user.name  'arena-bot'
-          git config user.email 'arena-bot@users.noreply.github.com'
-          git fetch --no-tags origin "$DATA_BRANCH"
-          git checkout -B "$DATA_BRANCH" "origin/$DATA_BRANCH"
-          git checkout "$GITHUB_SHA" -- crawler config tests requirements.txt .github/workflows tools docs README.md
-          mkdir -p data exports
-          cp -r "$RUN/data/." data/
-          cp -r "$RUN/exports/." exports/
-          git add -A data exports
-          git commit -m "data: crawler state and exports v$VERSION" || echo 'nothing to commit'
-          git push origin "$DATA_BRANCH"
 
       - name: Upload run artifacts
         if: always()
@@ -269,5 +280,5 @@ jobs:
             /tmp/decor-run/exports/
             /tmp/decor-run/data/crawler_master.sqlite3.gz
             /tmp/decor-run/data/samples/
-          retention-days: 14
+          retention-days: 30
           if-no-files-found: ignore

@@ -57,8 +57,11 @@ python -m crawler.cli backup                     # checkpoint + .gz
 python -m crawler.cli status                    # счётчики по доменам
 ```
 
-Полный прогон выполняется и в CI: `.github/workflows/crawl.yml`
-(вход `data/dekor-crawl`, оттуда агент забирает данные и выгружает их в Drive).
+Этапы выполняются через `.github/workflows/crawl.yml` (Actions).
+Первый запуск читает исходный snapshot из `data/dekor-crawl` только для чтения;
+результат хранится в run artifact `decor-crawl-<run_id>` на 30 дней.
+Для продолжения укажите `restore_run_id` успешного предыдущего запуска.
+Workflow не переключает ветки и не отправляет изменения в другую ветку.
 
 ## Правила разбора карточки
 
