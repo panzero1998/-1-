@@ -25,7 +25,15 @@ on:
           - status
       manual_check_confirmed:
         type: choice
-        description: "Для stage=crawl подтвердите ручную сверку 5–10 карточек после warmup"
+        description: "Подтверждение ручной сверки 5–10 карточек перед длинным crawl"
+        required: false
+        default: "no"
+        options:
+          - "no"
+          - "yes"
+      manual_review_waived_by_user:
+        type: choice
+        description: "Явно запустить crawl без ручной сверки по прямому указанию пользователя; это не подтверждает проверку"
         required: false
         default: "no"
         options:
@@ -241,8 +249,9 @@ jobs:
         if: ${{ env.STAGE == 'crawl' }}
         run: |
           set -euo pipefail
-          if [ "${{ inputs.manual_check_confirmed }}" != "yes" ]; then
-            echo "::error::Confirm the manual 5–10-card review before starting the long crawl."
+          if [ "${{ inputs.manual_check_confirmed }}" != "yes" ] && \
+             [ "${{ inputs.manual_review_waived_by_user }}" != "yes" ]; then
+            echo "::error::Confirm the manual 5–10-card review or explicitly waive it before starting the long crawl."
             exit 1
           fi
           if [ ! -f "$RUN/exports/spot_check_sample.txt" ]; then
@@ -254,11 +263,15 @@ jobs:
             echo "::error::Expected 5–10 warmup sample cards; found $sample_count."
             exit 1
           fi
-          echo "Manual warmup review confirmed for $sample_count cards."
+          if [ "${{ inputs.manual_check_confirmed }}" = "yes" ]; then
+            echo "Manual warmup review confirmed for $sample_count cards."
+          else
+            echo "::warning::User explicitly waived the manual warmup review; proceeding with $sample_count sample cards unverified."
+          fi
 
       - name: Stage C - extract product cards
         id: crawl_extract
-        if: ${{ env.STAGE == 'crawl' && inputs.manual_check_confirmed == 'yes' }}
+        if: ${{ env.STAGE == 'crawl' && (inputs.manual_check_confirmed == 'yes' || inputs.manual_review_waived_by_user == 'yes') }}
         run: |
           python -m crawler.cli --db "$DB" extract --domains "$DOMAINS" \
             --limit "$LIMIT" --max-seconds "$MAX_SECONDS"
