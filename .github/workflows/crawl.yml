@@ -267,15 +267,19 @@ jobs:
               return;
             }
             const sample = fs.readFileSync(samplePath, 'utf8').trim();
-            const runs = [...sample.matchAll(/`+/g)].map((match) => match[0].length);
+            const statusPath = `${process.env.RUN}/exports/NIGHT_STATUS.txt`;
+            const status = fs.existsSync(statusPath)
+              ? fs.readFileSync(statusPath, 'utf8').trim()
+              : '';
+            const runs = [...`${status}\n${sample}`.matchAll(/`+/g)]
+              .map((match) => match[0].length);
             const fence = '`'.repeat(Math.max(3, ...runs.map((length) => length + 1)));
-            const summary = [
-              'Manual review required before stage=crawl.',
-              '',
-              `${fence}text`,
-              sample,
-              fence,
-            ].join('\n');
+            const summaryParts = ['Manual review required before stage=crawl.'];
+            if (status) {
+              summaryParts.push('', '## Current status', `${fence}text`, status, fence);
+            }
+            summaryParts.push('', '## Spot-check sample', `${fence}text`, sample, fence);
+            const summary = summaryParts.join('\n');
             const created = await github.rest.checks.create({
               owner: context.repo.owner,
               repo: context.repo.repo,

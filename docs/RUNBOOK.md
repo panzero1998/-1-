@@ -175,7 +175,7 @@ python -m crawler.cli backup          # wal_checkpoint(TRUNCATE) + gzip + про
 7. Состояние нового workflow хранится в Actions artifact `decor-crawl-<run_id>` 30 дней;
    для следующего этапа передать `restore_run_id` последнего успешного run.
    Первый запуск читает snapshot из `data/dekor-crawl` только для чтения.
-   Sample также виден в GitHub check `decor-crawler sample #<run_id>`.
+   `NIGHT_STATUS` и sample также видны в GitHub check `decor-crawler sample #<run_id>`.
    Workflow не переключает и не записывает другие ветки; код меняется только в активной ветке.
 8. Проверить фактические Drive-файлы и CI artifact; не загружать в Dot без отдельного запроса.
 

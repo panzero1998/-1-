@@ -61,7 +61,7 @@ python -m crawler.cli status                    # счётчики по доме
 Первый запуск читает исходный snapshot из `data/dekor-crawl` только для чтения;
 результат хранится в run artifact `decor-crawl-<run_id>` на 30 дней.
 Для продолжения укажите `restore_run_id` успешного предыдущего запуска.
-Sample для ручной сверки также публикуется в GitHub check `decor-crawler sample #<run_id>`.
+Текущий `NIGHT_STATUS` и sample для ручной сверки публикуются в GitHub check `decor-crawler sample #<run_id>`.
 Workflow не переключает ветки и не отправляет изменения в другую ветку.
 
 ## Правила разбора карточки
